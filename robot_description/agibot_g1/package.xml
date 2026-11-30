@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>agibot_g1</name>
+  <version>1.0.0</version>
+  <description>The Genie Robot Model Description Package</description>
+  <maintainer email="lizhengmao@agibot.com"/>
+  <license>TODO</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  
+  <!-- Dependencies for URDF and robot description -->
+  <depend>urdf</depend>
+  <depend>joint_state_publisher</depend>
+  <depend>joint_state_publisher_gui</depend>
+  <depend>robot_state_publisher</depend>
+  <depend>rviz2</depend>
+  <depend>xacro</depend>
+  
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,594 @@
+{
+  "sample_count": 257,
+  "seed": 42,
+  "scope": "14 arms active; other joints fixed to planning_defaults.json; first sample default pose",
+  "note": "Sampling is diagnostic, not a proof of safe ignore pairs or mesh coverage",
+  "ignored_pairs_with_sampled_overlap": [
+    {
+      "links": [
+        "body_link1",
+        "body_link2"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.24462299615904673
+    },
+    {
+      "links": [
+        "body_link2",
+        "body_link3"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.14907460489455854
+    },
+    {
+      "links": [
+        "body_link2",
+        "body_link4"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.04377881331371189
+    },
+    {
+      "links": [
+        "body_link3",
+        "body_link4"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.0998139040231774
+    },
+    {
+      "links": [
+        "body_link4",
+        "left_arm_link1"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.02856498035337307
+    },
+    {
+      "links": [
+        "body_link4",
+        "right_arm_link1"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.02772571045590458
+    },
+    {
+      "links": [
+        "flange_link_1",
+        "hand1_link_base"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.031204502873531367
+    },
+    {
+      "links": [
+        "flange_link_1",
+        "left_arm_link6"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.03509144505948404
+    },
+    {
+      "links": [
+        "flange_link_2",
+        "hand2_link_base"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.0313930685549695
+    },
+    {
+      "links": [
+        "flange_link_2",
+        "head_link2"
+      ],
+      "overlap_samples": 2,
+      "max_sphere_penetration_m": 0.11794174779371455
+    },
+    {
+      "links": [
+        "flange_link_2",
+        "right_arm_link6"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.035092517702854625
+    },
+    {
+      "links": [
+        "hand2_link_base",
+        "head_link2"
+      ],
+      "overlap_samples": 3,
+      "max_sphere_penetration_m": 0.09405407315124434
+    },
+    {
+      "links": [
+        "hand2_link_base",
+        "left_arm_link2"
+      ],
+      "overlap_samples": 1,
+      "max_sphere_penetration_m": 0.024474308022538388
+    },
+    {
+      "links": [
+        "hand2_link_base",
+        "right_arm_link1"
+      ],
+      "overlap_samples": 1,
+      "max_sphere_penetration_m": 0.0068136132344729095
+    },
+    {
+      "links": [
+        "head_link2",
+        "left_arm_link4"
+      ],
+      "overlap_samples": 3,
+      "max_sphere_penetration_m": 0.06322949567277747
+    },
+    {
+      "links": [
+        "head_link2",
+        "left_arm_link5"
+      ],
+      "overlap_samples": 4,
+      "max_sphere_penetration_m": 0.12589334013173614
+    },
+    {
+      "links": [
+        "head_link2",
+        "left_arm_link6"
+      ],
+      "overlap_samples": 2,
+      "max_sphere_penetration_m": 0.044026814447756274
+    },
+    {
+      "links": [
+        "head_link2",
+        "right_arm_link3"
+      ],
+      "overlap_samples": 2,
+      "max_sphere_penetration_m": 0.013137268277514103
+    },
+    {
+      "links": [
+        "head_link2",
+        "right_arm_link4"
+      ],
+      "overlap_samples": 9,
+      "max_sphere_penetration_m": 0.0757352479537417
+    },
+    {
+      "links": [
+        "head_link2",
+        "right_arm_link5"
+      ],
+      "overlap_samples": 9,
+      "max_sphere_penetration_m": 0.10276624636168576
+    },
+    {
+      "links": [
+        "head_link2",
+        "right_arm_link6"
+      ],
+      "overlap_samples": 3,
+      "max_sphere_penetration_m": 0.09436020157051041
+    },
+    {
+      "links": [
+        "left_arm_link1",
+        "left_arm_link2"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.06896040991360074
+    },
+    {
+      "links": [
+        "left_arm_link2",
+        "left_arm_link3"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.03746185926939942
+    },
+    {
+      "links": [
+        "left_arm_link2",
+        "left_arm_link5"
+      ],
+      "overlap_samples": 11,
+      "max_sphere_penetration_m": 0.020614330358833644
+    },
+    {
+      "links": [
+        "left_arm_link3",
+        "left_arm_link4"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.04843270415978576
+    },
+    {
+      "links": [
+        "left_arm_link3",
+        "left_arm_link5"
+      ],
+      "overlap_samples": 35,
+      "max_sphere_penetration_m": 0.0457725289378407
+    },
+    {
+      "links": [
+        "left_arm_link4",
+        "left_arm_link5"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.028929155679129376
+    },
+    {
+      "links": [
+        "left_arm_link5",
+        "left_arm_link6"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.07275865188735575
+    },
+    {
+      "links": [
+        "right_arm_link1",
+        "right_arm_link2"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.0689578201939757
+    },
+    {
+      "links": [
+        "right_arm_link2",
+        "right_arm_link3"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.03746185923000049
+    },
+    {
+      "links": [
+        "right_arm_link2",
+        "right_arm_link5"
+      ],
+      "overlap_samples": 16,
+      "max_sphere_penetration_m": 0.021580382230970474
+    },
+    {
+      "links": [
+        "right_arm_link3",
+        "right_arm_link4"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.048485000858438404
+    },
+    {
+      "links": [
+        "right_arm_link3",
+        "right_arm_link5"
+      ],
+      "overlap_samples": 42,
+      "max_sphere_penetration_m": 0.04657650203485861
+    },
+    {
+      "links": [
+        "right_arm_link4",
+        "right_arm_link5"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.02892916364976178
+    },
+    {
+      "links": [
+        "right_arm_link5",
+        "right_arm_link6"
+      ],
+      "overlap_samples": 257,
+      "max_sphere_penetration_m": 0.07285087809388008
+    }
+  ],
+  "checked_pairs_with_sampled_overlap": [
+    {
+      "links": [
+        "body_link2",
+        "flange_link_1"
+      ],
+      "overlap_samples": 6,
+      "max_sphere_penetration_m": 0.08474857354050605
+    },
+    {
+      "links": [
+        "body_link2",
+        "flange_link_2"
+      ],
+      "overlap_samples": 3,
+      "max_sphere_penetration_m": 0.10666782148582332
+    },
+    {
+      "links": [
+        "body_link2",
+        "hand1_link_base"
+      ],
+      "overlap_samples": 5,
+      "max_sphere_penetration_m": 0.09851279620683635
+    },
+    {
+      "links": [
+        "body_link2",
+        "hand2_link_base"
+      ],
+      "overlap_samples": 3,
+      "max_sphere_penetration_m": 0.10059646517575765
+    },
+    {
+      "links": [
+        "body_link2",
+        "left_arm_link5"
+      ],
+      "overlap_samples": 4,
+      "max_sphere_penetration_m": 0.11717064749874694
+    },
+    {
+      "links": [
+        "body_link2",
+        "left_arm_link6"
+      ],
+      "overlap_samples": 4,
+      "max_sphere_penetration_m": 0.11216796606403336
+    },
+    {
+      "links": [
+        "body_link2",
+        "right_arm_link5"
+      ],
+      "overlap_samples": 5,
+      "max_sphere_penetration_m": 0.15172423082728326
+    },
+    {
+      "links": [
+        "body_link2",
+        "right_arm_link6"
+      ],
+      "overlap_samples": 3,
+      "max_sphere_penetration_m": 0.1716117375950364
+    },
+    {
+      "links": [
+        "body_link3",
+        "flange_link_1"
+      ],
+      "overlap_samples": 1,
+      "max_sphere_penetration_m": 0.016546317924442833
+    },
+    {
+      "links": [
+        "body_link3",
+        "flange_link_2"
+      ],
+      "overlap_samples": 3,
+      "max_sphere_penetration_m": 0.03450969430918774
+    },
+    {
+      "links": [
+        "body_link3",
+        "hand1_link_base"
+      ],
+      "overlap_samples": 1,
+      "max_sphere_penetration_m": 0.04567759998859294
+    },
+    {
+      "links": [
+        "body_link3",
+        "hand2_link_base"
+      ],
+      "overlap_samples": 2,
+      "max_sphere_penetration_m": 0.06032136908458084
+    },
+    {
+      "links": [
+        "body_link3",
+        "left_arm_link4"
+      ],
+      "overlap_samples": 1,
+      "max_sphere_penetration_m": 0.01338873535249957
+    },
+    {
+      "links": [
+        "body_link3",
+        "left_arm_link5"
+      ],
+      "overlap_samples": 2,
+      "max_sphere_penetration_m": 0.07208318243975029
+    },
+    {
+      "links": [
+        "body_link3",
+        "left_arm_link6"
+      ],
+      "overlap_samples": 2,
+      "max_sphere_penetration_m": 0.001957827957010938
+    },
+    {
+      "links": [
+        "body_link3",
+        "right_arm_link5"
+      ],
+      "overlap_samples": 4,
+      "max_sphere_penetration_m": 0.08172360014391997
+    },
+    {
+      "links": [
+        "body_link3",
+        "right_arm_link6"
+      ],
+      "overlap_samples": 4,
+      "max_sphere_penetration_m": 0.08030035477289758
+    },
+    {
+      "links": [
+        "body_link4",
+        "flange_link_1"
+      ],
+      "overlap_samples": 4,
+      "max_sphere_penetration_m": 0.17045368673628114
+    },
+    {
+      "links": [
+        "body_link4",
+        "flange_link_2"
+      ],
+      "overlap_samples": 11,
+      "max_sphere_penetration_m": 0.1090876184830996
+    },
+    {
+      "links": [
+        "body_link4",
+        "hand1_link_base"
+      ],
+      "overlap_samples": 5,
+      "max_sphere_penetration_m": 0.16432955914828715
+    },
+    {
+      "links": [
+        "body_link4",
+        "hand2_link_base"
+      ],
+      "overlap_samples": 6,
+      "max_sphere_penetration_m": 0.11170355369878791
+    },
+    {
+      "links": [
+        "body_link4",
+        "left_arm_link2"
+      ],
+      "overlap_samples": 70,
+      "max_sphere_penetration_m": 0.0812595330859307
+    },
+    {
+      "links": [
+        "body_link4",
+        "left_arm_link3"
+      ],
+      "overlap_samples": 24,
+      "max_sphere_penetration_m": 0.09013057454633128
+    },
+    {
+      "links": [
+        "body_link4",
+        "left_arm_link4"
+      ],
+      "overlap_samples": 12,
+      "max_sphere_penetration_m": 0.08540470754017024
+    },
+    {
+      "links": [
+        "body_link4",
+        "left_arm_link5"
+      ],
+      "overlap_samples": 7,
+      "max_sphere_penetration_m": 0.07860783915018801
+    },
+    {
+      "links": [
+        "body_link4",
+        "left_arm_link6"
+      ],
+      "overlap_samples": 3,
+      "max_sphere_penetration_m": 0.14320747483377794
+    },
+    {
+      "links": [
+        "body_link4",
+        "right_arm_link2"
+      ],
+      "overlap_samples": 76,
+      "max_sphere_penetration_m": 0.06206496075632875
+    },
+    {
+      "links": [
+        "body_link4",
+        "right_arm_link3"
+      ],
+      "overlap_samples": 19,
+      "max_sphere_penetration_m": 0.0856642537932948
+    },
+    {
+      "links": [
+        "body_link4",
+        "right_arm_link4"
+      ],
+      "overlap_samples": 12,
+      "max_sphere_penetration_m": 0.07488282279787922
+    },
+    {
+      "links": [
+        "body_link4",
+        "right_arm_link5"
+      ],
+      "overlap_samples": 15,
+      "max_sphere_penetration_m": 0.19279806591204612
+    },
+    {
+      "links": [
+        "body_link4",
+        "right_arm_link6"
+      ],
+      "overlap_samples": 12,
+      "max_sphere_penetration_m": 0.19116933563241914
+    },
+    {
+      "links": [
+        "flange_link_1",
+        "right_arm_link5"
+      ],
+      "overlap_samples": 1,
+      "max_sphere_penetration_m": 0.05271187409804719
+    },
+    {
+      "links": [
+        "flange_link_1",
+        "right_arm_link6"
+      ],
+      "overlap_samples": 1,
+      "max_sphere_penetration_m": 0.06669249720502507
+    },
+    {
+      "links": [
+        "hand1_link_base",
+        "right_arm_link6"
+      ],
+      "overlap_samples": 1,
+      "max_sphere_penetration_m": 0.02659491379688514
+    },
+    {
+      "links": [
+        "left_arm_link5",
+        "right_arm_link5"
+      ],
+      "overlap_samples": 1,
+      "max_sphere_penetration_m": 0.05177443628452308
+    },
+    {
+      "links": [
+        "left_arm_link5",
+        "right_arm_link6"
+      ],
+      "overlap_samples": 1,
+      "max_sphere_penetration_m": 0.017074443950375967
+    },
+    {
+      "links": [
+        "left_arm_link6",
+        "right_arm_link5"
+      ],
+      "overlap_samples": 1,
+      "max_sphere_penetration_m": 0.10755392435902539
+    },
+    {
+      "links": [
+        "left_arm_link6",
+        "right_arm_link6"
+      ],
+      "overlap_samples": 1,
+      "max_sphere_penetration_m": 0.030823061031838614
+    }
+  ]
+}

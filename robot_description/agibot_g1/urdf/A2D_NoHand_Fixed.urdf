@@ -1,0 +1,637 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="A2D_NoHand">
+
+  <!-- 
+  This is the URDF model for A2D robot with tracker and without no hand.
+  Version: 4.0
+  Sensors:
+    Head Camera: D455
+  -->
+
+  <!-- base link -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="23.2085381"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/base_link_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/base_link_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- waist links -->
+  <link name="waist_link">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="3.2627544"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/waist_link_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/waist_link_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="body_link">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="7.531992"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="-0.0000026 -0. -3.1415927"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/body_link_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="-0.0000026 -0. -3.1415927"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/body_link_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- wheel links -->
+  <link name="wheel_link_1">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.5"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <cylinder radius="0.075" length="0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <cylinder radius="0.075" length="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_link_2">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.5"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="-0.0000026 -0. -3.1415927"/>
+      <geometry>
+        <cylinder radius="0.075" length="0.05"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="-0.0000026 -0. -3.1415927"/>
+      <geometry>
+        <cylinder radius="0.075" length="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- head links -->
+  <link name="head_link_1">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.4143429"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. 0. 0." rpy="0. -0. 3.14159"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/head_link_1_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. 0. 0." rpy="0. -0. 3.14159"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/head_link_1_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="head_link_2">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.707064"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. 0. 0." rpy="3.1415927 0.0000025 3.1415927"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/head_link_2_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. 0. 0." rpy="3.1415927 0.0000025 3.1415927"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/head_link_2_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- head camera links -->
+  <link name="head_camera_rgb_link">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.000001"/>
+      <inertia ixx="0.00001" ixy="0." ixz="0." iyy="0.00001" iyz="0." izz="0.00001"/>
+    </inertial>
+  </link>
+  <link name="head_camera_depth_link">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.000001"/>
+      <inertia ixx="0.00001" ixy="0." ixz="0." iyy="0.00001" iyz="0." izz="0.00001"/>
+    </inertial>
+  </link>
+  <!-- arm1 links -->
+  <link name="arm1_link_0">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.37595"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="-0. -0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_0_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="-0. -0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_0_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm1_link_1">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.43694"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. -0. -0." rpy="-3.1415923 0. -3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_1_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. -0. -0." rpy="-3.1415923 0. -3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_1_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm1_link_2">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.31992"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="3.1415923 0. 3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_2_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="3.1415923 0. 3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_2_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm1_link_3">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.35545"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000001 -0.000002 -0. " rpy="-3.1415923 -0. -3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_3_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.000001 -0.000002 -0. " rpy="-3.1415923 -0. -3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_3_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm1_link_4">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.1848"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="-3.1415923 0. 3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_4_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="-3.1415923 0. 3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_4_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm1_link_5">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.1775"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. 0.000002 -0.0000001" rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_5_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. 0.000002 -0.0000001" rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_5_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm1_link_6">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.17825"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. -0." rpy="3.1415923 0. -3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_6_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. -0." rpy="3.1415923 0. -3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_6_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm1_link_7">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.06158"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000002 -0.0000021 -0.0000001" rpy="0. 0. 0.0000001"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_7_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.000002 -0.0000021 -0.0000001" rpy="0. 0. 0.0000001"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm1_link_7_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- arm2 links -->
+  <link name="arm2_link_0">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.37595"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_0_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_0_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm2_link_1">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.43694"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. -0. -0." rpy="-3.1415923 0. 3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_1_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. -0. -0." rpy="-3.1415923 0. 3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_1_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm2_link_2">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.31992"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0. 0." rpy="-0.0000008 0.0000003 0.0000003"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_2_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0. 0." rpy="-0.0000008 0.0000003 0.0000003"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_2_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm2_link_3">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.35545"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.000001 -0.000002 0.0000001" rpy="-3.141592 -0.0000001 -3.141592 "/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_3_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.000001 -0.000002 0.0000001" rpy="-3.141592 -0.0000001 -3.141592 "/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_3_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm2_link_4">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.1848"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. 0. -0." rpy="-3.1415925 0. 3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_4_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. 0. -0." rpy="-3.1415925 0. 3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_4_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm2_link_5">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.1775"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. 0.000002 0. " rpy="-0. 0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_5_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0. 0.000002 0. " rpy="-0. 0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_5_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm2_link_6">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.17825"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0. -0. 0." rpy="3.1415925 0. -3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_6_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0. -0. 0." rpy="3.1415925 0. -3.1415923"/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_6_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm2_link_7">
+    <inertial>
+      <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+      <mass value="0.06158"/>
+      <inertia ixx="0.001" ixy="0." ixz="0." iyy="0.001" iyz="0." izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0. -0.000002 0.0000001" rpy="-0. -0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_7_visuals.obj" scale="1. 1. 1."/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="-0.0000018 -0.000002 0.0000001" rpy="-0. -0. 0."/>
+      <geometry>
+        <mesh filename="package://agibot_g1/meshes/arm2_link_7_collisions.obj" scale="1. 1. 1."/>
+      </geometry>
+    </collision>
+  </link>
+  
+  <!-- waist joints -->
+  <joint name="joint_waist_link" type="prismatic">
+    <origin xyz="0. 0. 0.6485" rpy="0. 0. 0."/>
+    <parent link="base_link"/>
+    <child link="waist_link"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="0." upper="0.5" effort="1000." velocity="2.6099999"/>
+  </joint>
+  <joint name="joint_body_link" type="revolute">
+    <origin xyz="0.131 0. 0. " rpy="-1.5871902 1.5707927 -0.0163902"/>
+    <parent link="waist_link"/>
+    <child link="body_link"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="0." upper="1.0471976" effort="1000." velocity="2.6099999"/>
+  </joint>
+  <!-- wheel joints -->
+  <joint name="joint_wheel_link_1" type="continuous">
+    <origin xyz="0. 0.18202 0.08297" rpy="-1.570796327 0. 0."/>
+    <parent link="base_link"/>
+    <child link="wheel_link_1"/>
+    <axis xyz="0. 0. 1."/>
+    <!-- <limit lower="0." upper="1.0471976"/> -->
+  </joint>
+  <joint name="joint_wheel_link_2" type="continuous">
+    <origin xyz="0. -0.18202 0.08297 " rpy="-1.570796327 0. 0."/>
+    <parent link="base_link"/>
+    <child link="wheel_link_2"/>
+    <axis xyz="0. 0. 1."/>
+    <!-- <limit lower="0." upper="1.0471976"/> -->
+  </joint>
+  <!-- head joints -->
+  <joint name="joint_head_link_1" type="revolute">
+    <origin xyz="-0.441 -0. 0. " rpy="-1.5707927 -0.0000001 1.5707927"/>
+    <axis xyz="0. 0. 1."/>
+    <parent link="body_link"/>
+    <child link="head_link_1"/>
+    <limit lower="-1.57" upper="1.57" effort="1000." velocity="2.6099999"/>
+  </joint>
+  <joint name="joint_head_link_2" type="revolute">
+    <origin xyz="-0.050238 0. 0.060065" rpy="1.5708 0. 0. "/>
+    <axis xyz="0. 0. 1."/>
+    <parent link="head_link_1"/>
+    <child link="head_link_2"/>
+    <limit lower="-0.436111111" upper="0.348888889" effort="1000." velocity="2.6099999"/>
+  </joint>
+  <!-- head camera joints -->
+  <joint name="joint_head_camera_rgb_link" type="fixed">
+    <origin xyz="-0.10248 0.04137 -0.01044 " rpy="1.570796327 -0.0000001 -3.1415927"/>
+    <parent link="head_link_2"/>
+    <child link="head_camera_rgb_link"/>
+  </joint>
+  <joint name="joint_head_camera_depth_link" type="fixed">
+    <origin xyz="-0.10207 0.04137 0.04856" rpy="1.570796327 -0.0000001 -3.1415927"/>
+    <parent link="head_link_2"/>
+    <child link="head_camera_depth_link"/>
+  </joint>
+  <!-- arm1 joints -->
+  <joint name="joint_arm1_link_0" type="fixed">
+    <origin xyz="-0.305 0 0.025" rpy="0 0 -1.5707963"/>
+    <parent link="body_link"/>
+    <child link="arm1_link_0"/>
+  </joint>
+  <joint name="joint_arm1_link_1" type="revolute">
+    <origin xyz="0. 0. 0.188" rpy="0.0000001 0.0000001 -3.141592 "/>
+    <parent link="arm1_link_0"/>
+    <child link="arm1_link_1"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-2.88" upper="2.88" effort="60." velocity="3.1400001"/>
+  </joint>
+  <joint name="joint_arm1_link_2" type="revolute">
+    <origin xyz="0. -0. -0." rpy="1.5707959 0.0000002 1.570796 "/>
+    <parent link="arm1_link_1"/>
+    <child link="arm1_link_2"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.745" upper="1.74" effort="60." velocity="3.1400001"/>
+  </joint>
+  <joint name="joint_arm1_link_3" type="revolute">
+    <origin xyz="0. 0.305 -0.000001" rpy="-1.3734007 1.5707959 0.1973955"/>
+    <parent link="arm1_link_2"/>
+    <child link="arm1_link_3"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-2.88" upper="2.88" effort="60." velocity="3.1400001"/>
+  </joint>
+  <joint name="joint_arm1_link_4" type="revolute">
+    <origin xyz="-0.000001 -0.000002 -0. " rpy="1.5707961 0.0000003 0.0000001"/>
+    <parent link="arm1_link_3"/>
+    <child link="arm1_link_4"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.57" upper="1.22" effort="60." velocity="3.1400001"/>
+  </joint>
+  <joint name="joint_arm1_link_5" type="revolute">
+    <origin xyz="0. 0.1975 0.000003" rpy="-1.5707961 -0.0000001 0.0000001"/>
+    <parent link="arm1_link_4"/>
+    <child link="arm1_link_5"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-2.88" upper="2.88" effort="30." velocity="3.1400001"/>
+  </joint>
+  <joint name="joint_arm1_link_6" type="revolute">
+    <origin xyz="-0. 0.000002 -0.0000001" rpy="-1.5707959 -0.0000002 0.0000001"/>
+    <parent link="arm1_link_5"/>
+    <child link="arm1_link_6"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.48" upper="1.48" effort="30." velocity="3.1400001"/>
+  </joint>
+  <joint name="joint_arm1_link_7" type="revolute">
+    <origin xyz="0. -0.181 -0. " rpy="0.0811767 1.570796 -1.4896193"/>
+    <parent link="arm1_link_6"/>
+    <child link="arm1_link_7"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-2.88" upper="2.88" effort="30." velocity="3.1400001"/>
+  </joint>
+  <!-- arm2 joints -->
+  <joint name="joint_arm2_link_0" type="fixed">
+    <origin xyz="-0.305 0. -0.025" rpy="3.141592 0. 1.5707963"/>
+    <parent link="body_link"/>
+    <child link="arm2_link_0"/>
+  </joint>
+  <joint name="joint_arm2_link_1" type="revolute">
+    <origin xyz="-0. -0. 0.188" rpy="-0.0000001 -0.0000001 -3.141592 "/>
+    <parent link="arm2_link_0"/>
+    <child link="arm2_link_1"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-2.88" upper="2.88" effort="60." velocity="3.1400001"/>
+  </joint>
+  <joint name="joint_arm2_link_2" type="revolute">
+    <origin xyz="-0. 0. -0." rpy="1.5707966 0.0000001 -1.5707973"/>
+    <parent link="arm2_link_1"/>
+    <child link="arm2_link_2"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.8" upper="1.745" effort="60." velocity="3.1400001"/>
+  </joint>
+  <joint name="joint_arm2_link_3" type="revolute">
+    <origin xyz="-0. 0.305 0.0000009" rpy="3.1031501 -1.5707958 1.6092392"/>
+    <parent link="arm2_link_2"/>
+    <child link="arm2_link_3"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-2.88" upper="2.88" effort="60." velocity="3.1400001"/>
+  </joint>
+  <joint name="joint_arm2_link_4" type="revolute">
+    <origin xyz="-0.000001 -0.000002 0.0000001" rpy="1.5707958 -0. 0.0000004"/>
+    <parent link="arm2_link_3"/>
+    <child link="arm2_link_4"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.22" upper="1.57" effort="60." velocity="3.1400001"/>
+  </joint>
+  <joint name="joint_arm2_link_5" type="revolute">
+    <origin xyz="-0. 0.1975 0.000003" rpy="-1.5707955 0. -0.0000001"/>
+    <parent link="arm2_link_4"/>
+    <child link="arm2_link_5"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-2.88" upper="2.88" effort="30." velocity="3.1400001"/>
+  </joint>
+  <joint name="joint_arm2_link_6" type="revolute">
+    <origin xyz="0. 0.000002 -0. " rpy="-1.5707964 -0. -0. "/>
+    <parent link="arm2_link_5"/>
+    <child link="arm2_link_6"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-1.48" upper="1.48" effort="30." velocity="3.1400001"/>
+  </joint>
+  <joint name="joint_arm2_link_7" type="revolute">
+    <origin xyz="-0. -0.181 0. " rpy="0.0413137 1.5707957 -1.5294824"/>
+    <parent link="arm2_link_6"/>
+    <child link="arm2_link_7"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-2.88" upper="2.88" effort="30." velocity="3.1400001"/>
+  </joint>
+  
+</robot>

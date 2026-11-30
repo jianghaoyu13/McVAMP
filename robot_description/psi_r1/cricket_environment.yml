@@ -1,0 +1,16 @@
+name: cricket-psi-r1
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pinocchio=3.8
+  - eigen=3.4
+  - cppad=20260000.0
+  - cgal=6.0
+  - fmt=12
+  - nlohmann_json
+  - pkg-config
+  - cmake
+  - ninja
+  - pip
+  - pyyaml
