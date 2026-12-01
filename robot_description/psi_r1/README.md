@@ -51,7 +51,7 @@ print(robot.actuated_joint_names)
 
 - `urdf/Psi_R1.srdf`：将原 151 对忽略关系收紧为 36 对，仅保留固定组件内部
   以及跨一个活动关节的相邻组件之间、且原 YAML 已忽略的关系。
-- `../../cricket/resources/psi_r1.json`：14 自由度代码生成配置，支持任务空间和双手相对位姿约束。
+- `../../robot_artifacts/psi_r1/original_14dof/recipe.json`：14 自由度生成配置；全零变体在 `zero_14dof/recipe.json`。
 - `planning_defaults.json`、`self_collision_filter.json`：固定姿态和忽略对变更记录。
 
 `self_collision_audit.json` 是对原 YAML 忽略表的 257 个姿态抽样诊断（随机种子
@@ -68,16 +68,17 @@ python robot_description/psi_r1/prepare_mcvamp.py
 cmake -S cricket -B build/cricket -G Ninja -DCRICKET_BUILD_JIT=OFF -DBUILD_TESTING=OFF \
   -DCMAKE_PREFIX_PATH="$CONDA_PREFIX" -DPKG_CONFIG_EXECUTABLE="$CONDA_PREFIX/bin/pkg-config"
 cmake --build build/cricket --target fkcc_gen -j 2
-build/cricket/fkcc_gen cricket/resources/psi_r1.json \
-  -t vamp/src/impl/vamp/robots/psi_r1.hh -o build/cricket/psi_r1.generated.json
+python robot_artifacts/manage.py generate
+python robot_artifacts/manage.py verify
 ```
 
 然后编译 Python 模块；以下保留之前使用的 Panda、双 Panda：
 
 ```bash
 conda activate mcvamp
-CMAKE_BUILD_PARALLEL_LEVEL=2 python -m pip install ./vamp \
-  -C 'cmake.define.VAMP_ROBOTS=panda;bimanual_panda;psi_r1'
+python robot_artifacts/manage.py build
+# 从命令输出的归档目录中选择 wheel 安装：
+python -m pip install --no-deps --force-reinstall <归档目录中的wheel路径>
 python -c "import vamp; print(vamp.robots)"
 python experiments/python/verify_psi_r1.py
 python experiments/python/psi_r1_example.py
@@ -96,8 +97,15 @@ python experiments/python/psi_r1_example.py --visualize --show_spheres
 已检查完整 mesh、球叠加、滑条和自动播放。原 Panda 平面约束 demo 也运行通过。
 这些检查验证接入一致性，不替代对球覆盖范围的检查。
 
-cricket 和 vamp 是 Git 子模块。分享这些改动时，也需保存其各自的 recipe、
-模块注册和生成头文件变更；只提交外层仓库的文件不能包含子模块内的改动。
+交互 demo `demo/dual_tcp_planning/run.py` 另外支持 `Original`、`All zeros`
+两个初始姿态。`prepare_mcvamp.py` 同时生成 `robot_artifacts/psi_r1/zero_14dof/recipe.json`：使用同一球化模型
+和 SRDF、同样的双臂 14 自由度，但将所有非活动关节固定值设为零。对应头文件
+与绑定为 `psi_r1_zero.hh`、`vamp.psi_r1_zero`。全零模式下显示、TCP 计算与碰撞
+检测均使用这一模型；原 `vamp.psi_r1` 的固定姿态保持不变。
+
+自定义 recipe、生成头文件、元数据及安装包已集中管理在 `robot_artifacts/`，
+详见 `../../robot_artifacts/README.md`。VAMP 子模块通过外部 registry 读取这些
+变体，生成文件无需复制回子模块；分享源码时仍需包含 VAMP 的通用构建接入改动。
 
 ### 从 cuRobo 配置重新导出球化 URDF
 

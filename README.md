@@ -342,6 +342,8 @@ Python modules for the generated robots are not built by default; generating a r
 
 ## 6. Python examples
 
+Custom PSI R1 variants and wheel archives are managed under [`robot_artifacts/`](robot_artifacts/README.md). Use `python robot_artifacts/manage.py list`, `verify`, `generate`, or `build`; generated headers no longer need copying into the VAMP submodule.
+
 **The default `pip install` only builds Panda, UR5 and Fetch.** Every robot compiled into the Python module adds a very
 large header to the build, so the heavier ones are opt-in. `bimanual_panda_example.py` needs `bimanual_panda`,
 `digit_transport_sequence.py` needs `digit`. Choose the robots when you install:
@@ -368,6 +370,7 @@ passed to vamp's planner settings (for example `--dynamic_domain=False`).
 | Script | Run | What it does |
 |---|---|---|
 | `panda_plane_example.py` | `python experiments/python/panda_plane_example.py` | Panda hand slides in a horizontal plane through a sphere cage. |
+| `psi_r1_example.py` | `python experiments/python/psi_r1_example.py` | Experimental PSI R1 dual-arm 14-DOF planning with fixed torso/head/fingers; see [PSI R1 setup](robot_description/psi_r1/README.md). |
 | `bimanual_panda_example.py` | `python experiments/python/bimanual_panda_example.py` | Both Panda arms hold one object through a shelf. |
 | `digit_transport_sequence.py` | `python experiments/python/digit_transport_sequence.py --output_prefix=leg` | Digit reaches, then carries a box (the box's spheres are attached to the hand). Writes `leg_0.csv`, `leg_1.csv`, ... |
 | `g1_bimanual_com_example.py` | `python experiments/python/g1_bimanual_com_example.py --quick` | G1 with feet, center of mass and hands. Needs a G1 module (see below). |
@@ -451,6 +454,9 @@ example.
   the robot's collision spheres, so seeds made for one model can fail on another.
 - **"start/goal projection onto the manifold did not converge."** The seed is far from the manifold, or the
   tolerance is too tight for the iteration budget.
+  Also check that task-space transform quaternions are normalized. In `panda_plane_example.py`, use
+  `sqrt(0.5)` for the two nonzero reference quaternion components, rather than the rounded `0.707107`:
+  the rounded values can cause rotation log-map numerical failures near an already-satisfied orientation.
 - **No path.** Constrained extensions have to be short: try `--range=0.3` to `0.75` and more projection iterations. The
   full study shows which combinations work.
 - **Planning never converges on a Clang build.** Do not compile with `-fno-honor-nans` or `-ffinite-math-only`. The

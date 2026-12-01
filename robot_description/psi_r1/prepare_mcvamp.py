@@ -66,16 +66,24 @@ def main():
     tree.write(base / "urdf/Psi_R1.srdf", encoding="utf-8", xml_declaration=True)
     recipe = {
         "name": "PsiR1", "module_name": "psi_r1",
-        "urdf": "../../robot_description/psi_r1/urdf/Psi_R1.spherized.urdf",
-        "srdf": "../../robot_description/psi_r1/urdf/Psi_R1.srdf",
+        "urdf": "../../../robot_description/psi_r1/urdf/Psi_R1.spherized.urdf",
+        "srdf": "../../../robot_description/psi_r1/urdf/Psi_R1.srdf",
         "end_effector": k["tool_frames"], "active_joints": active,
         "default_configuration": {name: value for name, value in defaults.items() if name not in active},
         "constraints": True, "resolution": 64,
-        "template": "templates/fk_template.hh",
-        "subtemplates": [{"name": "ccfk", "template": "templates/ccfk_template.hh"}],
-        "output": "psi_r1.hh",
+        "template": "../../../cricket/resources/templates/fk_template.hh",
+        "subtemplates": [{"name": "ccfk", "template": "../../../cricket/resources/templates/ccfk_template.hh"}],
+        "output": "include/vamp/robots/psi_r1.hh",
     }
-    (repo / "cricket/resources/psi_r1.json").write_text(json.dumps(recipe, indent=2) + "\n")
+    artifacts = repo / "robot_artifacts/psi_r1"
+    original_dir, zero_dir = artifacts / "original_14dof", artifacts / "zero_14dof"
+    original_dir.mkdir(parents=True, exist_ok=True)
+    zero_dir.mkdir(parents=True, exist_ok=True)
+    (original_dir / "recipe.json").write_text(json.dumps(recipe, indent=2) + "\n")
+    zero_recipe = dict(recipe)
+    zero_recipe.update(name="PsiR1Zero", module_name="psi_r1_zero", output="include/vamp/robots/psi_r1_zero.hh",
+                       default_configuration={name: 0.0 for name in recipe["default_configuration"]})
+    (zero_dir / "recipe.json").write_text(json.dumps(zero_recipe, indent=2) + "\n")
     (base / "planning_defaults.json").write_text(json.dumps({
         "active_joints": active, "default_configuration": defaults,
         "end_effectors": k["tool_frames"],

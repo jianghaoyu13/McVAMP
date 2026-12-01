@@ -1,0 +1,58 @@
+{
+  "robot": {
+    "module": "psi_r1",
+    "directory": "robot_description/psi_r1",
+    "urdf": "urdf/Psi_R1.local.urdf",
+    "defaults": "planning_defaults.json",
+    "tcp_frames": ["left_arm_ee_link", "right_arm_ee_link"],
+    "example_joints": {
+      "left_arm_joint1": 0.6,
+      "right_arm_joint1": -0.6,
+      "left_arm_joint4": -1.0,
+      "right_arm_joint4": 1.0
+    }
+  },
+  "initial_poses": {
+    "default": "Original",
+    "presets": {
+      "Original": {"module": "psi_r1", "zero_all_joints": false},
+      "All zeros": {"module": "psi_r1_zero", "zero_all_joints": true}
+    }
+  },
+  "planners": {
+    "RRT-Connect": "rrtc",
+    "AORRTC": "aorrtc",
+    "GRRT*": "grrtstar",
+    "PRM*": "prm",
+    "FCIT*": "fcit"
+  },
+  "planning": {
+    "default_planner": "RRT-Connect",
+    "range": 0.5,
+    "budget": 5000,
+    "optimize": false,
+    "match_orientation": true,
+    "playback_frames": 120
+  },
+  "ik": {
+    "attempts": 5,
+    "seed": 42,
+    "max_evaluations": 120,
+    "position_tolerance_m": 0.003,
+    "orientation_tolerance_deg": 2.0,
+    "rotation_weight": 0.2,
+    "seed_weight": 0.0001
+  },
+  "viewer": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "camera_position": [1.9, 1.2, 1.6],
+    "camera_target": [0.15, 0.0, 1.0],
+    "target_scale": 0.16,
+    "show_collision_spheres": false,
+    "show_planned_trajectory": true,
+    "playback_fps": 30,
+    "trajectory_colors": [[35, 140, 245], [245, 145, 35]],
+    "trajectory_width_px": 3.0
+  }
+}

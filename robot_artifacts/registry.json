@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "base_robots": ["panda", "bimanual_panda"],
+  "variants": [
+    {
+      "id": "psi_r1/original_14dof",
+      "description": "PSI R1: original torso pose, 14 active arm joints"
+    },
+    {
+      "id": "psi_r1/zero_14dof",
+      "description": "PSI R1: zero torso/head/finger pose, 14 active arm joints"
+    }
+  ]
+}

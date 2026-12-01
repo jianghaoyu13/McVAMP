@@ -28,7 +28,9 @@ CAGE = [
 
 IDENTITY = [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 # Reference frame (qw, qx, qy, qz, x, y, z): the end-effector slides in its local x-y plane.
-PLANE_POSE = [0.0, 0.707107, 0.0, 0.707107, 0.354, 0.7, 0.243]
+# Use a unit quaternion: rounded 0.707107 components can push the generated
+# rotation log-map outside its domain near an already-satisfied orientation.
+PLANE_POSE = [0.0, np.sqrt(0.5), 0.0, np.sqrt(0.5), 0.354, 0.7, 0.243]
 
 START = [-1.053, -1.39, 1.878, -1.434, -0.531, 2.386, 2.761]
 GOAL = [-2.132, 1.558, 1.406, -1.452, 0.228, 2.444, -1.034]
