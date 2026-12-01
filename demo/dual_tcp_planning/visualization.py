@@ -63,11 +63,20 @@ class RobotViewer:
                                    position=(0.025, 0, 0.045))
             self.tcp_frames.append(server.scene.add_frame(
                 f"/tcp/{side}", axes_length=0.07, axes_radius=0.003))
-        self.sphere_handles = [server.scene.add_icosphere(
-            f"/spheres/{i}", radius=s.r, position=tuple(s.position), color=(255, 145, 50),
-            opacity=0.25, visible=self.settings["show_collision_spheres"])
-            for i, s in enumerate(backend.module.fk(backend.home))]
+        self.sphere_handles = []
+        self.set_backend(backend, self.settings["show_collision_spheres"])
         server.on_client_connect(self.on_connect)
+
+    def set_backend(self, backend, show_spheres):
+        """Different variants may have different dimensions and sphere counts."""
+        self.clear_trajectory()
+        self.backend = backend
+        for handle in self.sphere_handles:
+            handle.remove()
+        self.sphere_handles = [self.server.scene.add_icosphere(
+            f"/spheres/{i}", radius=s.r, position=tuple(s.position), color=(255, 145, 50),
+            opacity=0.25, visible=show_spheres)
+            for i, s in enumerate(backend.module.fk(backend.home))]
         self.render(backend.home)
 
     def on_connect(self, client):

@@ -1,0 +1,56 @@
+{
+  "name": "PsiR1waist18",
+  "module_name": "psi_r1_waist18",
+  "urdf": "Psi_R1.waist18.spherized.urdf",
+  "srdf": "Psi_R1.waist18.srdf",
+  "end_effector": [
+    "left_arm_ee_link",
+    "right_arm_ee_link"
+  ],
+  "active_joints": [
+    "ankle_pitch_joint",
+    "knee_pitch_joint",
+    "torso_pitch_joint",
+    "torso_yaw_joint",
+    "left_arm_joint1",
+    "left_arm_joint2",
+    "left_arm_joint3",
+    "left_arm_joint4",
+    "left_arm_joint5",
+    "left_arm_joint6",
+    "left_arm_joint7",
+    "right_arm_joint1",
+    "right_arm_joint2",
+    "right_arm_joint3",
+    "right_arm_joint4",
+    "right_arm_joint5",
+    "right_arm_joint6",
+    "right_arm_joint7"
+  ],
+  "default_configuration": {
+    "head_yaw_joint": 0.0,
+    "head_pitch_joint": 0.0,
+    "joint_hand1_link_1_1": 0.0,
+    "joint_hand1_link_1_2": 0.0,
+    "joint_hand1_link_2_1": 0.0,
+    "joint_hand1_link_3_1": 0.0,
+    "joint_hand1_link_4_1": 0.0,
+    "joint_hand1_link_5_1": 0.0,
+    "joint_hand2_link_1_1": 0.0,
+    "joint_hand2_link_1_2": 0.0,
+    "joint_hand2_link_2_1": 0.0,
+    "joint_hand2_link_3_1": 0.0,
+    "joint_hand2_link_4_1": 0.0,
+    "joint_hand2_link_5_1": 0.0
+  },
+  "constraints": true,
+  "resolution": 64,
+  "template": "../../../cricket/resources/templates/fk_template.hh",
+  "subtemplates": [
+    {
+      "name": "ccfk",
+      "template": "../../../cricket/resources/templates/ccfk_template.hh"
+    }
+  ],
+  "output": "include/vamp/robots/psi_r1_waist18.hh"
+}

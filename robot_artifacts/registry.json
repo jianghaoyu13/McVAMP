@@ -9,6 +9,10 @@
     {
       "id": "psi_r1/zero_14dof",
       "description": "PSI R1: zero torso/head/finger pose, 14 active arm joints"
+    },
+    {
+      "id": "psi_r1/waist_18dof",
+      "description": "PSI R1: 4 torso joints and 14 arm joints active"
     }
   ]
 }

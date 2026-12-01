@@ -2,8 +2,10 @@
 set(VAMP_EXTERNAL_ROBOTS
     psi_r1=PsiR1
     psi_r1_zero=PsiR1Zero
+    psi_r1_waist18=PsiR1waist18
 )
 set(VAMP_EXTERNAL_ROBOT_INCLUDE_DIRS
     "${CMAKE_CURRENT_LIST_DIR}/psi_r1/original_14dof/include"
     "${CMAKE_CURRENT_LIST_DIR}/psi_r1/zero_14dof/include"
+    "${CMAKE_CURRENT_LIST_DIR}/psi_r1/waist_18dof/include"
 )

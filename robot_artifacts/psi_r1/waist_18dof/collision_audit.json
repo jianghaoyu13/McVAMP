@@ -1,0 +1,13 @@
+{
+  "sample_count": 257,
+  "seed": 42,
+  "sample_scope": "home plus uniformly sampled full limits of the four waist joints; arms zero",
+  "old_sphere_pair_collisions": 257,
+  "new_sphere_pair_collisions": 244,
+  "mesh_pair_collisions": 19,
+  "mesh_collisions_missed_by_refined_spheres": 0,
+  "home_mesh_clearance_m": 0.050067274543037846,
+  "home_refined_sphere_clearance_m": 0.003020141848509808,
+  "mesh_checker": "coal 3.0.1 BVHModelOBBRSS, supplied collision meshes",
+  "limitations": "Finite sampling supplements conservative AABB-cell coverage. Other links retain the existing sphere model."
+}

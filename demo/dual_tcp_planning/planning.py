@@ -1,13 +1,12 @@
-"""Bounded dual-arm IK, VAMP planner dispatch, and trajectory validation."""
+"""Native projection IK, VAMP planner dispatch, and trajectory validation."""
 
 import json
 import time
 
 import numpy as np
-from config import load_config
+from config import ROOT, load_config
+from ik import ProjectionIK
 from kinematics import Kinematics
-from scipy.optimize import least_squares
-from scipy.spatial.transform import Rotation
 
 import vamp
 
@@ -17,6 +16,7 @@ class PlannerBackend:
         self.config = config or load_config()
         self.preset_name = preset_name or self.config.initial_poses["default"]
         preset = self.config.initial_poses["presets"][self.preset_name]
+        self.preset = preset
         self.ik_settings = self.config.data["ik"]
         robot_name = preset["module"]
         if robot_name not in vamp.robots:
@@ -27,65 +27,40 @@ class PlannerBackend:
         self.defaults = json.loads(self.config.defaults_path.read_text())["default_configuration"]
         if preset["zero_all_joints"]:
             self.defaults = dict.fromkeys(self.defaults, 0.0)
+        self.collision_urdf_path = self.config.model_dir / "urdf/Psi_R1.spherized.urdf"
+        self.collision_srdf_path = self.config.model_dir / "urdf/Psi_R1.srdf"
+        if preset.get("artifact_variant"):
+            folder = ROOT / "robot_artifacts" / preset["artifact_variant"]
+            artifact = json.loads((folder / "recipe.json").read_text())
+            metadata = json.loads((folder / "metadata.json").read_text())
+            if (metadata["module"] != robot_name or metadata["dimension"] != self.module.dimension()
+                    or metadata["sphere_count"] != self.module.n_spheres()):
+                raise ValueError("Installed robot module does not match the artifact metadata. Rebuild and install the current wheel.")
+            self.defaults.update(artifact["default_configuration"])
+            self.collision_urdf_path = (folder / artifact["urdf"]).resolve()
+            self.collision_srdf_path = (folder / artifact["srdf"]).resolve()
+        self.defaults.update(preset.get("home_joints", {}))
         self.home = np.array([self.defaults[n] for n in self.names], dtype=np.float32)
         self.kinematics = Kinematics(self.names, self.defaults, self.config.urdf_path,
                                      self.config.data["robot"]["tcp_frames"])
-        self.lower = np.asarray(self.module.lower_bounds(), dtype=float)
-        self.upper = np.asarray(self.module.upper_bounds(), dtype=float)
-        self.arms = [[i for i, name in enumerate(self.names) if name.startswith(side + "_arm_")]
-                     for side in ("left", "right")]
+        self.shared_joints = [i for i, name in enumerate(self.names)
+                              if not name.startswith(("left_arm_", "right_arm_"))]
         self.environment = vamp.Environment()
+        self.ik = ProjectionIK(self.module, self.kinematics, self.environment, self.home, self.ik_settings)
 
     def example_configuration(self):
         values = dict(self.defaults)
         values.update(self.config.data["robot"]["example_joints"])
+        values.update(self.preset.get("example_joints", {}))
         return np.array([values[n] for n in self.names], dtype=np.float32)
 
     def errors(self, q, targets):
-        return [(float(np.linalg.norm(pose[:3, 3] - target[:3, 3])),
-                 float(Rotation.from_matrix(target[:3, :3] @ pose[:3, :3].T).magnitude()))
-                for pose, target in zip(self.kinematics.poses(q), targets)]
+        return self.ik.errors(q, targets)
 
     def inverse(self, start, targets, match_orientation=None, attempts=None):
         if match_orientation is None:
             match_orientation = self.config.data["planning"]["match_orientation"]
-        attempts = self.ik_settings["attempts"] if attempts is None else attempts
-        rng = np.random.default_rng(self.ik_settings["seed"])
-        best = None
-        for attempt in range(attempts):
-            candidate = np.array(start, dtype=float)
-            for side, indices in enumerate(self.arms):
-                seed = (start[indices] if attempt == 0 else self.home[indices] if attempt == 1
-                        else rng.uniform(self.lower[indices], self.upper[indices]))
-                seed = np.clip(seed, self.lower[indices] + 1e-7, self.upper[indices] - 1e-7)
-
-                def residual(arm_q):
-                    full = candidate.copy()
-                    full[indices] = arm_q
-                    pose = self.kinematics.pose(side, full)
-                    error = list(pose[:3, 3] - targets[side][:3, 3])
-                    if match_orientation:
-                        error.extend(self.ik_settings["rotation_weight"] * Rotation.from_matrix(
-                            targets[side][:3, :3] @ pose[:3, :3].T).as_rotvec())
-                    # Tiny preference for the seed resolves redundancy without imposing a posture.
-                    return np.r_[error, self.ik_settings["seed_weight"] * (arm_q - seed)]
-
-                solution = least_squares(residual, seed, bounds=(self.lower[indices], self.upper[indices]),
-                                         max_nfev=self.ik_settings["max_evaluations"], ftol=1e-8, xtol=1e-8, gtol=1e-8)
-                candidate[indices] = solution.x
-            candidate = candidate.astype(np.float32)
-            errors = self.errors(candidate, targets)
-            score = max(p for p, _ in errors) + (self.ik_settings["rotation_weight"] * max(r for _, r in errors) if match_orientation else 0)
-            if best is None or score < best[0]:
-                best = score, errors
-            if all(p <= self.ik_settings["position_tolerance_m"] and (not match_orientation
-                    or r <= np.deg2rad(self.ik_settings["orientation_tolerance_deg"])) for p, r in errors):
-                if self.module.validate(candidate, self.environment, check_bounds=True):
-                    return candidate
-        detail = " / ".join(f"{p * 1000:.1f} mm, {np.rad2deg(r):.1f}°" for p, r in best[1])
-        raise ValueError("No collision-free IK solution found within the configured attempts. "
-                         "The target may be unreachable, orientation-limited, or self-colliding. "
-                         f"Best attempt (left / right): {detail}")
+        return self.ik.solve(start, targets, match_orientation, attempts)
 
     def solve(self, start, targets, planner_name=None, range_=None, budget=None,
               match_orientation=None, optimize=None):

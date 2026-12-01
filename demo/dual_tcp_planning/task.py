@@ -34,6 +34,17 @@ class DualTCPTask:
         self.lock = threading.RLock()
         self.pool = ThreadPoolExecutor(max_workers=1)
         self._bind_events()
+        self.update_model_info()
+
+    def update_model_info(self):
+        left, right = self.config.data["robot"]["tcp_frames"]
+        mode = ("Torso and both arms use joint IK. Head and fingers are fixed." if self.backend.shared_joints
+                else "Torso, head, and fingers are fixed.")
+        self.ui.model_info.content = (f"TCP frames: `{left}` / `{right}`.\n\n"
+            f"{self.backend.module.dimension()} active joints, {self.backend.module.n_spheres()} collision spheres. "
+            f"{mode}\n\nIK: native C++ projection ({self.config.data['ik'].get('method', 'InnerLM')}). "
+            "Empty environment. Only goal TCP poses are constrained; "
+            "intermediate motion follows the selected planner.")
 
     def _bind_events(self):
         for handle in self.viewer.targets:
@@ -91,10 +102,11 @@ class DualTCPTask:
                 return
             self.invalidate()
             self.backend = backend
-            self.viewer.backend = backend
+            self.viewer.set_backend(backend, self.ui.spheres.value)
             self.state.current = backend.home.copy()
             self.viewer.render(self.state.current)
             self.viewer.set_targets(backend.kinematics.poses(self.state.current))
+            self.update_model_info()
             valid = backend.module.validate(backend.home, backend.environment, check_bounds=True)
             validity = "Start pose validated." if valid else "Start is in collision or outside joint limits."
             self.ui.status.content = f"**Initial pose | {backend.preset_name}**\n\n{validity} Robot and TCP targets reset."

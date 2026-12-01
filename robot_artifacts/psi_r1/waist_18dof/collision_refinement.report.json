@@ -1,0 +1,62 @@
+{
+  "method": "AABB cell-circumscribed spheres",
+  "config_sha256": "c5579668332cd5cb3d38e62bdaa9756264f674be9a0e74e7857984051f1deacc",
+  "source_urdf_sha256": "f2e6ee45d2078b27099fbe97224dada76fa6bc8d5d4a9cd622f8f58ca501222d",
+  "source_mesh_urdf_sha256": "eadc17f6a6cdddca4947c8c4347de9ef296d1a6db72351174d75633d72d48f73",
+  "links": {
+    "body_link2": {
+      "mesh": "../../../robot_description/psi_r1/meshes/body_link2_collisions.obj",
+      "mesh_sha256": "4ee5a13e2f7405cc8b7dce8c936c2dbde024ae1fdd05a591e9965af9e7dc7204",
+      "bounds": [
+        [
+          -0.0775,
+          -0.0775,
+          -0.12
+        ],
+        [
+          0.4775,
+          0.0775,
+          0.12
+        ]
+      ],
+      "divisions": [
+        4,
+        2,
+        3
+      ],
+      "sphere_count": 24,
+      "radius_m": 0.08897321220032468,
+      "mesh_volume_m3": 0.020645999999999994,
+      "aabb_volume_m3": 0.020645999999999998,
+      "coverage": "Each complete AABB cell is contained in its circumscribed sphere"
+    },
+    "body_link4": {
+      "mesh": "../../../robot_description/psi_r1/meshes/body_link4_collisions.obj",
+      "mesh_sha256": "bfae854929948c231304f9aed3f8eef527048cd7565fb9021c601a8e5ef13f0d",
+      "bounds": [
+        [
+          -0.152292,
+          -0.177723,
+          0.127568
+        ],
+        [
+          0.172614,
+          0.177744,
+          0.698375
+        ]
+      ],
+      "divisions": [
+        3,
+        3,
+        3
+      ],
+      "sphere_count": 27,
+      "radius_m": 0.12448013566112957,
+      "mesh_volume_m3": 0.0659244189705493,
+      "aabb_volume_m3": 0.06592441897054932,
+      "coverage": "Each complete AABB cell is contained in its circumscribed sphere"
+    }
+  },
+  "total_spheres": 77,
+  "output_sha256": "119f3675475ac941713bc7b10e34eaac2f56c09ec9975c3c89713c8c982d141e"
+}

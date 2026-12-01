@@ -1,4 +1,4 @@
-"""Stateless forward kinematics for the two configured TCP frames."""
+"""Independent URDF forward kinematics for display and goal-error validation."""
 
 import xml.etree.ElementTree as ET
 
@@ -7,7 +7,7 @@ from scipy.spatial.transform import Rotation
 
 
 class Kinematics:
-    """Small, stateless URDF FK evaluator; the torso/head/finger values are fixed."""
+    """Stateless URDF FK with selected active joints and fixed values for the rest."""
 
     def __init__(self, names, defaults, urdf_path, tcp_frames):
         joints = ET.parse(urdf_path).getroot().findall("joint")
@@ -46,4 +46,4 @@ class Kinematics:
         return transform
 
     def poses(self, q):
-        return [self.pose(side, q) for side in (0, 1)]
+        return [self.pose(side, q) for side in range(len(self.chains))]

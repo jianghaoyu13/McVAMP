@@ -3,6 +3,7 @@
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 from scipy.spatial.distance import cdist
+from scipy.spatial.transform import Rotation
 import xml.etree.ElementTree as ET
 from planning import PlannerBackend
 from visualization import tcp_path_segments
@@ -18,7 +19,7 @@ def check_preset(config, preset_name):
     import yourdfpy
 
     urdf = yourdfpy.URDF.load(str(config.urdf_path), load_meshes=False)
-    collision_links = ET.parse(config.model_dir / "urdf/Psi_R1.spherized.urdf").getroot().findall("link")
+    collision_links = ET.parse(backend.collision_urdf_path).getroot().findall("link")
     assert backend.module.validate(backend.home, backend.environment, check_bounds=True)
     if config.initial_poses["presets"][preset_name]["zero_all_joints"]:
         assert all(value == 0 for value in backend.defaults.values())
@@ -43,11 +44,18 @@ def check_preset(config, preset_name):
         np.testing.assert_allclose(expected[rows], actual[cols], atol=5e-6, rtol=0)
     print(f"PASS {preset_name}: home valid; TCPs and all collision spheres match full URDF")
     targets = backend.kinematics.poses(backend.example_configuration())
+    unchanged = backend.inverse(backend.home, backend.kinematics.poses(backend.home))
+    np.testing.assert_array_equal(unchanged, backend.home)
     for label, name in config.planners.items():
         result = backend.solve(backend.home, targets, planner_name=name, budget=2000)
         assert all(p <= config.data["ik"]["position_tolerance_m"] and (
             not config.data["planning"]["match_orientation"]
             or r <= np.deg2rad(config.data["ik"]["orientation_tolerance_deg"])) for p, r in result["errors"])
+        if backend.shared_joints:
+            assert np.linalg.norm(result["points"][-1, backend.shared_joints] -
+                                  backend.home[backend.shared_joints]) > 1e-3, "Shared torso joints did not participate in IK"
+        assert backend.module.satisfied(result["points"][-1], backend.ik.constraints(
+            targets, config.data["planning"]["match_orientation"]), backend.ik.projection)
         print(f"PASS {preset_name} / {label}: {len(result['points'])} frames; errors {result['errors']}")
     segments = tcp_path_segments(backend.kinematics, result["points"])
     for side, tcp_frame in enumerate(config.data["robot"]["tcp_frames"]):
@@ -58,6 +66,18 @@ def check_preset(config, preset_name):
             urdf.update_cfg(values)
             np.testing.assert_allclose(segments[side][i, 0], urdf.get_transform(tcp_frame)[:3, 3], atol=1e-7)
     print("PASS both TCP trajectory curves match independent URDF FK")
+    # Change only target orientations. Position-only mode must actually release
+    # those rows, rather than accidentally holding the requested orientations.
+    positions_only = [target.copy() for target in targets]
+    for target in positions_only:
+        target[:3, :3] = Rotation.from_euler("z", 1.0).as_matrix() @ target[:3, :3]
+    position_result = backend.solve(backend.home, positions_only, budget=2000, match_orientation=False)
+    assert all(p <= config.data["ik"]["position_tolerance_m"] for p, _ in position_result["errors"])
+    assert any(r > np.deg2rad(config.data["ik"]["orientation_tolerance_deg"])
+               for _, r in position_result["errors"])
+    assert backend.module.satisfied(position_result["points"][-1], backend.ik.constraints(
+        positions_only, False), backend.ik.projection)
+    print("PASS native task-space constraints; position-only IK releases target orientation; unchanged goals preserve posture")
     far = [t.copy() for t in targets]
     far[0][:3, 3] = [10, 10, 10]
     try:

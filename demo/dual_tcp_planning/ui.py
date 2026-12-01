@@ -28,6 +28,4 @@ class ControlPanel:
         self.speed = gui.add_slider("Playback speed (fps)", min=5, max=60, step=5, initial_value=viewer["playback_fps"])
         self.status = gui.add_markdown("**Ready** · Targets are at the current TCP poses.")
         left, right = config.data["robot"]["tcp_frames"]
-        gui.add_markdown(f"TCP frames: `{left}` / `{right}`.\n\n"
-            "Torso, head, and fingers are fixed. Empty environment; existing 35-sphere collision model.\n\n"
-            "Only goal TCP poses are constrained; intermediate motion follows the selected planner.")
+        self.model_info = gui.add_markdown(f"TCP frames: `{left}` / `{right}`.")

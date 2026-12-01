@@ -16,7 +16,22 @@
     "default": "Original",
     "presets": {
       "Original": {"module": "psi_r1", "zero_all_joints": false},
-      "All zeros": {"module": "psi_r1_zero", "zero_all_joints": true}
+      "All zeros": {"module": "psi_r1_zero", "zero_all_joints": true},
+      "Waist + arms (18 DOF)": {
+        "module": "psi_r1_waist18",
+        "artifact_variant": "psi_r1/waist_18dof",
+        "zero_all_joints": true,
+        "example_joints": {
+          "ankle_pitch_joint": -0.05,
+          "knee_pitch_joint": 0.15,
+          "torso_pitch_joint": 0.1,
+          "torso_yaw_joint": 0.15,
+          "left_arm_joint1": 0.4,
+          "right_arm_joint1": -0.4,
+          "left_arm_joint4": -0.5,
+          "right_arm_joint4": 0.5
+        }
+      }
     }
   },
   "planners": {
@@ -35,13 +50,15 @@
     "playback_frames": 120
   },
   "ik": {
-    "attempts": 5,
+    "attempts": 64,
     "seed": 42,
-    "max_evaluations": 120,
+    "method": "InnerLM",
+    "max_iterations": 120,
+    "projection_tolerance": 1e-08,
+    "descend_rate": 0.5,
+    "seed_perturbation": 0.2,
     "position_tolerance_m": 0.003,
-    "orientation_tolerance_deg": 2.0,
-    "rotation_weight": 0.2,
-    "seed_weight": 0.0001
+    "orientation_tolerance_deg": 2.0
   },
   "viewer": {
     "host": "127.0.0.1",
