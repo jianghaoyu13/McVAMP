@@ -68,7 +68,7 @@
     {
       "role": "urdf",
       "path": "robot_artifacts/psi_r1/waist_18dof/Psi_R1.waist18.spherized.urdf",
-      "sha256": "119f3675475ac941713bc7b10e34eaac2f56c09ec9975c3c89713c8c982d141e"
+      "sha256": "6130b917d0752fabb5967ac5c3a85b52103e0399fcca004d457907c41a4f6fff"
     },
     {
       "role": "template",
@@ -88,9 +88,9 @@
   ],
   "header": {
     "path": "include/vamp/robots/psi_r1_waist18.hh",
-    "sha256": "1dbcf3b398fe10a6a489b491e11f2bd53863e5eec62108519755d5ca3d3281ca"
+    "sha256": "8ed6d13832bbf758fd1c60e3d54db7df85a947adff186e58b68920c01a76e258"
   },
-  "codegen_sha256": "51795e06213b59d7922293e47dced1574e144d5d349c15ce107fbf681bf1e203",
+  "codegen_sha256": "f805cd924d211b65577fdfa7ae203850a143dbe5c017a1367ae5918f36bd24d5",
   "generator": {
     "project": "cricket",
     "revision": "b87a5b3f13b96628b7cf393d575ada2b0ccd9aa8"

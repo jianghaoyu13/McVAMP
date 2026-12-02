@@ -64,7 +64,7 @@
     {
       "role": "urdf",
       "path": "robot_description/psi_r1/urdf/Psi_R1.spherized.urdf",
-      "sha256": "f2e6ee45d2078b27099fbe97224dada76fa6bc8d5d4a9cd622f8f58ca501222d"
+      "sha256": "2c1d2c2627fa0a74ddf7a50d632ce6194728fcc0fb52893abd6b4cbbdb6a7ce3"
     },
     {
       "role": "template",
@@ -84,9 +84,9 @@
   ],
   "header": {
     "path": "include/vamp/robots/psi_r1.hh",
-    "sha256": "1fb495f080f6fd12825c3e8d2731df971cbdb8c8914299ae0781e4a009928489"
+    "sha256": "078aefd3742da80f061d858f3f4bd403ce9a2a53aa02a0ae923977e1a924a9f1"
   },
-  "codegen_sha256": "702458dcd298666a8bf6c1a8ed25d8266b78044f956b0e7477aba7d30f1285c3",
+  "codegen_sha256": "bf056788889778227946b48a0ef14a41a2171f441e80a1337addd1d881c7a2ff",
   "generator": {
     "project": "cricket",
     "revision": "b87a5b3f13b96628b7cf393d575ada2b0ccd9aa8"

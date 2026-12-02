@@ -30,6 +30,13 @@ print(robot.actuated_joint_names)
 
 ### 模型版本
 
+双手安装方向已统一修正：`joint_hand1_link_base`、`joint_hand2_link_base`
+使用 `rpy="0 0 0"`，相对先前版本绕局部 Z 轴翻转约 180°，安装 `xyz`
+保持原值。标准、本地、COS、XY、rev1 及球化版本使用同一修正；demo 直接
+加载模型，不再叠加手部旋转。现有 `left_arm_ee_link`、`right_arm_ee_link`
+位于安装关节上游，TCP 定义、轨迹关节角和自由度保持不变。手掌碰撞球则
+随安装方向变化，相关生成代码和运行环境中的 wheel 需要同步更新。
+
 - `Psi_R1.urdf`：保留原始 ROS `package://psi_r1/` 引用。
 - `Psi_R1.local.urdf`：本项目本地加载入口，与标准版本仅资源路径不同。
 - `Psi_R1_XY.urdf`：固定了 ankle、knee 两个关节，与标准版本自由度不同。

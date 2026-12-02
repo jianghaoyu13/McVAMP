@@ -7,6 +7,7 @@ import numpy as np
 import viser
 
 from timeline import PlaybackClock, Timeline
+from presets import load_presets
 from ui import ControlPanel
 from viewer import RobotViewer
 
@@ -17,14 +18,19 @@ class TrajectoryApp:
         self.server = viser.ViserServer(host="127.0.0.1", port=port, label="PSI R1 | 轨迹回放")
         self.lock = threading.RLock()
         self.playlist = []
+        self.presets = load_presets()
+        self.active_preset = None
+        self.playlist_baseline = catalog.baseline.copy()
+        self.playlist_initial_pose = catalog.baseline_label
         self.timeline = Timeline([], catalog.spec.names, catalog.baseline)
         self.clock = PlaybackClock()
         self.exact_frame = None
         self.last_inspection = 0.0
         self.viewer = RobotViewer(self.server, catalog.spec)
-        self.ui = ControlPanel(self.server, catalog)
+        self.ui = ControlPanel(self.server, catalog, self.presets)
         self._bind()
         self.rebuild()
+        self.update_preset_info()
 
     def _bind(self):
         # Viser invokes callbacks on programmatic value assignments too. Only
@@ -38,6 +44,11 @@ class TrajectoryApp:
             (handle.on_click if click else handle.on_update)(event)
 
         u = self.ui
+        bind(u.preset_category, self.select_preset_category)
+        bind(u.preset, self.update_preset_info)
+        bind(u.load_preset, lambda: self.load_preset(False), True)
+        bind(u.play_preset, lambda: self.load_preset(True), True)
+        bind(u.preset_pause, self.toggle_play, True)
         bind(u.mode, self.rebuild)
         bind(u.clip, self.select_clip)
         bind(u.add, self.add_clip, True)
@@ -57,6 +68,53 @@ class TrajectoryApp:
         bind(u.paths, lambda: self.viewer.show_curves(u.paths.value))
         bind(u.units, lambda: self.render(force=True))
         bind(u.seam, self.update_seam_details)
+
+    def selected_preset(self):
+        return next(p for p in self.presets if p.title == self.ui.preset.value)
+
+    def select_preset_category(self):
+        self.ui.preset.options = tuple(p.title for p in self.presets if p.category == self.ui.preset_category.value)
+        self.update_preset_info()
+
+    def update_preset_info(self):
+        preset = self.selected_preset()
+        missing = preset.missing_files(self.catalog)
+        self.ui.load_preset.disabled = self.ui.play_preset.disabled = bool(missing)
+        header = f"### 待选：{preset.title}\n{preset.description}\n\n起始状态：{preset.initial_pose}\n\n"
+        if missing:
+            self.ui.preset_info.content = header + "**当前轨迹目录缺少文件，无法载入：**\n\n" + "、".join(missing)
+            return
+        timeline = preset.timeline(self.catalog)
+        gaps = [float(np.max(np.abs(d))) for d in timeline.seams]
+        max_gap = max(gaps, default=0.0)
+        gap_summary = ("录制关节端点连续（最大差 ≤ 1e-5 rad）。" if max_gap <= 1e-5 else
+                       f"**存在关节接缝：最大 {max_gap:.6f} rad**；保留跳变，未补线上关节衔接。")
+        lines = []
+        for i, (step, clip) in enumerate(zip(preset.steps, timeline.clips)):
+            lines.append(f"{i + 1}. **{step.label}** · `{step.file}` · "
+                         f"{timeline.starts[i]:.3f}–{timeline.starts[i] + clip.duration:.3f} s\n\n"
+                         f"   未回放的线上环节：{step.omitted}")
+        self.ui.preset_info.content = (header + f"共 **{len(preset.steps)}** 段，录制片段总时长 "
+            f"**{timeline.duration:.3f} s**。\n\n{gap_summary}\n\n" + "\n\n".join(lines))
+
+    def load_preset(self, play):
+        preset = self.selected_preset()
+        if preset.missing_files(self.catalog):
+            self.update_preset_info()
+            return
+        self.clock.pause()
+        self.active_preset = preset
+        self.playlist_baseline = preset.baseline(self.catalog)
+        self.playlist_initial_pose = preset.initial_pose
+        self.playlist = [step.file for step in preset.steps]
+        self.ui.mode.value = "顺序组合"
+        self.refresh_queue()
+        self.ui.preset_status.content = f"正在载入：**{preset.title}** · 正在绘制 TCP 路径。"
+        self.rebuild()
+        if play:
+            self.exact_frame = None
+            self.clock.play()
+            self.render(force=True)
 
     def selected_queue_index(self):
         options = list(self.ui.items.options)
@@ -80,10 +138,12 @@ class TrajectoryApp:
             duration = self.catalog.trajectories[name].duration
             lines.append(f"{i + 1}. `{name}` · {starts:.3f}–{starts + duration:.3f} s")
             starts += duration
-        self.ui.playlist_info.content = ("\n".join(lines) + f"\n\n**组合总时长：{starts:.3f} s**"
+        self.ui.playlist_info.content = ("\n".join(lines) + f"\n\n**组合录制时长：{starts:.3f} s**"
+                                         f"\n\n起始补齐姿态：{self.playlist_initial_pose}"
                                          if lines else "组合列表为空。")
 
     def add_clip(self):
+        self.active_preset = None
         self.playlist.append(self.ui.clip.value)
         self.ui.mode.value = "顺序组合"
         self.refresh_queue(len(self.playlist) - 1)
@@ -92,6 +152,7 @@ class TrajectoryApp:
     def edit_queue(self, direction):
         if not self.playlist:
             return
+        self.active_preset = None
         index = self.selected_queue_index()
         if direction == 0:
             self.playlist.pop(index)
@@ -104,6 +165,9 @@ class TrajectoryApp:
         self.rebuild()
 
     def clear_queue(self):
+        self.active_preset = None
+        self.playlist_baseline = self.catalog.baseline.copy()
+        self.playlist_initial_pose = self.catalog.baseline_label
         self.playlist.clear()
         self.refresh_queue()
         self.rebuild()
@@ -117,8 +181,8 @@ class TrajectoryApp:
         self.clock.pause()
         self.ui.queue_folder.visible = self.ui.mode.value == "顺序组合"
         names = [self.ui.clip.value] if self.ui.mode.value == "单条轨迹" else self.playlist
-        self.timeline = Timeline([self.catalog.trajectories[n] for n in names],
-                                 self.catalog.spec.names, self.catalog.baseline)
+        baseline = self.catalog.baseline if self.ui.mode.value == "单条轨迹" else self.playlist_baseline
+        self.timeline = Timeline([self.catalog.trajectories[n] for n in names], self.catalog.spec.names, baseline)
         self.clock.duration = self.timeline.duration
         self.clock.seek(0)
         self.exact_frame = None
@@ -210,11 +274,13 @@ class TrajectoryApp:
 
     def render(self, force=False):
         u = self.ui
+        u.preset_pause.disabled = self.timeline.duration == 0
         u.play.label = "暂停" if self.clock.playing else "播放"
         u.time.value = self.clock.position
         if not self.timeline.clips:
             self.viewer.render(self.catalog.baseline)
             u.status.content = "**组合列表为空** · 选择轨迹并添加到组合，或切换到单条轨迹。"
+            u.preset_status.content = u.status.content
             u.joints.content = "当前显示基准姿态。"
             return
         frame = self.exact_frame or self.timeline.sample(self.clock.position, u.interpolation.value)
@@ -232,6 +298,16 @@ class TrajectoryApp:
             f"采样点 **{frame.point + 1}/{len(clip.times)}** · {note}\n\n"
             f"记录 {len(clip.names)} 关节 · 运动 {len(clip.moving_names)} 关节" +
             ("\n\n**位置限位告警：** " + "；".join(clip.warnings) if clip.warnings else ""))
+        preset = self.active_preset if self.ui.mode.value == "顺序组合" else None
+        if preset is not None:
+            step = preset.steps[frame.segment]
+            context = (f"**当前组合：{preset.title}**\n\n"
+                       f"**当前阶段：{step.label}**\n\n"
+                       f"**未回放的线上环节：** {step.omitted}\n\n")
+            u.status.content = context + u.status.content
+        else:
+            context = "**当前回放：单条轨迹 / 自定义组合**\n\n"
+        u.preset_status.content = u.status.content if preset is not None else context + u.status.content
         factor = 180 / np.pi if u.units.value == "°" else 1.0
         moving = set(clip.moving_names)
         rows = []

@@ -11,6 +11,7 @@ import yourdfpy
 from data import RobotSpec, URDF_PATH, load_catalog, parse_trajectory
 from timeline import PlaybackClock, Timeline
 from viewer import TCP_NAMES, tcp_segments
+from presets import load_presets
 
 
 def self_test(catalog):
@@ -184,6 +185,54 @@ def self_test(catalog):
             if all(n in clips for n in discontinuous):
                 timeline = Timeline([clips[n] for n in discontinuous], catalog.spec.names, catalog.baseline)
                 self.assertGreater(np.max(np.abs(timeline.seams[0])), 1)
+
+        def test_business_presets_and_recorded_durations(self):
+            presets = load_presets()
+            self.assertEqual(len({p.id for p in presets}), len(presets))
+            available = 0
+            for preset in presets:
+                if preset.missing_files(catalog):
+                    continue
+                available += 1
+                with self.subTest(preset=preset.id):
+                    timeline = preset.timeline(catalog)
+                    self.assertEqual(len(timeline.clips), len(preset.steps))
+                    self.assertAlmostEqual(timeline.duration, sum(c.duration for c in timeline.clips))
+                    self.assertTrue(all(step.label and step.omitted for step in preset.steps))
+                    if preset.category == "推荐组合":
+                        self.assertTrue(all(np.max(np.abs(d)) <= 1e-5 for d in timeline.seams))
+                    # A base-navigation stage must not introduce synthetic time or samples.
+                    self.assertEqual(timeline.offsets[-1], sum(len(c.times) for c in timeline.clips))
+                    np.testing.assert_allclose(timeline.sample(timeline.duration).q,
+                                               timeline.configurations[-1][-1])
+            print(f"CHECK: {available}/{len(presets)} business presets available in this directory")
+
+        def test_preset_partial_start_uses_grasp_pose(self):
+            preset = next(p for p in load_presets() if p.id == "shoe_upper_1_roundtrip")
+            if preset.missing_files(catalog):
+                self.skipTest("Preset's source files not in custom directory")
+            baseline = preset.baseline(catalog)
+            home = catalog.trajectories["shoe_home.yaml"]
+            for name, value in zip(home.names, home.positions[-1]):
+                self.assertEqual(baseline[catalog.spec.names.index(name)], value)
+            original = catalog.baseline.copy()
+            timeline = preset.timeline(catalog)
+            lift = catalog.trajectories["shoe_lift.yaml"]
+            for name in ("left_arm_joint3", "right_arm_joint1", "head_pitch_joint"):
+                index = catalog.spec.names.index(name)
+                self.assertNotIn(name, lift.names)
+                self.assertEqual(timeline.sample(0).q[index], baseline[index])
+            self.assertAlmostEqual(float(np.max(np.abs(timeline.seams[0]))), .8864835426918072)
+            np.testing.assert_array_equal(catalog.baseline, original)
+
+        def test_missing_preset_files_do_not_fall_back(self):
+            from dataclasses import replace
+            preset = next(p for p in load_presets() if p.id == "shoe_upper_1_roundtrip")
+            subset = replace(catalog, trajectories={})
+            self.assertIn("shoe_home.yaml", preset.missing_files(subset))
+            self.assertIn("shoe_upper_1.yaml", preset.missing_files(subset))
+            with self.assertRaisesRegex(ValueError, "组合缺少文件"):
+                preset.timeline(subset)
 
         def test_tcp_curve_endpoints_and_no_cross_clip_segment(self):
             fk = yourdfpy.URDF.load(str(URDF_PATH), load_meshes=False)

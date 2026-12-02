@@ -1511,7 +1511,7 @@
     <origin rpy="0 0 0" xyz="0.0 0.0 0.0" />
   </joint>
   <joint name="joint_hand1_link_base" type="fixed">
-    <origin xyz="0. 0. 0." rpy="0. 0. 3.1415925" />
+    <origin xyz="0. 0. 0." rpy="0 0 0" />
     <parent link="flange_link_1" />
     <child link="hand1_link_base" />
   </joint>
@@ -1598,7 +1598,7 @@
     <mimic joint="joint_hand1_link_5_1" multiplier="1.0" offset="0.0" />
   </joint>
   <joint name="joint_hand2_link_base" type="fixed">
-    <origin xyz="0. 0. 0.033" rpy="0. 0. 3.1415925" />
+    <origin xyz="0. 0. 0.033" rpy="0 0 0" />
     <parent link="flange_link_2" />
     <child link="hand2_link_base" />
   </joint>

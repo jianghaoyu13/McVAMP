@@ -1,13 +1,27 @@
 """Chinese playback, playlist, and inspection controls."""
 
+from presets import REPLAY_NOTICE
+
 
 class ControlPanel:
-    def __init__(self, server, catalog):
+    def __init__(self, server, catalog, presets):
         gui = server.gui
         gui.configure_theme(control_width="large")
         gui.add_markdown("## PSI R1 · 离散轨迹回放\n"
                          "蓝色：左手 TCP · 橙色：右手 TCP。按录制时间播放，接缝保留原始跳变。")
         tabs = gui.add_tab_group()
+        with tabs.add_tab("业务组合"):
+            gui.add_markdown("根据 `trajectory_names.md` 编排，按原始录制顺序播放。\n\n" + REPLAY_NOTICE)
+            categories = list(dict.fromkeys(p.category for p in presets))
+            self.preset_category = gui.add_dropdown("组合分类", options=categories)
+            titles = [p.title for p in presets if p.category == categories[0]]
+            self.preset = gui.add_dropdown("待选组合", options=titles)
+            self.load_preset = gui.add_button("仅载入组合")
+            self.play_preset = gui.add_button("载入并播放", color="blue")
+            self.preset_pause = gui.add_button("暂停/继续回放")
+            self.preset_status = gui.add_markdown("")
+            self.preset_info = gui.add_markdown("")
+            gui.add_markdown("切换到“播放”页可拖动时间、调速、单步及编辑组合；编辑后作为自定义组合播放。")
         with tabs.add_tab("播放"):
             self.mode = gui.add_dropdown("播放来源", options=("单条轨迹", "顺序组合"))
             names = list(catalog.trajectories)

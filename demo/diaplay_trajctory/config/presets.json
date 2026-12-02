@@ -1,0 +1,866 @@
+[
+  {
+    "id": "carton_upper",
+    "title": "上层补箱：取箱 → 抬箱 → 放箱 → 撤臂",
+    "category": "推荐组合",
+    "description": "上层补箱四段业务顺序；从取箱接近首帧开始，止于撤臂。",
+    "steps": [
+      {
+        "file": "carton_upper_pick.yaml",
+        "label": "上层补箱：接近取箱位",
+        "omitted": "此前前往 BOX 取箱区的在线导航未录制；到位后的手部抓箱动作未录制。"
+      },
+      {
+        "file": "carton_upper_lift.yaml",
+        "label": "上层补箱：抬箱并收至胸前",
+        "omitted": "随后离开取箱区、转向并前往格口的在线底盘导航未录制；真实导航与上身动作的并行时序未知。"
+      },
+      {
+        "file": "carton_upper_place.yaml",
+        "label": "上层补箱：前伸下放",
+        "omitted": "目标格口处的底盘接近/对正未录制；放箱后的手部释放动作未录制。"
+      },
+      {
+        "file": "carton_upper_retract.yaml",
+        "label": "上层补箱：放箱后撤臂",
+        "omitted": "手部释放和后续底盘退让/返程未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "carton_lower_home",
+    "title": "下层补箱 → 返回鞋盒抓取姿态",
+    "category": "推荐组合",
+    "description": "下层补箱四段，加已有撤臂到抓取位的关节衔接。",
+    "steps": [
+      {
+        "file": "carton_lower_pick.yaml",
+        "label": "下层补箱：接近取箱位",
+        "omitted": "此前前往 BOX 取箱区的在线导航未录制；到位后的手部抓箱动作未录制。"
+      },
+      {
+        "file": "carton_lower_lift.yaml",
+        "label": "下层补箱：抬箱并收至胸前",
+        "omitted": "随后离开取箱区、转向并前往格口的在线底盘导航未录制；真实导航与上身动作的并行时序未知。"
+      },
+      {
+        "file": "carton_lower_place.yaml",
+        "label": "下层补箱：前伸下放",
+        "omitted": "目标格口处的底盘接近/对正未录制；放箱后的手部释放动作未录制。"
+      },
+      {
+        "file": "carton_lower_retract.yaml",
+        "label": "下层补箱：放箱后撤臂",
+        "omitted": "手部释放和后续底盘退让/返程未录制。"
+      },
+      {
+        "file": "link_carton_lower_home.yaml",
+        "label": "从下层补箱撤臂姿态返回鞋盒抓取姿态",
+        "omitted": "该段只恢复关节姿态；返回 C1 抓取区的底盘导航和下一次抓取未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "shoe_lower_1_roundtrip",
+    "title": "下层鞋盒 1：去程 → 回程",
+    "category": "推荐组合",
+    "description": "去程末点与对应回程首点吻合；此前的抓取、抬腰不包含在此预设中。",
+    "steps": [
+      {
+        "file": "shoe_lower_1.yaml",
+        "label": "下层鞋盒 1：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "shoe_lower_1_back.yaml",
+        "label": "下层鞋盒 1：回到抓取姿态",
+        "omitted": "放置/释放及底盘退让、转向、返回 C1 的在线动作未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "shoe_lower_2_roundtrip",
+    "title": "下层鞋盒 2：去程 → 回程",
+    "category": "推荐组合",
+    "description": "去程末点与对应回程首点吻合；此前的抓取、抬腰不包含在此预设中。",
+    "steps": [
+      {
+        "file": "shoe_lower_2.yaml",
+        "label": "下层鞋盒 2：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "shoe_lower_2_back.yaml",
+        "label": "下层鞋盒 2：回到抓取姿态",
+        "omitted": "放置/释放及底盘退让、转向、返回 C1 的在线动作未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "push_upper_lower",
+    "title": "连续推箱：上层 → 下层",
+    "category": "推荐组合",
+    "description": "使用明确的上到下衔接文件。",
+    "steps": [
+      {
+        "file": "push_upper.yaml",
+        "label": "上层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      },
+      {
+        "file": "link_push_upper_lower.yaml",
+        "label": "上层推箱 → 下层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_lower.yaml",
+        "label": "下层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "push_lower_upper",
+    "title": "连续推箱：下层 → 上层",
+    "category": "推荐组合",
+    "description": "使用明确的下到上衔接文件。",
+    "steps": [
+      {
+        "file": "push_lower.yaml",
+        "label": "下层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      },
+      {
+        "file": "link_push_lower_upper.yaml",
+        "label": "下层推箱 → 上层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_upper.yaml",
+        "label": "上层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "lower1_both_push",
+    "title": "下层鞋盒 1 → 上层推箱 → 下层推箱",
+    "category": "推荐组合",
+    "description": "按命名对应的 link 文件衔接；已核对录制关节端点。",
+    "steps": [
+      {
+        "file": "shoe_lower_1.yaml",
+        "label": "下层鞋盒 1：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "link_lower1_push_upper.yaml",
+        "label": "下层鞋盒 1 → 上层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_upper.yaml",
+        "label": "上层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      },
+      {
+        "file": "link_push_upper_lower.yaml",
+        "label": "上层推箱 → 下层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_lower.yaml",
+        "label": "下层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "lower1_lower_push",
+    "title": "下层鞋盒 1 → 下层推箱",
+    "category": "推荐组合",
+    "description": "从鞋盒去程首帧开始，经专用衔接到下层推箱。",
+    "steps": [
+      {
+        "file": "shoe_lower_1.yaml",
+        "label": "下层鞋盒 1：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "link_lower1_push_lower.yaml",
+        "label": "下层鞋盒 1 → 下层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_lower.yaml",
+        "label": "下层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "lower1_carton_home",
+    "title": "下层鞋盒 1 → 下层补箱 → 返回抓取姿态",
+    "category": "推荐组合",
+    "description": "不插入鞋盒回程；去程末点直接通过专用 link 进入取箱。",
+    "steps": [
+      {
+        "file": "shoe_lower_1.yaml",
+        "label": "下层鞋盒 1：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "link_lower1_carton_lower.yaml",
+        "label": "下层鞋盒 1 → 下层取箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "carton_lower_pick.yaml",
+        "label": "下层补箱：接近取箱位",
+        "omitted": "此前前往 BOX 取箱区的在线导航未录制；到位后的手部抓箱动作未录制。"
+      },
+      {
+        "file": "carton_lower_lift.yaml",
+        "label": "下层补箱：抬箱并收至胸前",
+        "omitted": "随后离开取箱区、转向并前往格口的在线底盘导航未录制；真实导航与上身动作的并行时序未知。"
+      },
+      {
+        "file": "carton_lower_place.yaml",
+        "label": "下层补箱：前伸下放",
+        "omitted": "目标格口处的底盘接近/对正未录制；放箱后的手部释放动作未录制。"
+      },
+      {
+        "file": "carton_lower_retract.yaml",
+        "label": "下层补箱：放箱后撤臂",
+        "omitted": "手部释放和后续底盘退让/返程未录制。"
+      },
+      {
+        "file": "link_carton_lower_home.yaml",
+        "label": "从下层补箱撤臂姿态返回鞋盒抓取姿态",
+        "omitted": "该段只恢复关节姿态；返回 C1 抓取区的底盘导航和下一次抓取未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "lower1_full_cycle",
+    "title": "完整串联 1：鞋盒 → 双层推箱 → 补箱 → 返回",
+    "category": "推荐组合",
+    "description": "包含 11 段的录制关节动作链；导航、抓取/释放由线上流程负责，未在此恢复。",
+    "steps": [
+      {
+        "file": "shoe_lower_1.yaml",
+        "label": "下层鞋盒 1：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "link_lower1_push_upper.yaml",
+        "label": "下层鞋盒 1 → 上层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_upper.yaml",
+        "label": "上层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      },
+      {
+        "file": "link_push_upper_lower.yaml",
+        "label": "上层推箱 → 下层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_lower.yaml",
+        "label": "下层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      },
+      {
+        "file": "link_push_lower_carton_lower.yaml",
+        "label": "下层推箱 → 下层取箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "carton_lower_pick.yaml",
+        "label": "下层补箱：接近取箱位",
+        "omitted": "此前前往 BOX 取箱区的在线导航未录制；到位后的手部抓箱动作未录制。"
+      },
+      {
+        "file": "carton_lower_lift.yaml",
+        "label": "下层补箱：抬箱并收至胸前",
+        "omitted": "随后离开取箱区、转向并前往格口的在线底盘导航未录制；真实导航与上身动作的并行时序未知。"
+      },
+      {
+        "file": "carton_lower_place.yaml",
+        "label": "下层补箱：前伸下放",
+        "omitted": "目标格口处的底盘接近/对正未录制；放箱后的手部释放动作未录制。"
+      },
+      {
+        "file": "carton_lower_retract.yaml",
+        "label": "下层补箱：放箱后撤臂",
+        "omitted": "手部释放和后续底盘退让/返程未录制。"
+      },
+      {
+        "file": "link_carton_lower_home.yaml",
+        "label": "从下层补箱撤臂姿态返回鞋盒抓取姿态",
+        "omitted": "该段只恢复关节姿态；返回 C1 抓取区的底盘导航和下一次抓取未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "lower1_lower_cycle",
+    "title": "下层串联 1：鞋盒 → 推箱 → 补箱 → 返回",
+    "category": "推荐组合",
+    "description": "包含 9 段的下层录制关节动作链。",
+    "steps": [
+      {
+        "file": "shoe_lower_1.yaml",
+        "label": "下层鞋盒 1：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "link_lower1_push_lower.yaml",
+        "label": "下层鞋盒 1 → 下层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_lower.yaml",
+        "label": "下层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      },
+      {
+        "file": "link_push_lower_carton_lower.yaml",
+        "label": "下层推箱 → 下层取箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "carton_lower_pick.yaml",
+        "label": "下层补箱：接近取箱位",
+        "omitted": "此前前往 BOX 取箱区的在线导航未录制；到位后的手部抓箱动作未录制。"
+      },
+      {
+        "file": "carton_lower_lift.yaml",
+        "label": "下层补箱：抬箱并收至胸前",
+        "omitted": "随后离开取箱区、转向并前往格口的在线底盘导航未录制；真实导航与上身动作的并行时序未知。"
+      },
+      {
+        "file": "carton_lower_place.yaml",
+        "label": "下层补箱：前伸下放",
+        "omitted": "目标格口处的底盘接近/对正未录制；放箱后的手部释放动作未录制。"
+      },
+      {
+        "file": "carton_lower_retract.yaml",
+        "label": "下层补箱：放箱后撤臂",
+        "omitted": "手部释放和后续底盘退让/返程未录制。"
+      },
+      {
+        "file": "link_carton_lower_home.yaml",
+        "label": "从下层补箱撤臂姿态返回鞋盒抓取姿态",
+        "omitted": "该段只恢复关节姿态；返回 C1 抓取区的底盘导航和下一次抓取未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "lower2_both_push",
+    "title": "下层鞋盒 2 → 上层推箱 → 下层推箱",
+    "category": "推荐组合",
+    "description": "按命名对应的 link 文件衔接；已核对录制关节端点。",
+    "steps": [
+      {
+        "file": "shoe_lower_2.yaml",
+        "label": "下层鞋盒 2：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "link_lower2_push_upper.yaml",
+        "label": "下层鞋盒 2 → 上层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_upper.yaml",
+        "label": "上层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      },
+      {
+        "file": "link_push_upper_lower.yaml",
+        "label": "上层推箱 → 下层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_lower.yaml",
+        "label": "下层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "lower2_lower_push",
+    "title": "下层鞋盒 2 → 下层推箱",
+    "category": "推荐组合",
+    "description": "从鞋盒去程首帧开始，经专用衔接到下层推箱。",
+    "steps": [
+      {
+        "file": "shoe_lower_2.yaml",
+        "label": "下层鞋盒 2：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "link_lower2_push_lower.yaml",
+        "label": "下层鞋盒 2 → 下层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_lower.yaml",
+        "label": "下层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "lower2_carton_home",
+    "title": "下层鞋盒 2 → 下层补箱 → 返回抓取姿态",
+    "category": "推荐组合",
+    "description": "不插入鞋盒回程；去程末点直接通过专用 link 进入取箱。",
+    "steps": [
+      {
+        "file": "shoe_lower_2.yaml",
+        "label": "下层鞋盒 2：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "link_lower2_carton_lower.yaml",
+        "label": "下层鞋盒 2 → 下层取箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "carton_lower_pick.yaml",
+        "label": "下层补箱：接近取箱位",
+        "omitted": "此前前往 BOX 取箱区的在线导航未录制；到位后的手部抓箱动作未录制。"
+      },
+      {
+        "file": "carton_lower_lift.yaml",
+        "label": "下层补箱：抬箱并收至胸前",
+        "omitted": "随后离开取箱区、转向并前往格口的在线底盘导航未录制；真实导航与上身动作的并行时序未知。"
+      },
+      {
+        "file": "carton_lower_place.yaml",
+        "label": "下层补箱：前伸下放",
+        "omitted": "目标格口处的底盘接近/对正未录制；放箱后的手部释放动作未录制。"
+      },
+      {
+        "file": "carton_lower_retract.yaml",
+        "label": "下层补箱：放箱后撤臂",
+        "omitted": "手部释放和后续底盘退让/返程未录制。"
+      },
+      {
+        "file": "link_carton_lower_home.yaml",
+        "label": "从下层补箱撤臂姿态返回鞋盒抓取姿态",
+        "omitted": "该段只恢复关节姿态；返回 C1 抓取区的底盘导航和下一次抓取未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "lower2_full_cycle",
+    "title": "完整串联 2：鞋盒 → 双层推箱 → 补箱 → 返回",
+    "category": "推荐组合",
+    "description": "包含 11 段的录制关节动作链；导航、抓取/释放由线上流程负责，未在此恢复。",
+    "steps": [
+      {
+        "file": "shoe_lower_2.yaml",
+        "label": "下层鞋盒 2：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "link_lower2_push_upper.yaml",
+        "label": "下层鞋盒 2 → 上层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_upper.yaml",
+        "label": "上层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      },
+      {
+        "file": "link_push_upper_lower.yaml",
+        "label": "上层推箱 → 下层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_lower.yaml",
+        "label": "下层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      },
+      {
+        "file": "link_push_lower_carton_lower.yaml",
+        "label": "下层推箱 → 下层取箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "carton_lower_pick.yaml",
+        "label": "下层补箱：接近取箱位",
+        "omitted": "此前前往 BOX 取箱区的在线导航未录制；到位后的手部抓箱动作未录制。"
+      },
+      {
+        "file": "carton_lower_lift.yaml",
+        "label": "下层补箱：抬箱并收至胸前",
+        "omitted": "随后离开取箱区、转向并前往格口的在线底盘导航未录制；真实导航与上身动作的并行时序未知。"
+      },
+      {
+        "file": "carton_lower_place.yaml",
+        "label": "下层补箱：前伸下放",
+        "omitted": "目标格口处的底盘接近/对正未录制；放箱后的手部释放动作未录制。"
+      },
+      {
+        "file": "carton_lower_retract.yaml",
+        "label": "下层补箱：放箱后撤臂",
+        "omitted": "手部释放和后续底盘退让/返程未录制。"
+      },
+      {
+        "file": "link_carton_lower_home.yaml",
+        "label": "从下层补箱撤臂姿态返回鞋盒抓取姿态",
+        "omitted": "该段只恢复关节姿态；返回 C1 抓取区的底盘导航和下一次抓取未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "lower2_lower_cycle",
+    "title": "下层串联 2：鞋盒 → 推箱 → 补箱 → 返回",
+    "category": "推荐组合",
+    "description": "包含 9 段的下层录制关节动作链。",
+    "steps": [
+      {
+        "file": "shoe_lower_2.yaml",
+        "label": "下层鞋盒 2：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "link_lower2_push_lower.yaml",
+        "label": "下层鞋盒 2 → 下层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_lower.yaml",
+        "label": "下层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      },
+      {
+        "file": "link_push_lower_carton_lower.yaml",
+        "label": "下层推箱 → 下层取箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "carton_lower_pick.yaml",
+        "label": "下层补箱：接近取箱位",
+        "omitted": "此前前往 BOX 取箱区的在线导航未录制；到位后的手部抓箱动作未录制。"
+      },
+      {
+        "file": "carton_lower_lift.yaml",
+        "label": "下层补箱：抬箱并收至胸前",
+        "omitted": "随后离开取箱区、转向并前往格口的在线底盘导航未录制；真实导航与上身动作的并行时序未知。"
+      },
+      {
+        "file": "carton_lower_place.yaml",
+        "label": "下层补箱：前伸下放",
+        "omitted": "目标格口处的底盘接近/对正未录制；放箱后的手部释放动作未录制。"
+      },
+      {
+        "file": "carton_lower_retract.yaml",
+        "label": "下层补箱：放箱后撤臂",
+        "omitted": "手部释放和后续底盘退让/返程未录制。"
+      },
+      {
+        "file": "link_carton_lower_home.yaml",
+        "label": "从下层补箱撤臂姿态返回鞋盒抓取姿态",
+        "omitted": "该段只恢复关节姿态；返回 C1 抓取区的底盘导航和下一次抓取未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "shoe_start_lower_push",
+    "title": "上层搬运起始姿态 → 下层推箱",
+    "category": "推荐组合",
+    "description": "从该 link 的录制首帧开始；不把 shoe_upper 末点当作此起点。",
+    "steps": [
+      {
+        "file": "link_shoe_start_push_lower.yaml",
+        "label": "鞋盒搬运起始姿态 → 下层推箱衔接",
+        "omitted": "仅录制关节衔接；相关底盘导航、接近和对正未录制。"
+      },
+      {
+        "file": "push_lower.yaml",
+        "label": "下层推箱及收回",
+        "omitted": "在线底盘到位/对正未录制；握拳和手部控制不在关节轨迹中。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "shoe_upper_1_roundtrip",
+    "title": "上层鞋盒 1：抬腰 → 放置预备 → 回程",
+    "category": "包含在线衔接",
+    "description": "这是已保存片段的业务顺序；接缝保留跳变。不能解释为完整放置流程或已复现线上并行合成。",
+    "steps": [
+      {
+        "file": "shoe_lift.yaml",
+        "label": "上层鞋盒：抓取后抬腰",
+        "omitted": "只记录腰部；头臂起始姿态由 shoe_home 末帧补齐。线上头臂接入与轨迹启动适配未录制，下一段存在关节跳变。"
+      },
+      {
+        "file": "shoe_upper_1.yaml",
+        "label": "上层鞋盒 1：前往放置预备位",
+        "omitted": "去格口的在线导航未录制；本段止于放置预备位，模型执行的放置和手部释放未录制。"
+      },
+      {
+        "file": "shoe_home.yaml",
+        "label": "上层鞋盒：返回抓取姿态",
+        "omitted": "从放置动作到 B2A 起点的在线关节衔接，以及底盘返回 C1 未录制。"
+      }
+    ],
+    "initial_pose": "以 shoe_home 末帧（抓取位）补齐抬腰轨迹未记录的头臂关节；不额外播放 shoe_home。",
+    "seed_file": "shoe_home.yaml"
+  },
+  {
+    "id": "shoe_upper_2_roundtrip",
+    "title": "上层鞋盒 2：抬腰 → 放置预备 → 回程",
+    "category": "包含在线衔接",
+    "description": "这是已保存片段的业务顺序；接缝保留跳变。不能解释为完整放置流程或已复现线上并行合成。",
+    "steps": [
+      {
+        "file": "shoe_lift.yaml",
+        "label": "上层鞋盒：抓取后抬腰",
+        "omitted": "只记录腰部；头臂起始姿态由 shoe_home 末帧补齐。线上头臂接入与轨迹启动适配未录制，下一段存在关节跳变。"
+      },
+      {
+        "file": "shoe_upper_2.yaml",
+        "label": "上层鞋盒 2：前往放置预备位",
+        "omitted": "去格口的在线导航未录制；本段止于放置预备位，模型执行的放置和手部释放未录制。"
+      },
+      {
+        "file": "shoe_home.yaml",
+        "label": "上层鞋盒：返回抓取姿态",
+        "omitted": "从放置动作到 B2A 起点的在线关节衔接，以及底盘返回 C1 未录制。"
+      }
+    ],
+    "initial_pose": "以 shoe_home 末帧（抓取位）补齐抬腰轨迹未记录的头臂关节；不额外播放 shoe_home。",
+    "seed_file": "shoe_home.yaml"
+  },
+  {
+    "id": "shoe_upper_3_roundtrip",
+    "title": "上层鞋盒 3：抬腰 → 放置预备 → 回程",
+    "category": "包含在线衔接",
+    "description": "这是已保存片段的业务顺序；接缝保留跳变。不能解释为完整放置流程或已复现线上并行合成。",
+    "steps": [
+      {
+        "file": "shoe_lift.yaml",
+        "label": "上层鞋盒：抓取后抬腰",
+        "omitted": "只记录腰部；头臂起始姿态由 shoe_home 末帧补齐。线上头臂接入与轨迹启动适配未录制，下一段存在关节跳变。"
+      },
+      {
+        "file": "shoe_upper_3.yaml",
+        "label": "上层鞋盒 3：前往放置预备位",
+        "omitted": "去格口的在线导航未录制；本段止于放置预备位，模型执行的放置和手部释放未录制。"
+      },
+      {
+        "file": "shoe_home.yaml",
+        "label": "上层鞋盒：返回抓取姿态",
+        "omitted": "从放置动作到 B2A 起点的在线关节衔接，以及底盘返回 C1 未录制。"
+      }
+    ],
+    "initial_pose": "以 shoe_home 末帧（抓取位）补齐抬腰轨迹未记录的头臂关节；不额外播放 shoe_home。",
+    "seed_file": "shoe_home.yaml"
+  },
+  {
+    "id": "shoe_upper_4_roundtrip",
+    "title": "上层鞋盒 4：抬腰 → 放置预备 → 回程",
+    "category": "包含在线衔接",
+    "description": "这是已保存片段的业务顺序；接缝保留跳变。不能解释为完整放置流程或已复现线上并行合成。",
+    "steps": [
+      {
+        "file": "shoe_lift.yaml",
+        "label": "上层鞋盒：抓取后抬腰",
+        "omitted": "只记录腰部；头臂起始姿态由 shoe_home 末帧补齐。线上头臂接入与轨迹启动适配未录制，下一段存在关节跳变。"
+      },
+      {
+        "file": "shoe_upper_4.yaml",
+        "label": "上层鞋盒 4：前往放置预备位",
+        "omitted": "去格口的在线导航未录制；本段止于放置预备位，模型执行的放置和手部释放未录制。"
+      },
+      {
+        "file": "shoe_home.yaml",
+        "label": "上层鞋盒：返回抓取姿态",
+        "omitted": "从放置动作到 B2A 起点的在线关节衔接，以及底盘返回 C1 未录制。"
+      }
+    ],
+    "initial_pose": "以 shoe_home 末帧（抓取位）补齐抬腰轨迹未记录的头臂关节；不额外播放 shoe_home。",
+    "seed_file": "shoe_home.yaml"
+  },
+  {
+    "id": "shoe_lower_1_with_lift",
+    "title": "下层鞋盒 1：腰腿调整 → 去程 → 回程",
+    "category": "包含在线衔接",
+    "description": "增加下层腰腿调整阶段；线上起点适配及导航、释放缺失，保留原始跳变。",
+    "steps": [
+      {
+        "file": "shoe_lift_lower.yaml",
+        "label": "下层鞋盒：抓取后腰腿调整",
+        "omitted": "只记录腰部；头臂起始姿态由 shoe_home 末帧补齐。线上头臂衔接未录制，进入去程存在关节跳变。"
+      },
+      {
+        "file": "shoe_lower_1.yaml",
+        "label": "下层鞋盒 1：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "shoe_lower_1_back.yaml",
+        "label": "下层鞋盒 1：回到抓取姿态",
+        "omitted": "放置/释放及底盘退让、转向、返回 C1 的在线动作未录制。"
+      }
+    ],
+    "initial_pose": "以 shoe_home 末帧（抓取位）补齐抬腰轨迹未记录的头臂关节；不额外播放 shoe_home。",
+    "seed_file": "shoe_home.yaml"
+  },
+  {
+    "id": "shoe_lower_2_with_lift",
+    "title": "下层鞋盒 2：腰腿调整 → 去程 → 回程",
+    "category": "包含在线衔接",
+    "description": "增加下层腰腿调整阶段；线上起点适配及导航、释放缺失，保留原始跳变。",
+    "steps": [
+      {
+        "file": "shoe_lift_lower.yaml",
+        "label": "下层鞋盒：抓取后腰腿调整",
+        "omitted": "只记录腰部；头臂起始姿态由 shoe_home 末帧补齐。线上头臂衔接未录制，进入去程存在关节跳变。"
+      },
+      {
+        "file": "shoe_lower_2.yaml",
+        "label": "下层鞋盒 2：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "shoe_lower_2_back.yaml",
+        "label": "下层鞋盒 2：回到抓取姿态",
+        "omitted": "放置/释放及底盘退让、转向、返回 C1 的在线动作未录制。"
+      }
+    ],
+    "initial_pose": "以 shoe_home 末帧（抓取位）补齐抬腰轨迹未记录的头臂关节；不额外播放 shoe_home。",
+    "seed_file": "shoe_home.yaml"
+  },
+  {
+    "id": "shoe_lower_3_reference",
+    "title": "参考：下层鞋盒 3 去程 → 回程",
+    "category": "参考组合（原流程未启用）",
+    "description": "命名文档明确 layer3 当前未启用；仅用于离线查看已有文件。",
+    "steps": [
+      {
+        "file": "shoe_lower_3.yaml",
+        "label": "下层鞋盒 3：去程放置姿态",
+        "omitted": "从该段录制首帧开始，先前抓取及抬腰不在本段；去格口的在线导航和手部释放未录制。"
+      },
+      {
+        "file": "shoe_lower_3_back.yaml",
+        "label": "下层鞋盒 3：回到抓取姿态",
+        "omitted": "放置/释放及底盘退让、转向、返回 C1 的在线动作未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "carton_carry_height_reference",
+    "title": "参考：抱箱低位 → 高位 → 低位",
+    "category": "参考组合（原流程未启用）",
+    "description": "两条跨层文件端点彼此匹配；不自动接入现有取放箱链。",
+    "steps": [
+      {
+        "file": "carton_lower_to_upper.yaml",
+        "label": "抱箱：低位切换到高位",
+        "omitted": "仅保存的上身跨层动作；当前线上流程未启用。"
+      },
+      {
+        "file": "carton_upper_to_lower.yaml",
+        "label": "抱箱：高位切换到低位",
+        "omitted": "仅保存的上身跨层动作；当前线上流程未启用。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "carton_lower_to_upper_reference",
+    "title": "参考：低位取箱 → 高位放箱",
+    "category": "参考组合（原流程未启用）",
+    "description": "仅展示语义顺序。原流程未接入该跨层动作，且当前文件接缝不连续；不自动平滑。",
+    "steps": [
+      {
+        "file": "carton_lower_pick.yaml",
+        "label": "下层补箱：接近取箱位",
+        "omitted": "此前前往 BOX 取箱区的在线导航未录制；到位后的手部抓箱动作未录制。"
+      },
+      {
+        "file": "carton_lower_lift.yaml",
+        "label": "下层补箱：抬箱并收至胸前",
+        "omitted": "随后离开取箱区、转向并前往格口的在线底盘导航未录制；真实导航与上身动作的并行时序未知。"
+      },
+      {
+        "file": "carton_lower_to_upper.yaml",
+        "label": "抱箱：低位切换到高位",
+        "omitted": "此跨层轨迹原流程未接入；与取放箱片段的端点不匹配，缺少在线关节衔接。"
+      },
+      {
+        "file": "carton_upper_place.yaml",
+        "label": "上层补箱：前伸下放",
+        "omitted": "目标格口处的底盘接近/对正未录制；放箱后的手部释放动作未录制。"
+      },
+      {
+        "file": "carton_upper_retract.yaml",
+        "label": "上层补箱：放箱后撤臂",
+        "omitted": "手部释放和后续底盘退让/返程未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  },
+  {
+    "id": "carton_upper_to_lower_reference",
+    "title": "参考：高位取箱 → 低位放箱",
+    "category": "参考组合（原流程未启用）",
+    "description": "仅展示语义顺序。原流程未接入该跨层动作，且当前文件接缝不连续；不自动平滑。",
+    "steps": [
+      {
+        "file": "carton_upper_pick.yaml",
+        "label": "上层补箱：接近取箱位",
+        "omitted": "此前前往 BOX 取箱区的在线导航未录制；到位后的手部抓箱动作未录制。"
+      },
+      {
+        "file": "carton_upper_lift.yaml",
+        "label": "上层补箱：抬箱并收至胸前",
+        "omitted": "随后离开取箱区、转向并前往格口的在线底盘导航未录制；真实导航与上身动作的并行时序未知。"
+      },
+      {
+        "file": "carton_upper_to_lower.yaml",
+        "label": "抱箱：高位切换到低位",
+        "omitted": "此跨层轨迹原流程未接入；与取放箱片段的端点不匹配，缺少在线关节衔接。"
+      },
+      {
+        "file": "carton_lower_place.yaml",
+        "label": "下层补箱：前伸下放",
+        "omitted": "目标格口处的底盘接近/对正未录制；放箱后的手部释放动作未录制。"
+      },
+      {
+        "file": "carton_lower_retract.yaml",
+        "label": "下层补箱：放箱后撤臂",
+        "omitted": "手部释放和后续底盘退让/返程未录制。"
+      }
+    ],
+    "initial_pose": "从第一段录制首帧开始；抓取及此前导航不在本组合中。"
+  }
+]

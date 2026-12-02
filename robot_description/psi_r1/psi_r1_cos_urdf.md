@@ -34,7 +34,7 @@ urdf/Psi_R1.cos.urdf HTTPS mesh 链接版本
 
 ## 生成规则
 
-原始文件 `Psi_R1.urdf` 保持不变。`Psi_R1.cos.urdf` 只替换 mesh 引用：
+生成 COS 版本时不改变标准文件；`Psi_R1.cos.urdf` 只替换 mesh 引用：
 
 ```text
 package://psi_r1/meshes/<name>.obj
@@ -47,6 +47,9 @@ https://psi-user-data-1351596430.cos.ap-shanghai.myqcloud.com/share_link/robot_d
 ```
 
 ## 重新上传
+
+本地标准和 COS 文件已同步双手安装修正（两个手部固定关节均为
+`rpy="0 0 0"`）；远端文件需要执行下面的上传步骤后才会包含该修正。
 
 ```bash
 base=robot_description/psi_r1

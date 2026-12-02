@@ -1,8 +1,8 @@
 {
   "method": "AABB cell-circumscribed spheres",
   "config_sha256": "c5579668332cd5cb3d38e62bdaa9756264f674be9a0e74e7857984051f1deacc",
-  "source_urdf_sha256": "f2e6ee45d2078b27099fbe97224dada76fa6bc8d5d4a9cd622f8f58ca501222d",
-  "source_mesh_urdf_sha256": "eadc17f6a6cdddca4947c8c4347de9ef296d1a6db72351174d75633d72d48f73",
+  "source_urdf_sha256": "2c1d2c2627fa0a74ddf7a50d632ce6194728fcc0fb52893abd6b4cbbdb6a7ce3",
+  "source_mesh_urdf_sha256": "333e7ae0af4af8176ab3e0b29df5d815173784ec347afef5b8035a7b4e9f5547",
   "links": {
     "body_link2": {
       "mesh": "../../../robot_description/psi_r1/meshes/body_link2_collisions.obj",
@@ -58,5 +58,5 @@
     }
   },
   "total_spheres": 77,
-  "output_sha256": "119f3675475ac941713bc7b10e34eaac2f56c09ec9975c3c89713c8c982d141e"
+  "output_sha256": "6130b917d0752fabb5967ac5c3a85b52103e0399fcca004d457907c41a4f6fff"
 }
