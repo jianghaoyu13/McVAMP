@@ -1,0 +1,328 @@
+/**:
+  ros__parameters:
+    robot_hal:
+      robot_model: psi_r1
+    robot:
+      collision_pairs_path: package://motion_control/config/robots/collisions/psi_r1.json
+      joint_limits:
+        lower: [-3.0543, -1.9199, -3.0543, -1.9199, 0.0, -1.0821, -3.1067, -2.0944, -3.1067, -2.5307, -3.1067, -0.95, -0.95, -3.1067, -2.0944, -3.1067, -1.0472, -3.1067, -0.95, -0.95]
+        upper: [3.0543, 1.117, 3.0543, 1.117, 2.6529, 0.0, 3.1067, 2.0944, 3.1067, 1.0472, 3.1067, 0.95, 0.95, 3.1067, 2.0944, 3.1067, 2.5307, 3.1067, 0.95, 0.95]
+        velocity: [1.0, 1.0, 3.0, 2.0, 1.5, 1.5, 3.0543261909900763, 3.0543261909900763, 4.71238898038469, 5.235987755982989, 4.1887902047863905, 4.1887902047863905, 4.1887902047863905, 3.0543261909900763, 3.0543261909900763, 4.71238898038469, 5.235987755982989, 4.1887902047863905, 4.1887902047863905, 4.1887902047863905]
+    control_frequency: 1000.0
+    tcp_offset:
+      left: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+      right: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    masked_joints:
+      - "head_yaw_joint"
+      - "head_pitch_joint"
+      - "ankle_pitch_joint"
+      - "knee_pitch_joint"
+      # - "torso_pitch_joint"
+      # - "torso_yaw_joint"
+    workspace:
+      x_min: -2.0
+      x_max: 2.0
+      y_min: -2.0
+      y_max: 2.0
+      z_min: 0.0
+      z_max: 2.0
+    placo_solver:
+      enable_self_collision_avoidance: false
+      self_collision_priority_type: "soft"
+      adaptive_self_collision:
+        enabled: false
+        per_pair_enabled: false
+        max_active_pairs: 4
+        d_enter: 0.07
+        d_exit: 0.09
+        d_stop: 0.025
+        margin: 0.02
+        w_min: 0.5
+        w_max: 35.0
+        distance_filter_alpha: 0.8
+        weight_rate_up: 250.0
+        weight_rate_down: 80.0
+    pose_names:
+      - "initial"
+      - "tpose"
+      - "standing"
+      - "packing"
+      - "place"
+      - "ft_calibration_z_up"
+      - "ft_calibration_z_down"
+      - "ft_calibration_x_up"
+      - "ft_calibration_x_down"
+      - "ft_calibration_y_up"
+      - "ft_calibration_y_down"
+    control_scenes:
+      default_scene: general
+      scene_names: [general]
+      scenes:
+        general:
+          # reset_to_pose("initial") resolves through the active control scene.
+          initial_pose_name: initial
+          # posture fields inherit placo_tasks.posture when omitted.
+    poses:
+      initial:
+        positions:
+          - 0.0      # head_yaw_joint
+          - 0.305    # head_pitch_joint
+          - 0.0      # torso_yaw_joint
+          - 0.289    # torso_pitch_joint
+          - 0.05     # knee_pitch_joint
+          - -0.05    # ankle_pitch_joint
+          - 0.925    # left_arm_joint1
+          - -1.448   # left_arm_joint2
+          - -1.483   # left_arm_joint3
+          - -1.401   # left_arm_joint4
+          - -1.175   # left_arm_joint5
+          - 0.0      # left_arm_joint6
+          - 0.0      # left_arm_joint7
+          - -0.925   # right_arm_joint1
+          - 1.448    # right_arm_joint2
+          - 1.483    # right_arm_joint3
+          - 1.401    # right_arm_joint4
+          - 1.175    # right_arm_joint5
+          - 0.0      # right_arm_joint6
+          - 0.0      # right_arm_joint7
+      tpose:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      standing:
+        positions: [0.0, 0.31, 0.0, 0.0, 0.0, 0.0, 1.57, -1.57, -1.57, 0.0, -1.57, 0.0, 0.0, -1.57, 1.57, 1.57, 0.0, 1.57, 0.0, 0.0]
+      packing:
+        positions: [-0.044057377987, -0.107159934952, 1.19842252e-5, -1.6271581765299998, 2.5901091934, -0.9940794961148, 2.9912555196270003, -1.5693322108410002, -1.5688473076879998, -2.2035262253759997, -1.47706223736, -0.052137022415999996, 0.107575931616, -2.99122336197, 1.569352983489, 1.56873178, 2.203472775844, 1.4770965121719999, 0.05213246842, -0.107543334592]
+      place:
+        positions: [0.001, 0.311, 0.000, -0.109, 0.877, -0.863, 0.523, -0.960, -0.785, -1.832, 2.531, -0.262, -0.688, -0.523, 0.960, 0.785, 1.832, -2.531, 0.262, 0.688]
+      ft_calibration_z_up:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 0.0, 0.0, -1.570796, -1.570796, 0.0, 0.0, 0.0, 0.0, 0.0, 1.570796, 1.570796, 0.0, 0.0, 0.0]
+      ft_calibration_z_up_v2:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 0.8, -1.57, -1.570796, -1.570796, 0.0, 0.8, 0.0, -0.9, 1.57, 1.570796, 1.570796, 0.0, -0.9, 0.0]
+      ft_calibration_z_down:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 0.0, 0.0, 1.570796, -1.570796, 0.0, 0.0, 0.0, 0.0, 0.0, -1.57, 1.570796, 0.0, 0.0, 0.0]
+      ft_calibration_z_down_v2:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.5, -0.5, -0.5, -1.57, 1.570796, -1.570796, 0.0, 0.5, 0.0, 0.5, 1.57, -1.57, 1.570796, 0.0, -0.5, 0.0]
+      ft_calibration_y_up:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 0.0, 0.0, -1.570796, 0.0, -1.570796, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ft_calibration_y_up_v2:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 0.0, -1.57, -1.570796, 0.0, -1.570796, 0.0, 0.0, 0.0, 1.57, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ft_calibration_y_down:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.570796, 0.0, 1.570796, 0.0, 0.0]
+      ft_calibration_y_down_v2:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 0.0, -1.57, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.57, 1.570796, 0.0, 1.570796, 0.0, 0.0]
+      ft_calibration_x_down:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 0.0, 0.0, 1.570796, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -1.570796, 0.0, 0.0, 0.0, 0.0]
+      ft_calibration_x_down_v2:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 0.0, -1.57, 1.570796, 0.0, 0.0, 0.0, 0.0, 0.0, 1.57, -1.570796, 0.0, 0.0, 0.0, 0.0]
+      ft_calibration_x_up:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 0.0, 0.0, -1.570796, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.570796, 0.0, 0.0, 0.0, 0.0]
+      ft_calibration_x_up_v2:
+        positions: [0.0, 0.0, 0.0, 0.0, 0.5, -0.5, 0.0, -1.57, -1.570796, 0.0, 0.0, 0.0, 0.0, 0.0, 1.57, 1.570796, 0.0, 0.0, 0.0, 0.0]
+
+ik_node:
+  ros__parameters:
+    placo_tasks:
+      frame:
+        orientation_priority_type: "soft"       # allow far-reach orientation scale to take effect on R1
+      posture:
+        joint_weights:
+          - 0.0 # head_yaw_joint
+          - 0.0 # head_pitch_joint
+          - 0.9 # torso_yaw_joint
+          - 1.0 # torso_pitch_joint
+          - 3.0 # knee_pitch_joint
+          - 1.0 # ankle_pitch_joint
+          - 0.6 # left_arm_joint1
+          - 0.6 # left_arm_joint2
+          - 0.4 # left_arm_joint3
+          - 0.9 # left_arm_joint4
+          - 0.1 # left_arm_joint5, lower reference pull keeps wrist flexible
+          - 0.4 # left_arm_joint6
+          - 0.4 # left_arm_joint7
+          - 0.6 # right_arm_joint1
+          - 0.6 # right_arm_joint2
+          - 0.4 # right_arm_joint3
+          - 0.9 # right_arm_joint4
+          - 0.1 # right_arm_joint5, lower reference pull keeps wrist flexible
+          - 0.4 # right_arm_joint6
+          - 0.4 # right_arm_joint7
+      adaptive_reach_weight:
+        enabled: true
+        reach:
+          left_max_m: 0.86                      # arm-root to EE straight reach
+          right_max_m: 0.86
+          enter_ratio: 0.70                     # start relaxing posture/orientation
+          full_ratio: 0.86                      # use minimum scales near this reach
+          exit_ratio: 0.66                      # hysteresis exit, keep below enter
+        scales:
+          orientation_min: 0.10                 # favor position over wrist orientation far away
+          shoulder_posture_min: 0.35            # shoulder relaxes, but not freely
+          elbow_posture_min: 0.03               # elbow reference becomes weak near full reach
+          wrist_posture_min: 0.01               # wrist reference mostly gives way
+          torso_posture_min: 0.75               # torso posture stays mostly stable
+        target_limit:
+          enabled: false                        # superseded by wrist-center workspace limit
+          ratio: 0.98                           # raise if workspace feels clipped
+        continuity:
+          enabled: true                         # prefer previous command branch far away
+          enter_ratio: 0.70
+          full_ratio: 0.88
+          elbow_weight: 1.20                    # elbow is the main branch selector
+        elbow_pole:
+          enabled: true                         # remember elbow side of shoulder-hand line
+          weight: 1.10                          # soft preference for remembered elbow side
+          enter_ratio: 0.68
+          full_ratio: 0.84
+          bias_perp_distance_m: 0.05            # avoid exact straight-line branch flips
+        posture_groups:                         # joints in each group share the matching min_scale
+          torso: ["torso_yaw_joint", "torso_pitch_joint"]
+          left_shoulder: ["left_arm_joint1", "left_arm_joint2", "left_arm_joint3"]
+          left_elbow: ["left_arm_joint4"]
+          left_wrist: ["left_arm_joint5", "left_arm_joint6", "left_arm_joint7"]
+          right_shoulder: ["right_arm_joint1", "right_arm_joint2", "right_arm_joint3"]
+          right_elbow: ["right_arm_joint4"]
+          right_wrist: ["right_arm_joint5", "right_arm_joint6", "right_arm_joint7"]
+      workspace_target_limit:
+        enabled: true
+        left_center_frame: "left_arm_link2"
+        right_center_frame: "right_arm_link2"
+        left_wrist_center_frame: "left_arm_link7"
+        right_wrist_center_frame: "right_arm_link7"
+        # Joint2-to-spherical-wrist radius measured on R1.
+        left_max_m: 0.586
+        right_max_m: 0.586
+        margin_m: 0.02
+        # Smooth radial re-entry while preserving tangential responsiveness.
+        radial_release_rate_mps: 0.20
+    admittance:
+      enabled: true
+      runtime_enabled_on_start: true
+      wrench_timeout_sec: 0.1
+      mode_policy:
+        idle: false
+        stream: true
+        service: false
+        action: false
+      left:
+        axes: [true, true, true, false, false, false]
+        mass: [4.0, 4.0, 4.0, 0.5, 0.5, 0.5]
+        damping: [220.0, 220.0, 200.0, 12.0, 12.0, 12.0] 
+        stiffness: [2500.0, 2500.0, 2000.0, 40.0, 40.0, 40.0]
+        deadband: [0.5, 0.5, 0.5, 0.08, 0.08, 0.08]
+        max_velocity: [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+        max_offset: [0.05, 0.05, 0.48, 0.10, 0.10, 0.10]
+        sign: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+        bias: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        low_pass_alpha: 0.08
+      right:
+        axes: [true, true, true, false, false, false]
+        mass: [4.0, 4.0, 4.0, 0.5, 0.5, 0.5]
+        damping: [220.0, 220.0, 200.0, 12.0, 12.0, 12.0]
+        stiffness: [2500.0, 2500.0, 2000.0, 40.0, 40.0, 40.0]
+        deadband: [0.5, 0.5, 0.5, 0.08, 0.08, 0.08]
+        max_velocity: [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+        max_offset: [0.05, 0.05, 0.48, 0.10, 0.10, 0.10]
+        sign: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+        bias: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        low_pass_alpha: 0.08
+
+    waist_yaw_follow:
+      enabled: false
+      joint_name: "torso_yaw_joint"
+      priority_type: "soft"
+      weight: 4.0
+      origin_frame: "head_link2"
+      origin_offset_xy: [0.1, 0.0]
+      yaw_offset_rad: 0.0
+      sign: 1.0
+      min_hand_distance_m: 0.05
+      deadband_rad: 0.02
+      low_pass_alpha: 0.15
+      max_velocity_radps: 3.0
+      mode_policy:
+        stream: true
+        planning: false
+        action: false
+        idle: false
+      publish_debug: true
+      debug_topic: /mc/debug/ik/waist_yaw_target
+
+joint_controller_node:
+  ros__parameters:
+    # Matched MoveIt commands only; restart the controller after changes.
+    # /etc/robot/software.yaml may override these defaults.
+    moveit_velocity_feedforward:
+      enabled: true       # false restores position-only targets
+      velocity_scale: 0.3 # [0, 1], not the trajectory playback speed
+    stream:
+      # Shared stream limits apply to MoveIt and teleoperation.
+      max_velocity:
+        - 3.0 # head_yaw_joint
+        - 3.0 # head_pitch_joint
+        - 3.0 # torso_yaw_joint
+        - 3.0 # torso_pitch_joint
+        - 3.0 # knee_pitch_joint
+        - 3.0 # ankle_pitch_joint
+        - 5.05 # left_arm_joint1
+        - 5.05 # left_arm_joint2
+        - 5.71 # left_arm_joint3
+        - 5.24 # left_arm_joint4
+        - 4.1 # left_arm_joint5
+        - 4.1 # left_arm_joint6
+        - 4.1 # left_arm_joint7
+        - 5.05 # right_arm_joint1
+        - 5.05 # right_arm_joint2
+        - 5.71 # right_arm_joint3
+        - 5.24 # right_arm_joint4
+        - 4.1 # right_arm_joint5
+        - 4.1 # right_arm_joint6
+        - 4.1 # right_arm_joint7
+      max_acceleration:
+        - 6.0 # head_yaw_joint
+        - 6.0 # head_pitch_joint
+        - 6.0 # torso_yaw_joint
+        - 6.0 # torso_pitch_joint
+        - 6.0 # knee_pitch_joint
+        - 6.0 # ankle_pitch_joint
+        - 15.15 # left_arm_joint1
+        - 15.15 # left_arm_joint2
+        - 18.63 # left_arm_joint3
+        - 18.72 # left_arm_joint4
+        - 24.3 # left_arm_joint5
+        - 24.3 # left_arm_joint6
+        - 24.3 # left_arm_joint7
+        - 15.15 # right_arm_joint1
+        - 15.15 # right_arm_joint2
+        - 18.63 # right_arm_joint3
+        - 18.72 # right_arm_joint4
+        - 24.3 # right_arm_joint5
+        - 24.3 # right_arm_joint6
+        - 24.3 # right_arm_joint7
+      max_jerk:
+        - 60.0 # head_yaw_joint
+        - 60.0 # head_pitch_joint
+        - 80.0 # torso_yaw_joint
+        - 80.0 # torso_pitch_joint
+        - 80.0 # knee_pitch_joint
+        - 80.0 # ankle_pitch_joint
+        - 151.5 # left_arm_joint1
+        - 151.5 # left_arm_joint2
+        - 186.3 # left_arm_joint3
+        - 187.2 # left_arm_joint4
+        - 243.0 # left_arm_joint5
+        - 243.0 # left_arm_joint6
+        - 243.0 # left_arm_joint7
+        - 151.5 # right_arm_joint1
+        - 151.5 # right_arm_joint2
+        - 186.3 # right_arm_joint3
+        - 187.2 # right_arm_joint4
+        - 243.0 # right_arm_joint5
+        - 243.0 # right_arm_joint6
+        - 243.0 # right_arm_joint7
+    service:
+      max_velocity: [0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314]
+      max_acceleration: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      max_jerk: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+    action:
+      max_velocity: [0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314, 0.314]
+      max_acceleration: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      max_jerk: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]

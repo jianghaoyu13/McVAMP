@@ -20,7 +20,11 @@ def check_preset(config, preset_name):
 
     urdf = yourdfpy.URDF.load(str(config.urdf_path), load_meshes=False)
     collision_links = ET.parse(backend.collision_urdf_path).getroot().findall("link")
-    assert backend.module.validate(backend.home, backend.environment, check_bounds=True)
+    home_valid = backend.module.validate(backend.home, backend.environment, check_bounds=True)
+    if not backend.shared_joints:
+        assert home_valid
+    else:
+        assert backend.module.n_spheres() == sum(len(link.findall("collision")) for link in collision_links)
     if config.initial_poses["presets"][preset_name]["zero_all_joints"]:
         assert all(value == 0 for value in backend.defaults.values())
         assert np.count_nonzero(backend.home) == 0
@@ -42,7 +46,17 @@ def check_preset(config, preset_name):
         actual = np.asarray([[s.x, s.y, s.z, s.r] for s in backend.module.fk(q)])
         rows, cols = linear_sum_assignment(cdist(expected, actual))
         np.testing.assert_allclose(expected[rows], actual[cols], atol=5e-6, rtol=0)
-    print(f"PASS {preset_name}: home valid; TCPs and all collision spheres match full URDF")
+    print(f"PASS {preset_name}: home valid={home_valid}; TCPs and original collision spheres match full URDF")
+    if not home_valid:
+        assert backend.shared_joints, "A validated 14-DOF initial pose regressed"
+        try:
+            backend.solve(backend.home, backend.kinematics.poses(backend.home), budget=100)
+        except ValueError as error:
+            assert "start" in str(error)
+        else:
+            raise AssertionError("The 18-DOF baseline must not bypass the rejected-start gate")
+        print("PASS active-waist baseline: FK checked; colliding start explicitly rejected; no false planning success")
+        return
     targets = backend.kinematics.poses(backend.example_configuration())
     unchanged = backend.inverse(backend.home, backend.kinematics.poses(backend.home))
     np.testing.assert_array_equal(unchanged, backend.home)

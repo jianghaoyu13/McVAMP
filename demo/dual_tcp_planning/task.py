@@ -45,6 +45,10 @@ class DualTCPTask:
             f"{mode}\n\nIK: native C++ projection ({self.config.data['ik'].get('method', 'InnerLM')}). "
             "Empty environment. Only goal TCP poses are constrained; "
             "intermediate motion follows the selected planner.")
+        if self.backend.shared_joints:
+            self.ui.model_info.content += ("\n\n**Local visual-surface waist refinement; physical calibration pending.** "
+                "Seven compact local spheres replace three originals; 32 remain unchanged. A rejected initial pose cannot be planned; "
+                "inspect the re-enabled waist collision pairs first.")
 
     def _bind_events(self):
         for handle in self.viewer.targets:

@@ -1,15 +1,17 @@
 """Chinese playback, playlist, and inspection controls."""
 
 from presets import REPLAY_NOTICE
+from data import DEMO_TITLE
 
 
 class ControlPanel:
     def __init__(self, server, catalog, presets):
         gui = server.gui
         gui.configure_theme(control_width="large")
-        gui.add_markdown("## PSI R1 · 离散轨迹回放\n"
-                         "蓝色：左手 TCP · 橙色：右手 TCP。按录制时间播放，接缝保留原始跳变。")
+        gui.add_markdown(f"## {DEMO_TITLE}\n"
+                         "支持单条轨迹、业务组合与重规划节拍对比。蓝色：左手 TCP · 橙色：右手 TCP。")
         tabs = gui.add_tab_group()
+        self.tabs = tabs
         with tabs.add_tab("业务组合"):
             gui.add_markdown("根据 `trajectory_names.md` 编排，按原始录制顺序播放。\n\n" + REPLAY_NOTICE)
             categories = list(dict.fromkeys(p.category for p in presets))

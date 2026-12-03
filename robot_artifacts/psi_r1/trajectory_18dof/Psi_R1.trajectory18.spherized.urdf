@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <robot name="psi_r1">
-  <!-- Waist-18-only conservative collision refinement; body_link2/body_link4 remain collision-checked. -->
   <material name="white">
     <color rgba="0.90000 0.90000 0.90000 1.00000" />
   </material>
@@ -66,148 +65,40 @@
       </geometry>
       <material name="white" />
     </visual>
-    <collision name="body_link2_cell_0">
-      <origin xyz="-0.008125000000000007 -0.03875 -0.07999999999999999" rpy="0 0 0" />
+    <collision name="body_link2_sphere_0">
+      <origin xyz="0.029196 -0.00012 0" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.08897321220032468" />
+        <sphere radius="0.15293200000000001" />
       </geometry>
     </collision>
-    <collision name="body_link2_cell_1">
-      <origin xyz="-0.008125000000000007 -0.03875 0.0" rpy="0 0 0" />
+    <collision name="body_link2_sphere_1">
+      <origin xyz="0.199633 -0.000205 0.00014300000000000001" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.08897321220032468" />
+        <sphere radius="0.16858100000000001" />
       </geometry>
     </collision>
-    <collision name="body_link2_cell_2">
-      <origin xyz="-0.008125000000000007 -0.03875 0.08000000000000002" rpy="0 0 0" />
+    <collision name="body_link2_sphere_2">
+      <origin xyz="0.39898255646209752 -0.00018445156543159355 -0.094594550567433197" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.08897321220032468" />
+        <sphere radius="0.080718227711693041" />
       </geometry>
     </collision>
-    <collision name="body_link2_cell_3">
-      <origin xyz="-0.008125000000000007 0.03874999999999999 -0.07999999999999999" rpy="0 0 0" />
+    <collision name="body_link2_sphere_3">
+      <origin xyz="0.34133191848333644 0.00019710736678691494 0.099632315672289723" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.08897321220032468" />
+        <sphere radius="0.094745803214218022" />
       </geometry>
     </collision>
-    <collision name="body_link2_cell_4">
-      <origin xyz="-0.008125000000000007 0.03874999999999999 0.0" rpy="0 0 0" />
+    <collision name="body_link2_sphere_4">
+      <origin xyz="0.39898255646209829 0.00018445156543110664 0.094594550567425148" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.08897321220032468" />
+        <sphere radius="0.080718227711693111" />
       </geometry>
     </collision>
-    <collision name="body_link2_cell_5">
-      <origin xyz="-0.008125000000000007 0.03874999999999999 0.08000000000000002" rpy="0 0 0" />
+    <collision name="body_link2_sphere_5">
+      <origin xyz="0.34375000035277298 0.0010056871319638755 -0.10020156161306337" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_6">
-      <origin xyz="0.130625 -0.03875 -0.07999999999999999" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_7">
-      <origin xyz="0.130625 -0.03875 0.0" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_8">
-      <origin xyz="0.130625 -0.03875 0.08000000000000002" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_9">
-      <origin xyz="0.130625 0.03874999999999999 -0.07999999999999999" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_10">
-      <origin xyz="0.130625 0.03874999999999999 0.0" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_11">
-      <origin xyz="0.130625 0.03874999999999999 0.08000000000000002" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_12">
-      <origin xyz="0.2693749999999999 -0.03875 -0.07999999999999999" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_13">
-      <origin xyz="0.2693749999999999 -0.03875 0.0" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_14">
-      <origin xyz="0.2693749999999999 -0.03875 0.08000000000000002" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_15">
-      <origin xyz="0.2693749999999999 0.03874999999999999 -0.07999999999999999" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_16">
-      <origin xyz="0.2693749999999999 0.03874999999999999 0.0" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_17">
-      <origin xyz="0.2693749999999999 0.03874999999999999 0.08000000000000002" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_18">
-      <origin xyz="0.40812499999999996 -0.03875 -0.07999999999999999" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_19">
-      <origin xyz="0.40812499999999996 -0.03875 0.0" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_20">
-      <origin xyz="0.40812499999999996 -0.03875 0.08000000000000002" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_21">
-      <origin xyz="0.40812499999999996 0.03874999999999999 -0.07999999999999999" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_22">
-      <origin xyz="0.40812499999999996 0.03874999999999999 0.0" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
-      </geometry>
-    </collision>
-    <collision name="body_link2_cell_23">
-      <origin xyz="0.40812499999999996 0.03874999999999999 0.08000000000000002" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.08897321220032468" />
+        <sphere radius="0.09707245276124489" />
       </geometry>
     </collision>
   </link>
@@ -244,166 +135,46 @@
       </geometry>
       <material name="white" />
     </visual>
-    <collision name="body_link4_cell_0">
-      <origin xyz="-0.098141 -0.11847849999999999 0.22270249999999997" rpy="0 0 0" />
+    <collision name="body_link4_sphere_0">
+      <origin xyz="0.0012229999999999999 5.1999999999999997e-05 0.30329899999999999" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.12448013566112957" />
+        <sphere radius="0.133937" />
       </geometry>
     </collision>
-    <collision name="body_link4_cell_1">
-      <origin xyz="-0.098141 -0.11847849999999999 0.41297149999999994" rpy="0 0 0" />
+    <collision name="body_link4_sphere_1">
+      <origin xyz="0.030549 -0.0077920000000000003 0.39676" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.12448013566112957" />
+        <sphere radius="0.19139700000000001" />
       </geometry>
     </collision>
-    <collision name="body_link4_cell_2">
-      <origin xyz="-0.098141 -0.11847849999999999 0.6032405" rpy="0 0 0" />
+    <collision name="body_link4_sphere_2">
+      <origin xyz="0.11357299999999999 0.060347999999999999 0.41343200000000002" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.12448013566112957" />
+        <sphere radius="0.119503" />
       </geometry>
     </collision>
-    <collision name="body_link4_cell_3">
-      <origin xyz="-0.098141 1.0499999999996623e-05 0.22270249999999997" rpy="0 0 0" />
+    <collision name="body_link4_sphere_3">
+      <origin xyz="0.0091170000000000001 -0.050895000000000003 0.470995" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.12448013566112957" />
+        <sphere radius="0.14600199999999999" />
       </geometry>
     </collision>
-    <collision name="body_link4_cell_4">
-      <origin xyz="-0.098141 1.0499999999996623e-05 0.41297149999999994" rpy="0 0 0" />
+    <collision name="body_link4_sphere_4">
+      <origin xyz="-0.0099552509959550776 0.0013477808528172875 0.19592206927494957" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.12448013566112957" />
+        <sphere radius="0.117974417642093" />
       </geometry>
     </collision>
-    <collision name="body_link4_cell_5">
-      <origin xyz="-0.098141 1.0499999999996623e-05 0.6032405" rpy="0 0 0" />
+    <collision name="body_link4_sphere_5">
+      <origin xyz="0.021391370910684871 0.0029446087121178166 0.19444016705444678" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.12448013566112957" />
+        <sphere radius="0.11696238014148172" />
       </geometry>
     </collision>
-    <collision name="body_link4_cell_6">
-      <origin xyz="-0.098141 0.11849950000000001 0.22270249999999997" rpy="0 0 0" />
+    <collision name="body_link4_sphere_6">
+      <origin xyz="-0.0078950284111348797 0.037811217278022551 0.47466208172443919" rpy="0 0 0" />
       <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_7">
-      <origin xyz="-0.098141 0.11849950000000001 0.41297149999999994" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_8">
-      <origin xyz="-0.098141 0.11849950000000001 0.6032405" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_9">
-      <origin xyz="0.010161000000000003 -0.11847849999999999 0.22270249999999997" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_10">
-      <origin xyz="0.010161000000000003 -0.11847849999999999 0.41297149999999994" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_11">
-      <origin xyz="0.010161000000000003 -0.11847849999999999 0.6032405" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_12">
-      <origin xyz="0.010161000000000003 1.0499999999996623e-05 0.22270249999999997" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_13">
-      <origin xyz="0.010161000000000003 1.0499999999996623e-05 0.41297149999999994" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_14">
-      <origin xyz="0.010161000000000003 1.0499999999996623e-05 0.6032405" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_15">
-      <origin xyz="0.010161000000000003 0.11849950000000001 0.22270249999999997" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_16">
-      <origin xyz="0.010161000000000003 0.11849950000000001 0.41297149999999994" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_17">
-      <origin xyz="0.010161000000000003 0.11849950000000001 0.6032405" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_18">
-      <origin xyz="0.11846300000000001 -0.11847849999999999 0.22270249999999997" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_19">
-      <origin xyz="0.11846300000000001 -0.11847849999999999 0.41297149999999994" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_20">
-      <origin xyz="0.11846300000000001 -0.11847849999999999 0.6032405" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_21">
-      <origin xyz="0.11846300000000001 1.0499999999996623e-05 0.22270249999999997" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_22">
-      <origin xyz="0.11846300000000001 1.0499999999996623e-05 0.41297149999999994" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_23">
-      <origin xyz="0.11846300000000001 1.0499999999996623e-05 0.6032405" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_24">
-      <origin xyz="0.11846300000000001 0.11849950000000001 0.22270249999999997" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_25">
-      <origin xyz="0.11846300000000001 0.11849950000000001 0.41297149999999994" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
-      </geometry>
-    </collision>
-    <collision name="body_link4_cell_26">
-      <origin xyz="0.11846300000000001 0.11849950000000001 0.6032405" rpy="0 0 0" />
-      <geometry>
-        <sphere radius="0.12448013566112957" />
+        <sphere radius="0.15493381247602458" />
       </geometry>
     </collision>
   </link>
@@ -1313,14 +1084,14 @@
     <parent link="base_link" />
     <child link="body_link1" />
     <axis xyz="0 0 1" />
-    <limit lower="-1.0821" upper="0" effort="600" velocity="1.0" />
+    <limit lower="-1.0821" upper="0.0" effort="600" velocity="1.0" />
   </joint>
   <joint name="knee_pitch_joint" type="revolute">
     <origin xyz="0.36 0 0" rpy="0 0 0" />
     <parent link="body_link1" />
     <child link="body_link2" />
     <axis xyz="0 0 1" />
-    <limit lower="0" upper="2.6529" effort="600" velocity="1.0" />
+    <limit lower="0.0" upper="2.6529" effort="600" velocity="1.0" />
   </joint>
   <joint name="torso_pitch_joint" type="revolute">
     <origin xyz="0.4 0 0" rpy="0 0 -1.5708" />
@@ -1334,7 +1105,7 @@
     <parent link="body_link3" />
     <child link="body_link4" />
     <axis xyz="0 0 1" />
-    <limit lower="-3.082251406" upper="2.932153093" effort="450" velocity="1.0" />
+    <limit lower="-3.0543" upper="2.932153093" effort="450" velocity="1.0" />
   </joint>
   <joint name="joint_lidar_front_left_link" type="fixed">
     <origin xyz="0.2291 0.17678 0.2734" rpy="0 0 -0.78539815" />
@@ -1417,21 +1188,21 @@
   <joint name="left_arm_joint5" type="revolute">
     <parent link="left_arm_link4" />
     <child link="left_arm_link5" />
-    <limit effort="19" lower="-3.1067" upper="3.1067" velocity="4.1887902047863905" />
+    <limit effort="19" lower="-3.1067" upper="3.1067" velocity="4.1" />
     <axis xyz="0 0 1" />
     <origin rpy="0 0 0" xyz="-0.01 0.0 0.272" />
   </joint>
   <joint name="left_arm_joint6" type="revolute">
     <parent link="left_arm_link5" />
     <child link="left_arm_link6" />
-    <limit effort="19" lower="-1.0472" upper="1.0472" velocity="4.1887902047863905" />
+    <limit effort="19" lower="-0.95" upper="0.95" velocity="4.1" />
     <axis xyz="0 1 0" />
     <origin rpy="0.0 0.0 0" xyz="0.0 0.0 0.0" />
   </joint>
   <joint name="left_arm_joint7" type="revolute">
     <parent link="left_arm_link6" />
     <child link="left_arm_link7" />
-    <limit effort="19" lower="-1.0472" upper="1.0472" velocity="4.1887902047863905" />
+    <limit effort="19" lower="-0.95" upper="0.95" velocity="4.1" />
     <axis xyz="1 0 0" />
     <origin rpy="0.0 0.0 0" xyz="0.0 0.0 0.0" />
   </joint>
@@ -1477,21 +1248,21 @@
   <joint name="right_arm_joint5" type="revolute">
     <parent link="right_arm_link4" />
     <child link="right_arm_link5" />
-    <limit effort="19" lower="-3.1067" upper="3.1067" velocity="4.1887902047863905" />
+    <limit effort="19" lower="-3.1067" upper="3.1067" velocity="4.1" />
     <axis xyz="0 0 1" />
     <origin rpy="0 0 0" xyz="-0.01 0.0 0.272" />
   </joint>
   <joint name="right_arm_joint6" type="revolute">
     <parent link="right_arm_link5" />
     <child link="right_arm_link6" />
-    <limit effort="19" lower="-1.0472" upper="1.0472" velocity="4.1887902047863905" />
+    <limit effort="19" lower="-0.95" upper="0.95" velocity="4.1" />
     <axis xyz="0 -1 0" />
     <origin rpy="0.0 0.0 0" xyz="0.0 0.0 0.0" />
   </joint>
   <joint name="right_arm_joint7" type="revolute">
     <parent link="right_arm_link6" />
     <child link="right_arm_link7" />
-    <limit effort="19" lower="-1.0472" upper="1.0472" velocity="4.1887902047863905" />
+    <limit effort="19" lower="-0.95" upper="0.95" velocity="4.1" />
     <axis xyz="1 0 0" />
     <origin rpy="0.0 0.0 0" xyz="0.0 0.0 0.0" />
   </joint>

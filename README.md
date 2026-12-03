@@ -344,6 +344,8 @@ Python modules for the generated robots are not built by default; generating a r
 
 Custom PSI R1 variants and wheel archives are managed under [`robot_artifacts/`](robot_artifacts/README.md). Use `python robot_artifacts/manage.py list`, `verify`, `generate`, or `build`; generated headers no longer need copying into the VAMP submodule.
 
+For a team overview of robot preparation, code generation, native IK, collision checking, and planning, see the [PSI R1 pipeline](docs/psi_r1_pipeline.md) (Chinese).
+
 **The default `pip install` only builds Panda, UR5 and Fetch.** Every robot compiled into the Python module adds a very
 large header to the build, so the heavier ones are opt-in. `bimanual_panda_example.py` needs `bimanual_panda`,
 `digit_transport_sequence.py` needs `digit`. Choose the robots when you install:

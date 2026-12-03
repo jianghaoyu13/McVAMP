@@ -1,65 +1,22 @@
-# PSI R1 waist + arms, 18 DOF
+# PSI R1 腰臂 18 自由度：39 球紧凑模型
 
-This variant keeps the four torso joints and both seven-joint arms active. The
-head and fingers are fixed at zero. `PsiR1waist18` is a valid C++ struct name;
-the Python module remains `vamp.psi_r1_waist18`.
+本变体使用 `robot_description/psi_r1/urdf/Psi_R1.waist18.spherized.urdf`，保留原 14 自由度模型的 32 个球，局部重拟合 `body_link2` 末端球与 `body_link4` 底部球。`body_link2` 使用 4 个局部球，`body_link4` 下部使用 2 个，上部另校准 1 个，总计 **39 球**；上一版为 69 球，数量减少约 43.5%，腰部局部球仍为 6 个，另调整 1 个上部球。原始 35 球和两个 14 自由度变体不改动，SRDF 仍为原来的 25 对忽略，腰部解锁恢复的 11 对继续检测。
 
-## Review and corrections
+`refine_waist_spheres.py` 读取原始球和两个 link 的真实外观三角网格。长边细分至 15 mm 后，以固定球数对局部三角面进行面积加权聚类，使用凸约束优化包围球。移除上一版 80 mm 半径上限，直接优化球心与半径；躯干底部额外最小化沿外侧方向的支撑范围，避免球向腰部空隙外扩。最终半径按全部三角面顶点重新计算，并保留 **2 mm 表面余量**。拟合目标不读取轨迹，不采用 collision 箱体拟合；球数候选另经腰部、录制端点和全曲线回归筛选。
 
-- The original recipe correctly selected 18 joints and removed them from fixed
-  values, and its generated module was installed. However, it referenced the old
-  shared 36-pair SRDF. The adjacent `Psi_R1.waist18.srdf` with 25 pairs was not used.
-- The recipe now references that local SRDF and a variant-specific collision URDF.
-- With the 25-pair policy, the supplied 35-sphere model always overlapped between
-  `body_link2` and `body_link4` in the 257 audited torso samples. At home, their
-  actual collision meshes had about 50.1 mm clearance, while their old spheres
-  overlapped by about 41.8 mm.
-- Independent Coal mesh checking also found 19 actual mesh collisions across the
-  samples. Therefore, disabling the entire pair would hide real collisions.
-- Only this variant replaces these two links' collision spheres. The other two
-  14-DOF variants and the original 35-sphere source URDF remain unchanged.
+每个相关三角面必须由一个保留球或替换球覆盖全部三个顶点；球的凸性保证整个三角面被覆盖。`waist_sphere_refinement.json` 保存输入哈希、紧凑参数和覆盖证明，并检查原始模型及上一版 69 球已经认证的三角面都没有丢失。上一版球定义仅作为回归参考保存在 `calibration/waist_dense69.json`，不编入运行模型。外观 mesh 不闭合，表面覆盖证明不能代替实体内部覆盖或实机安全认证。
 
-## Collision model
-
-`collision_refinement.json` specifies a 4 x 2 x 3 grid for `body_link2` (24 spheres)
-and a 3 x 3 x 3 grid for `body_link4` (27 spheres). The other links keep their 26
-existing spheres, for a total of **77 spheres**. These two supplied collision
-meshes are boxes; their AABB volumes match their mesh volumes. Every complete
-cell is enclosed by its circumscribed sphere, with 10 micrometers of padding.
-This is an analytic conservative box cover, not a rerun of cuRobo or FOAM.
-
-The all-zero start is valid. The body-link pair remains checked and has about
-3.0 mm sphere clearance at home. `collision_audit.json` records the 257-pose
-comparison: zero missed mesh collisions for this pair, with **244 sphere collision
-reports versus 19 mesh collision reports**. This cover remains conservative and
-can reject mesh-clear poses, especially at large torso angles. Finer fitting can
-improve usable workspace later. Other links retain their existing approximation
-and coverage limitations.
-
-## Reproduce
-
-From the repository root:
+`shoe_home` 首帧 `body_link2/body_link4` 的球间隙为 **+19.236 mm**，原始 35 球为 −41.846 mm，上一版 69 球为 +4.607 mm。这不表示其他 pair 或整条轨迹通过。`audit_18dof.py` 复核 257 个腰部姿态、72 个录制端点和 32 个跨变体相同姿态；`audit_sphere_compaction.py` 在全部录制曲线检查点对照本次和肩部校准前的 39 球，并核对参考 mesh 检出情况。结果分别记录在 `waist18_baseline_audit.json`、`waist_sphere_compaction_audit.json`。
 
 ```bash
 conda activate mcvamp
-python robot_artifacts/psi_r1/waist_18dof/refine_collision_model.py
-python robot_artifacts/manage.py generate psi_r1/waist_18dof
-python robot_artifacts/manage.py verify
-python robot_artifacts/manage.py build
+python robot_description/psi_r1/refine_waist_spheres.py
+python robot_description/psi_r1/prepare_18dof.py
+python demo/diaplay_trajctory/replanning/prepare.py
+python robot_artifacts/manage.py generate psi_r1/waist_18dof psi_r1/trajectory_18dof
+python robot_artifacts/manage.py build --jobs 2
+python -m pip install --no-deps --force-reinstall <wheel路径>
+python robot_description/psi_r1/audit_18dof.py
+python demo/diaplay_trajctory/run.py --benchmark --output <新报告目录>
+python robot_description/psi_r1/audit_sphere_compaction.py --report <新报告目录>/report.json
 ```
-
-Install the wheel from the new build directory and restart the demo. Refinement
-uses NumPy, SciPy and trimesh already present in the demo environment. Source
-mesh/configuration hashes and dimensions are recorded in
-`collision_refinement.report.json`; generated code hashes are in `metadata.json`.
-Rerun refinement when its source meshes or settings change, then regenerate.
-
-## Viser integration
-
-`Waist + arms (18 DOF)` is available in **Initial pose**. It starts at zero and
-uses native C++ task-space projection over all 18 joints for both TCPs together.
-The 14-DOF modes use the same native interface. Multi-start retries reject colliding
-solutions; VAMP validates the final solution and path. The viewer rebuilds the collision sphere handles
-when switching between 35- and 77-sphere variants. **Reachable example** includes
-small torso motions, and headless validation checks that torso joints actually
-participate in the resulting IK solution.

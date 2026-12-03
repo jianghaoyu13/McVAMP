@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="psi_r1">
+  <!-- Original 35 spheres. Ignores derived for 18 active joints; no fitting. -->
+  <group name="waist_and_arms">
+    <joint name="ankle_pitch_joint" />
+    <joint name="knee_pitch_joint" />
+    <joint name="torso_pitch_joint" />
+    <joint name="torso_yaw_joint" />
+    <joint name="left_arm_joint1" />
+    <joint name="left_arm_joint2" />
+    <joint name="left_arm_joint3" />
+    <joint name="left_arm_joint4" />
+    <joint name="left_arm_joint5" />
+    <joint name="left_arm_joint6" />
+    <joint name="left_arm_joint7" />
+    <joint name="right_arm_joint1" />
+    <joint name="right_arm_joint2" />
+    <joint name="right_arm_joint3" />
+    <joint name="right_arm_joint4" />
+    <joint name="right_arm_joint5" />
+    <joint name="right_arm_joint6" />
+    <joint name="right_arm_joint7" />
+  </group>
+  <group_state name="zero" group="waist_and_arms">
+    <joint name="ankle_pitch_joint" value="0" />
+    <joint name="knee_pitch_joint" value="0" />
+    <joint name="torso_pitch_joint" value="0" />
+    <joint name="torso_yaw_joint" value="0" />
+    <joint name="left_arm_joint1" value="0" />
+    <joint name="left_arm_joint2" value="0" />
+    <joint name="left_arm_joint3" value="0" />
+    <joint name="left_arm_joint4" value="0" />
+    <joint name="left_arm_joint5" value="0" />
+    <joint name="left_arm_joint6" value="0" />
+    <joint name="left_arm_joint7" value="0" />
+    <joint name="right_arm_joint1" value="0" />
+    <joint name="right_arm_joint2" value="0" />
+    <joint name="right_arm_joint3" value="0" />
+    <joint name="right_arm_joint4" value="0" />
+    <joint name="right_arm_joint5" value="0" />
+    <joint name="right_arm_joint6" value="0" />
+    <joint name="right_arm_joint7" value="0" />
+  </group_state>
+  <disable_collisions link1="body_link1" link2="body_link2" reason="AdjacentComponent" />
+  <disable_collisions link1="body_link2" link2="body_link3" reason="AdjacentComponent" />
+  <disable_collisions link1="body_link3" link2="body_link4" reason="AdjacentComponent" />
+  <disable_collisions link1="body_link3" link2="head_link2" reason="AdjacentComponent" />
+  <disable_collisions link1="body_link4" link2="head_link2" reason="LockedComponent" />
+  <disable_collisions link1="body_link4" link2="left_arm_link1" reason="AdjacentComponent" />
+  <disable_collisions link1="body_link4" link2="right_arm_link1" reason="AdjacentComponent" />
+  <disable_collisions link1="flange_link_1" link2="hand1_link_base" reason="LockedComponent" />
+  <disable_collisions link1="flange_link_1" link2="left_arm_link6" reason="AdjacentComponent" />
+  <disable_collisions link1="flange_link_2" link2="hand2_link_base" reason="LockedComponent" />
+  <disable_collisions link1="flange_link_2" link2="right_arm_link6" reason="AdjacentComponent" />
+  <disable_collisions link1="hand1_link_base" link2="left_arm_link6" reason="AdjacentComponent" />
+  <disable_collisions link1="hand2_link_base" link2="right_arm_link6" reason="AdjacentComponent" />
+  <disable_collisions link1="head_link2" link2="left_arm_link1" reason="AdjacentComponent" />
+  <disable_collisions link1="head_link2" link2="right_arm_link1" reason="AdjacentComponent" />
+  <disable_collisions link1="left_arm_link1" link2="left_arm_link2" reason="AdjacentComponent" />
+  <disable_collisions link1="left_arm_link2" link2="left_arm_link3" reason="AdjacentComponent" />
+  <disable_collisions link1="left_arm_link3" link2="left_arm_link4" reason="AdjacentComponent" />
+  <disable_collisions link1="left_arm_link4" link2="left_arm_link5" reason="AdjacentComponent" />
+  <disable_collisions link1="left_arm_link5" link2="left_arm_link6" reason="AdjacentComponent" />
+  <disable_collisions link1="right_arm_link1" link2="right_arm_link2" reason="AdjacentComponent" />
+  <disable_collisions link1="right_arm_link2" link2="right_arm_link3" reason="AdjacentComponent" />
+  <disable_collisions link1="right_arm_link3" link2="right_arm_link4" reason="AdjacentComponent" />
+  <disable_collisions link1="right_arm_link4" link2="right_arm_link5" reason="AdjacentComponent" />
+  <disable_collisions link1="right_arm_link5" link2="right_arm_link6" reason="AdjacentComponent" />
+</robot>

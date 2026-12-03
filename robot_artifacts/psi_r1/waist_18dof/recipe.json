@@ -1,8 +1,8 @@
 {
   "name": "PsiR1waist18",
   "module_name": "psi_r1_waist18",
-  "urdf": "Psi_R1.waist18.spherized.urdf",
-  "srdf": "Psi_R1.waist18.srdf",
+  "urdf": "../../../robot_description/psi_r1/urdf/Psi_R1.waist18.spherized.urdf",
+  "srdf": "../../../robot_description/psi_r1/urdf/Psi_R1.waist18.srdf",
   "end_effector": [
     "left_arm_ee_link",
     "right_arm_ee_link"

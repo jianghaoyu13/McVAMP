@@ -10,12 +10,13 @@ from timeline import PlaybackClock, Timeline
 from presets import load_presets
 from ui import ControlPanel
 from viewer import RobotViewer
+from data import DEMO_TITLE
 
 
 class TrajectoryApp:
-    def __init__(self, catalog, port=8081):
+    def __init__(self, catalog, port=8081, trajectory_dir=None, mesh_python=None):
         self.catalog = catalog
-        self.server = viser.ViserServer(host="127.0.0.1", port=port, label="PSI R1 | 轨迹回放")
+        self.server = viser.ViserServer(host="127.0.0.1", port=port, label=DEMO_TITLE)
         self.lock = threading.RLock()
         self.playlist = []
         self.presets = load_presets()
@@ -31,6 +32,11 @@ class TrajectoryApp:
         self._bind()
         self.rebuild()
         self.update_preset_info()
+        from data import DEFAULT_TRAJECTORY_DIR
+        from replanning.panel import ComparisonPanel
+        self.comparison = ComparisonPanel(self, trajectory_dir or DEFAULT_TRAJECTORY_DIR, mesh_python)
+        from replanning.diagnostic_panel import DiagnosticPanel
+        self.diagnostics = DiagnosticPanel(self, mesh_python)
 
     def _bind(self):
         # Viser invokes callbacks on programmatic value assignments too. Only
@@ -329,8 +335,12 @@ class TrajectoryApp:
                     self.clock.tick()
                     if playing:
                         self.render(force=not self.clock.playing)
+                    self.comparison.tick()
+                    self.diagnostics.tick()
                 time.sleep(max(0.001, 1 / 30 - (time.monotonic() - started)))
         except KeyboardInterrupt:
             pass
         finally:
+            self.diagnostics.close()
+            self.comparison.close()
             self.server.stop()

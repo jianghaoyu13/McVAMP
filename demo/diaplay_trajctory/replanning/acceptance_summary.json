@@ -1,0 +1,2086 @@
+{
+  "date": "2026-12-03",
+  "status": "complete_with_visual_reference_and_optional_sphere_only_planning",
+  "model_hash": "b67b2f2b436f60ae1c7a0fbf4869239906ba423a145ce72cec26d88f6d7e930c",
+  "limits_sha256": "82c12dcf20ca7f81a5ea7bd172ce7451202b0b927111b3e86ca5664fd466eec6",
+  "sphere_count": 39,
+  "mesh_checker": {
+    "version": "3.0.1",
+    "collision_geometries": 56,
+    "checked_pairs": 1486,
+    "solid_box_meshes": 0,
+    "triangle_meshes": 56,
+    "triangle_count": 795211,
+    "mesh_algorithm": "original_triangle_bvh",
+    "context_aware": true,
+    "policy": "existing_srdf_paths_with_verified_runtime_locks",
+    "geometry_reference": "visual_obj"
+  },
+  "mesh_reference": {
+    "path": "robot_description/psi_r1/urdf/Psi_R1.visual_collision.urdf",
+    "manifest": "robot_description/psi_r1/visual_collision_reference.json",
+    "basis": "original_visual_obj",
+    "links": 67,
+    "joints": 66,
+    "collision_geometries": 56,
+    "boxes_substituted": 0,
+    "transforms_and_noncollision_model_preserved": true
+  },
+  "full_report_default": "experiments/debug/replanning/visual_obj_reference/report.json",
+  "checked_states": 90765,
+  "full_mode_statuses": {
+    "start_rejected": 36
+  },
+  "regression_checks": {
+    "comparison": 26,
+    "original_replay": 13,
+    "sphere_only_without_coal": true,
+    "full_mesh_gate_preserved": true,
+    "fast_yaml_and_csv_scope_preserved": true,
+    "sphere_only_results_excluded_from_full_combination_estimates": true
+  },
+  "browser_checks": [
+    "New sphere-only button and separate full-review buttons visible",
+    "Default both goal modes, both planners and three trials run from the new button",
+    "Pose mode succeeds, fixed joint goal rejection and actual sphere pairs shown",
+    "Mesh checks explicitly skipped, never reported as zero contacts",
+    "Two robots and TCP paths share real playback time; new side holds at 2.083 s while recorded side reaches 3.000 s",
+    "Sphere-only validation label appears in report, robot label and playback state",
+    "No browser console errors"
+  ],
+  "collision_baseline": {
+    "original14_spheres": 35,
+    "current18_spheres": 39,
+    "retained_original_spheres": 32,
+    "replaced_original_spheres": 3,
+    "replacement_spheres": 7,
+    "local_refinement_report": "robot_description/psi_r1/waist_sphere_refinement.json",
+    "physical_calibration_complete": false,
+    "previous18_spheres": 69
+  },
+  "sphere_compaction": {
+    "method": "Full recorded-curve compact/dense sphere regression; identical checkpoints and SRDF",
+    "model_hash": "b67b2f2b436f60ae1c7a0fbf4869239906ba423a145ce72cec26d88f6d7e930c",
+    "profile_sha256": "9722565559f2f87e97d285e7f641e38214a09461c68bb3ed42c5c0fd2bead1ca",
+    "comparison_reference_sha256": "fc4d428dd88565fd5f6d33376ae15a41b6ebffdee29377875e43abcdcfb64730",
+    "comparison_reference": "robot_description/psi_r1/calibration/compact39_before_shoulder.json",
+    "benchmark": "experiments/debug/replanning/visual_obj_reference/report.json",
+    "previous_sphere_count": 39,
+    "current_sphere_count": 39,
+    "checked_states": 90765,
+    "new_overlap_pair_states": 0,
+    "new_overlap_examples": [],
+    "reference_waist_mesh_overlap_states": 0,
+    "missed_reference_waist_mesh_overlap_states": 0,
+    "max_batch_fk_error": 0.0,
+    "passed": true
+  },
+  "shoe_home_full": {
+    "start_sphere_valid": true,
+    "start_visual_mesh_contacts": [
+      [
+        "base_link",
+        "body_link1"
+      ],
+      [
+        "left_arm_base_link",
+        "left_arm_link1"
+      ],
+      [
+        "left_arm_link6",
+        "left_arm_link7"
+      ],
+      [
+        "right_arm_base_link",
+        "right_arm_link1"
+      ],
+      [
+        "right_arm_link6",
+        "right_arm_link7"
+      ],
+      [
+        "hand1_link_1_1",
+        "hand1_link_base"
+      ],
+      [
+        "hand1_link_1_1",
+        "hand1_link_1_2"
+      ],
+      [
+        "hand2_link_1_1",
+        "hand2_link_base"
+      ],
+      [
+        "hand2_link_1_2",
+        "hand2_link_base"
+      ],
+      [
+        "hand2_link_1_1",
+        "hand2_link_1_2"
+      ]
+    ],
+    "status": "start_rejected"
+  },
+  "sphere_only_quick_check": {
+    "report": "experiments/debug/replanning/20261203T174638_42007a07/report.json",
+    "mesh_check_status": "skipped",
+    "coal_process_started": false,
+    "file": "shoe_home.yaml",
+    "status": "success",
+    "recorded_duration_s": 3.0,
+    "original_spatial_valid": false,
+    "original_dynamic_valid": false,
+    "results": [
+      {
+        "mode": "pose",
+        "planner": "rrtc",
+        "success_rate": 1.0,
+        "best_duration_s": 2.083,
+        "median_duration_s": 2.083,
+        "trial_statuses": [
+          "success",
+          "success",
+          "success"
+        ]
+      },
+      {
+        "mode": "pose",
+        "planner": "aorrtc",
+        "success_rate": 1.0,
+        "best_duration_s": 2.083,
+        "median_duration_s": 2.083,
+        "trial_statuses": [
+          "success",
+          "success",
+          "success"
+        ]
+      },
+      {
+        "mode": "fixed",
+        "planner": "rrtc",
+        "success_rate": 0.0,
+        "best_duration_s": null,
+        "median_duration_s": null,
+        "trial_statuses": [
+          "goal_rejected",
+          "goal_rejected",
+          "goal_rejected"
+        ]
+      },
+      {
+        "mode": "fixed",
+        "planner": "aorrtc",
+        "success_rate": 0.0,
+        "best_duration_s": null,
+        "median_duration_s": null,
+        "trial_statuses": [
+          "goal_rejected",
+          "goal_rejected",
+          "goal_rejected"
+        ]
+      }
+    ]
+  },
+  "historical_box_report": {
+    "report": "experiments/debug/replanning/shoulder39_spheres/report.json",
+    "model_hash": "5d704cb8e54bbd03da8ade6e593461dd2329a135425e4283df89c7f9e5ba4846",
+    "note": "Superseded collision-box statistics; not current visual mesh or sphere-only acceptance."
+  },
+  "conclusion": "Visual collision reference preserves the original visual triangles and model transforms. Full mode still rejects shoe_home on actual visual assembly surface intersections. Sphere-only mode skips all fine mesh checks, retains bounds, dynamics, endpoint constraints and whole-curve native sphere checks. shoe_home pose-only planning succeeds at 2.083 s; its fixed joint goal remains sphere-invalid. Original recorded curve is spatially and dynamically invalid under the selected limits/model, so no valid baseline speedup is claimed.",
+  "cases": [
+    {
+      "file": "carton_lower_lift.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "fe445ccbce914406da2246cc07b14c234c904d62de5615867eadc1b600da2669",
+      "context_hash": "2286db31873916eceef246a74016ea79f81e4fe5877476386240a1ac334c05c3",
+      "active_axes": 18,
+      "recorded_s": 4.8,
+      "retimed_diagnostic_s": 2.271,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2014,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link2"
+        ],
+        [
+          "base_link",
+          "body_link3"
+        ],
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "carton_lower_pick.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "6c2693e147fffcd8b08b9337fd1dc651a7bda21cc0ae67d3cd78d5445990a0f6",
+      "context_hash": "2416edc5fa189bd65637295d256eddcaf53734d5a7cf66d586a00123ef1bbbbf",
+      "active_axes": 18,
+      "recorded_s": 4.390000000000001,
+      "retimed_diagnostic_s": 2.394,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2635,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link1"
+        ],
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "carton_lower_place.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "066c2cbf9b94959c0928a43e8a233c17dff7af5f37fe89709034dc9148c29fca",
+      "context_hash": "7046c5ed010690782985bf6fa14a29a63401c8feb937d0effcf84bc8350b61fd",
+      "active_axes": 18,
+      "recorded_s": 4.8,
+      "retimed_diagnostic_s": 2.271,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2014,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "carton_lower_retract.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "638811d88dbe93ed638d6ed3d5dcaed33688f40cb458f5b890e10892b0f32609",
+      "context_hash": "111df7cd0323634129f2a5ed5a43fa56028ce564a7f3aa1b7d88fc37d6f52762",
+      "active_axes": 18,
+      "recorded_s": 4.390000000000001,
+      "retimed_diagnostic_s": 2.394,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2635,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link2"
+        ],
+        [
+          "base_link",
+          "body_link3"
+        ],
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "carton_lower_to_upper.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "8c891fbe653812e18edc6d1f0ff4deb6ff4d25cfb813484ce397669920e44947",
+      "context_hash": "a306d116d4fb03a9970f5a6f8abdcb06179d51cfa217e534f61201e8acea58b8",
+      "active_axes": 18,
+      "recorded_s": 5.75,
+      "retimed_diagnostic_s": 3.068,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 4350,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link1"
+        ],
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "carton_upper_lift.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "8f02ef4881633fa511de8f0c2c744014849f790008a98702fd0515ccce99b546",
+      "context_hash": "a310a07ba12a4d4be1bee3c0b19bec627eb6af9909610b1593ede32242e7d5f7",
+      "active_axes": 18,
+      "recorded_s": 4.8,
+      "retimed_diagnostic_s": 1.961,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2014,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link1"
+        ],
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "carton_upper_pick.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "7b354b142a1f563f5f6caef60cf0d576a4e7e0ca6f4dec0af418c70019d12eb3",
+      "context_hash": "e1530e3b45e24ce75ecce357c8a3843d59b964ef6169478336e39e4d51208487",
+      "active_axes": 18,
+      "recorded_s": 4.300000000000001,
+      "retimed_diagnostic_s": 2.119,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2581,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link1"
+        ],
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "carton_upper_place.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "f68b7159915743858173543f3e601f569c7f555e270c7eaca5321d81be0393fa",
+      "context_hash": "db33600e33304d2b02cbd22469e15911e42aeeb40ab30670a6a3ac35c5e4e646",
+      "active_axes": 18,
+      "recorded_s": 4.8,
+      "retimed_diagnostic_s": 1.961,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2014,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link1"
+        ],
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "carton_upper_retract.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "7510acc76f18934727a9fccdaaac6f44987de639d858dbdfcfdb5a4e419fa75b",
+      "context_hash": "24ce3cf73040f5eb0688bcb291511e41f46b236024957e97745d699952b7ebaf",
+      "active_axes": 18,
+      "recorded_s": 4.300000000000001,
+      "retimed_diagnostic_s": 2.119,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2581,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link1"
+        ],
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "carton_upper_to_lower.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "9b83271789a36b9c474f96df519a79303f857435120405591f4267b6877fe0a0",
+      "context_hash": "81aa273655e804c16f9cc7a4579c54d9187a487843025a838d68dde80ab07db7",
+      "active_axes": 18,
+      "recorded_s": 5.75,
+      "retimed_diagnostic_s": 3.069,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 4350,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "link_carton_lower_home.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "584de0150049ce9b374060e9e6dfaaeda7dce8dbd506618c9ffa428c87a1b405",
+      "context_hash": "d286cc1effe0e6579c978993173ae98edef88826c144284b85f9f948e45a53cc",
+      "active_axes": 18,
+      "recorded_s": 8.85,
+      "retimed_diagnostic_s": 8.988,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 6570,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link1"
+        ],
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "link_lower1_carton_lower.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "16513b9949047d18e0a9a521c576fe4ec01caaa5921439b96a1ef39d7e861591",
+      "context_hash": "112c8ccd318d4cbda1f9d260260e16cc1c6ca1ae1fd1cf1206b107389baf7f30",
+      "active_axes": 18,
+      "recorded_s": 2.5,
+      "retimed_diagnostic_s": 2.096,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2443,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "link_lower1_push_lower.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "a138efdd6ee86f1c4c190febc52ac0eb1240abff580270d3a94634ca9af51e5c",
+      "context_hash": "bc6eb5948f4e3f5bbcac16c77a18f254b52d9d26ca3537bc3b6e10ec0226d0b8",
+      "active_axes": 18,
+      "recorded_s": 3.0,
+      "retimed_diagnostic_s": 2.152,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2003,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "link_lower1_push_upper.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "5d77e79887afb159d513bea9dc87fec8482cf490726023c056da7e9b535931ab",
+      "context_hash": "7670c8b2c0f6b90b6a4943cd085d063346e352c2a6d1b817a71fbebfbbe8f7f2",
+      "active_axes": 18,
+      "recorded_s": 3.0,
+      "retimed_diagnostic_s": 1.8,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 1935,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "link_lower2_carton_lower.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "ed594075271289ae65294cf9eea88e99e60c235bf211563643ad6dd28b73c6d2",
+      "context_hash": "e3388c3f72e19972b88cafbf51c56954bc881b2e50c1f46f95b7e90f1ce5c060",
+      "active_axes": 18,
+      "recorded_s": 2.5,
+      "retimed_diagnostic_s": 2.822,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2443,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "link_lower2_push_lower.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "4a07134ea369d87c432626bb412fc3b3a4f8acb3ee5d34ccb3e8fb67d2e32617",
+      "context_hash": "c3e5775b632ea45111a4d21101b4ddbd1c1f7209baf56f27e9705788bdad6559",
+      "active_axes": 18,
+      "recorded_s": 3.0,
+      "retimed_diagnostic_s": 2.947,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2001,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "link_lower2_push_upper.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "076279511ec39475e046b87ad39df480f0dbc7da16309dcce08159fa4e5544c1",
+      "context_hash": "9a59865db0a903a997d93b83313e12c054e8c3c3ad00d0b3efdbe2a062a6f10b",
+      "active_axes": 18,
+      "recorded_s": 3.0,
+      "retimed_diagnostic_s": 1.8,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 1935,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "link_push_lower_carton_lower.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "5ae77ff6bed742da7f3fa9da9995929e5028d40846f7293cdc17bd18214f59a1",
+      "context_hash": "7276d2e429d748f85edeb33a725d3558829917a7873f7574831eccb4616b6734",
+      "active_axes": 18,
+      "recorded_s": 2.0,
+      "retimed_diagnostic_s": 0.759,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 1339,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "link_push_lower_upper.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "963858953269bf760f8b47a18cc322d1d3282a583b20b2a565b0eda5c1c33989",
+      "context_hash": "ab32a929689ddee73470712d85b35bf05867b8935437fac9079d16bb16c745dd",
+      "active_axes": 18,
+      "recorded_s": 4.9,
+      "retimed_diagnostic_s": 3.672,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 1961,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "link_push_upper_lower.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "6c676d7384c15c88507f42db453a5de1319880cf4ad35c6dbf9dbb2e991f7cd4",
+      "context_hash": "8e5d5dcd9213054824452253ee25b9f3dfbd16c88d51d3e4a0e25f6537e6fc6d",
+      "active_axes": 18,
+      "recorded_s": 4.9,
+      "retimed_diagnostic_s": 3.672,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2159,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link1"
+        ],
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "link_shoe_start_push_lower.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "f0ee7c1d57359c8bb46514ccd47304b22480083edfed7ed76deca62754d575dc",
+      "context_hash": "f973f33f1a6105456d20a5095f50277fc068cab0b7afc9814036294bbe660072",
+      "active_axes": 18,
+      "recorded_s": 5.25,
+      "retimed_diagnostic_s": 3.918,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 3270,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "push_lower.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "ece3f76cc193ecf6cff1d4c6b5ed641ac86e5fb2a88c36b9c99eb3a8d01705d3",
+      "context_hash": "220064bd2c647e605d52845c8e4879a50f594838bb7f504235d9d5e0b8b70a1b",
+      "active_axes": 18,
+      "recorded_s": 9.1,
+      "retimed_diagnostic_s": 5.561,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 5660,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "push_upper.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "679ee7449843581cea61cac0aec5ff28459f493e48cff8d086e8a062acf658b8",
+      "context_hash": "2e798a47d7a0fd5a0bce4dd7f46494472f31ee6e8b06579863ddcb4a7340f8ed",
+      "active_axes": 18,
+      "recorded_s": 8.65,
+      "retimed_diagnostic_s": 6.971,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 5245,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link1"
+        ],
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "shoe_home.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "227cb3ab77abd66dd342698712bbbeec47ed41893409d8956b60163eb739c4c5",
+      "context_hash": "5e04735914d34133ba458285a779e1006d7d6075461715512c23d714f7e3c101",
+      "active_axes": 18,
+      "recorded_s": 3.0,
+      "retimed_diagnostic_s": 9.793000000000001,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 1967,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link1"
+        ],
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": true
+    },
+    {
+      "file": "shoe_lift.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "7d6dd8a5007ef7d1296fb0cf6ff40adaf4657dc70a880e55dca114c21e0fbf65",
+      "context_hash": "2c4af20fc524716c27d6461883c07ee1c7070efc4918131150cc153c895be672",
+      "active_axes": 4,
+      "recorded_s": 1.5,
+      "retimed_diagnostic_s": 1.688,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 601,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link1"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "shoe_lift_lower.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "a66fc182d106284e6b47da00fd49c85807217b757859b44cf8776d8c071e38ca",
+      "context_hash": "1398b6d45115880d4fbc1df19a871d84fb025a2cf91e59c9dea2454870476487",
+      "active_axes": 4,
+      "recorded_s": 2.0,
+      "retimed_diagnostic_s": 1.942,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 1601,
+      "start_mesh_pairs": [
+        [
+          "base_link",
+          "body_link1"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "shoe_lower_1.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "df964eb8f76a37ff723e66d7b721c4443dfd2a47108a72f3294d9a65082638f8",
+      "context_hash": "eec088c48307ea738d571db7f76f16da29f98762a62b4e19d62726dfbfe94def",
+      "active_axes": 18,
+      "recorded_s": 2.5,
+      "retimed_diagnostic_s": 1.746,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2314,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "shoe_lower_1_back.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "88b89cd87ea2939345815fcde19e22c3e695bbcf37c847c21d2cbdbd376f9f41",
+      "context_hash": "9974aa808c266834ff6b368f391aa6ff694aa4e24e573b3573050729013d28fc",
+      "active_axes": 18,
+      "recorded_s": 4.865,
+      "retimed_diagnostic_s": 3.968,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2073,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "shoe_lower_2.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "064c2ce73287eb73769eb49f12f7251a06ca9f3bd36643d8ff82ccf76d141c5b",
+      "context_hash": "391ad71cb374ef6657d2d816607f838b2766acfa9756c12a04ccc81b0a246dd7",
+      "active_axes": 18,
+      "recorded_s": 2.5,
+      "retimed_diagnostic_s": 1.746,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2314,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "shoe_lower_2_back.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "eeebf22f1fdc43d89696527c9fa1cfbfa08078c2d51a7925cc13273ae081e2ff",
+      "context_hash": "8494884e9e66f7ea9abd01c38e070c153c5555121228a865571776f1d30d9edf",
+      "active_axes": 18,
+      "recorded_s": 4.865,
+      "retimed_diagnostic_s": 3.968,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2073,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "shoe_lower_3.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "4956a5df4549bd2d121ea9329e9eef57e9438bc8bc4be21b425c079c1f631c86",
+      "context_hash": "d0a2febe598dce82016fa9217ed471d7bbb7b10d37fbf10de790252d1f1e73e8",
+      "active_axes": 18,
+      "recorded_s": 4.0,
+      "retimed_diagnostic_s": 1.746,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 1601,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "shoe_lower_3_back.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "dcea52c0aeb4553f0c44cadf6dbd56c534e352c57f639b40ebb8980f41b1babf",
+      "context_hash": "3ab6208d9b580f8ec9d444568cfcc770567f88e1cf20f2399518c5df8696e364",
+      "active_axes": 18,
+      "recorded_s": 4.865,
+      "retimed_diagnostic_s": 3.968,
+      "valid_spatial_baseline": false,
+      "position_violations": [],
+      "checked_states": 2073,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "shoe_upper_1.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "5b3bdc03a780bb1ab7690bb85384a64f6c50c3f911e271ed8f894350de54db0e",
+      "context_hash": "e0ff3c64d3f1ee3f29de3e39a5d0d596d230dae65d683ad5ec58724f18583301",
+      "active_axes": 18,
+      "recorded_s": 2.5,
+      "retimed_diagnostic_s": 2.508,
+      "valid_spatial_baseline": false,
+      "position_violations": [
+        "left_arm_joint7",
+        "right_arm_joint7"
+      ],
+      "checked_states": 2473,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "shoe_upper_2.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "788be0e4b533ba5517cf583546907b3b9cb562878cbf040224cc26a5754b88d1",
+      "context_hash": "2ceee47c6cf88f4643f2f7cdd8337d2e4affa7d74aaf5698cc14826b29211b54",
+      "active_axes": 18,
+      "recorded_s": 2.5,
+      "retimed_diagnostic_s": 2.503,
+      "valid_spatial_baseline": false,
+      "position_violations": [
+        "left_arm_joint7",
+        "right_arm_joint7"
+      ],
+      "checked_states": 1844,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "shoe_upper_3.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "de19a78ec1d2492c87faeaba8f255e4c1fab1ce4635f7600da2d49aefedbd0fb",
+      "context_hash": "972c68fed7c2c7e7a1d5f2519f97d6ada92fbec9dcb9d4b8d70258b38b53fb72",
+      "active_axes": 18,
+      "recorded_s": 2.5,
+      "retimed_diagnostic_s": 2.5060000000000002,
+      "valid_spatial_baseline": false,
+      "position_violations": [
+        "left_arm_joint7",
+        "right_arm_joint7"
+      ],
+      "checked_states": 1802,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    },
+    {
+      "file": "shoe_upper_4.yaml",
+      "status": "start_rejected",
+      "input_file_sha256": "bf7b90e32b70cb3cde8a27444f91cde6c7e2f9233c51b26c3ea5026a7700f95c",
+      "context_hash": "4d20788af97f5045313c52c7f6a915cfebdccd178345213ca543eba0ea8fa619",
+      "active_axes": 18,
+      "recorded_s": 2.5,
+      "retimed_diagnostic_s": 2.633,
+      "valid_spatial_baseline": false,
+      "position_violations": [
+        "left_arm_joint7",
+        "right_arm_joint7"
+      ],
+      "checked_states": 1877,
+      "start_mesh_pairs": [
+        [
+          "left_arm_base_link",
+          "left_arm_link1"
+        ],
+        [
+          "left_arm_link6",
+          "left_arm_link7"
+        ],
+        [
+          "right_arm_base_link",
+          "right_arm_link1"
+        ],
+        [
+          "right_arm_link6",
+          "right_arm_link7"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_base"
+        ],
+        [
+          "hand1_link_1_1",
+          "hand1_link_1_2"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_2",
+          "hand2_link_base"
+        ],
+        [
+          "hand2_link_1_1",
+          "hand2_link_1_2"
+        ]
+      ],
+      "start_sphere_valid": false
+    }
+  ],
+  "cleanup_checks": {
+    "unused_imports": 0,
+    "removed_unused_diagnostic_state": true,
+    "removed_unused_limits_field_and_endpoint_argument": true,
+    "removed_unreferenced_candidate_reports": true,
+    "macos_metadata_ignored": true,
+    "replay_tests": 13,
+    "comparison_tests": 26,
+    "dual_tcp_models": 3,
+    "dual_tcp_planners_each": 5,
+    "verified_robot_variants": 4,
+    "native_pose_planning_smoke": "experiments/debug/replanning/cleanup_smoke/report.json",
+    "diagnostic_browser_verified": true
+  }
+}

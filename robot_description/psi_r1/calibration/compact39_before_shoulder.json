@@ -1,0 +1,178 @@
+{
+  "method": "Local visual-triangle refinement of two original spheres",
+  "original_urdf": "robot_description/psi_r1/urdf/Psi_R1.spherized.urdf",
+  "original_urdf_sha256": "2c1d2c2627fa0a74ddf7a50d632ce6194728fcc0fb52893abd6b4cbbdb6a7ce3",
+  "script_sha256": "4e234feb1936a469942f630765e7128c861fd13e61ab7a5dc311e0c807e93340",
+  "parameters": {
+    "max_edge_m": 0.015,
+    "margin_m": 0.002,
+    "max_cluster_iterations": 60,
+    "replacement_budgets": {
+      "body_link2": 4,
+      "body_link4": 2
+    },
+    "outward_support_weights": {
+      "body_link2": 0.0,
+      "body_link4": 0.25
+    }
+  },
+  "trajectory_data_used_for_fitting": false,
+  "srdf_modified": false,
+  "coverage_scope": "Whole visual triangles intersecting either removed sphere; unchanged coverage elsewhere",
+  "physical_calibration_complete": false,
+  "links": {
+    "body_link2": {
+      "removed_index": 2,
+      "removed_sphere": [
+        0.370632,
+        0.000322,
+        0.0,
+        0.153052
+      ],
+      "retained_spheres": [
+        [
+          0.029196,
+          -0.00012,
+          0.0,
+          0.152932
+        ],
+        [
+          0.199633,
+          -0.000205,
+          0.000143,
+          0.168581
+        ]
+      ],
+      "replacement_spheres": [
+        [
+          0.3989825564620975,
+          -0.00018445156543159355,
+          -0.0945945505674332,
+          0.08071822771169304
+        ],
+        [
+          0.34133191848333644,
+          0.00019710736678691494,
+          0.09963231567228972,
+          0.09474580321421802
+        ],
+        [
+          0.3989825564620983,
+          0.00018445156543110664,
+          0.09459455056742515,
+          0.08071822771169311
+        ],
+        [
+          0.343750000352773,
+          0.0010056871319638755,
+          -0.10020156161306337,
+          0.09707245276124489
+        ]
+      ],
+      "visual_faces": 16701,
+      "subdivided_faces": 396015,
+      "selected_faces": 84193,
+      "faces_intersecting_removed_ball_bound": 141133,
+      "lost_previously_covered_surface_faces": 0,
+      "lost_dense69_certified_surface_faces": 0,
+      "original_certified_area_fraction": 0.999254290888725,
+      "refined_certified_area_fraction": 0.9996438995109178,
+      "replacement_region_worst_bound_m": -0.0020000000000000018,
+      "replacement_budget": 4,
+      "objective": "minimize radius plus weighted outward support; final full-vertex enclosure",
+      "visual_watertight": false,
+      "solid_interior_coverage_certified": false,
+      "visual_inputs": [
+        {
+          "path": "robot_description/psi_r1/meshes/body_link2_visuals.obj",
+          "sha256": "2c1bb4b37a057a512389d604e40eaa285419df66fcd8e37bca57a3652e9e74a8"
+        }
+      ]
+    },
+    "body_link4": {
+      "removed_index": 0,
+      "removed_sphere": [
+        4.7e-05,
+        0.000119,
+        0.196641,
+        0.114803
+      ],
+      "retained_spheres": [
+        [
+          0.001223,
+          5.2e-05,
+          0.303299,
+          0.133937
+        ],
+        [
+          0.030549,
+          -0.007792,
+          0.39676,
+          0.191397
+        ],
+        [
+          0.113573,
+          0.060348,
+          0.413432,
+          0.119503
+        ],
+        [
+          -0.000526,
+          0.041724,
+          0.464989,
+          0.154377
+        ],
+        [
+          0.009117,
+          -0.050895,
+          0.470995,
+          0.146002
+        ]
+      ],
+      "replacement_spheres": [
+        [
+          -0.009955250995955078,
+          0.0013477808528172875,
+          0.19592206927494957,
+          0.117974417642093
+        ],
+        [
+          0.02139137091068487,
+          0.0029446087121178166,
+          0.19444016705444678,
+          0.11696238014148172
+        ]
+      ],
+      "visual_faces": 25032,
+      "subdivided_faces": 75430,
+      "selected_faces": 5767,
+      "faces_intersecting_removed_ball_bound": 11772,
+      "lost_previously_covered_surface_faces": 0,
+      "lost_dense69_certified_surface_faces": 0,
+      "original_certified_area_fraction": 0.9725901761457364,
+      "refined_certified_area_fraction": 0.9728355362737331,
+      "replacement_region_worst_bound_m": -0.0020000000000000018,
+      "replacement_budget": 2,
+      "objective": "minimize radius plus weighted outward support; final full-vertex enclosure",
+      "visual_watertight": false,
+      "solid_interior_coverage_certified": false,
+      "visual_inputs": [
+        {
+          "path": "robot_description/psi_r1/meshes/body_link4_visuals.obj",
+          "sha256": "b0500634917254749bef5ef2f9919bb0399b1670e32b5a655ee910091cd520b2"
+        }
+      ]
+    }
+  },
+  "compaction_reference": {
+    "path": "robot_description/psi_r1/calibration/waist_dense69.json",
+    "sha256": "0e0bfb14c599c768c84cda374c8c239266e40387ebc1d306cf8fd87fec9ce11f",
+    "sphere_count": 69,
+    "replacement_spheres": 36
+  },
+  "output_urdf": "robot_description/psi_r1/urdf/Psi_R1.waist18.spherized.urdf",
+  "output_sha256": "a3be900cdb0b03af74685b78a0a3a7dd7f4a3ce12c3ed606868a73745761705f",
+  "original_sphere_count": 35,
+  "sphere_count": 39,
+  "unchanged_original_spheres": 33
+}

@@ -39,6 +39,7 @@ print(robot.actuated_joint_names)
 
 - `Psi_R1.urdf`：保留原始 ROS `package://psi_r1/` 引用。
 - `Psi_R1.local.urdf`：本项目本地加载入口，与标准版本仅资源路径不同。
+- `Psi_R1.visual_collision.urdf`：独立的精细碰撞参考，逐 link 将原始 visual 几何及位姿、缩放复制到 collision，由 `prepare_visual_collision.py` 自动生成；保留全部关节结构，不修改源文件。轨迹重规划 demo 和诊断页以此替换旧碰撞盒体。
 - `Psi_R1_XY.urdf`：固定了 ankle、knee 两个关节，与标准版本自由度不同。
 - `Psi_R1_rev1.urdf`：手臂尺寸、部分关节限位和末端偏移不同，不能仅作为路径变体替换。
 - `Psi_R1.cos.urdf`：保留远端 HTTPS 资源引用，上传说明见 `psi_r1_cos_urdf.md`。
@@ -47,6 +48,29 @@ print(robot.actuated_joint_names)
 
 球化 URDF 的覆盖范围尚未完整验证。下面的接入使用这一实验模型，固定躯干、
 头部和手指，保留双臂 14 个规划关节。
+
+所有球模型使用的 SRDF 统一存放在本目录的 `urdf/` 下：
+
+- `Psi_R1.srdf`：原始姿态和全零姿态的双臂 14 自由度变体，36 对忽略规则。
+- `Psi_R1.waist18.srdf`：腰臂 18 自由度和录制轨迹专用 18 自由度变体，25 对忽略规则。
+
+`robot_artifacts` 中的 recipe、生成元数据，以及轨迹重规划 demo 的 mesh 审计均引用这里的源文件。
+
+精细参考生成与核验：`python robot_description/psi_r1/prepare_visual_collision.py`。
+`visual_collision_reference.json` 记录源/输出 URDF、生成脚本和全部 visual mesh 的哈希。
+原生 39 球仍负责快速规划，新 URDF 供 Coal 三角表面复核和 Viser 诊断显示使用，不需要为这次参考切换重编译球模型。
+
+双臂 14 自由度保留原始 35 球。两个 18 自由度变体共享
+`urdf/Psi_R1.waist18.spherized.urdf`：以真实外观三角网格为依据，局部重拟合
+`body_link2` 末端球和 `body_link4` 底部球为 4＋2 个球，并调整躯干上部 1 个球；其余 32 球保留，总计 39 球，
+相比上一版 69 球减少约 43.5%。
+`refine_waist_spheres.py` 可复现生成，`waist_sphere_refinement.json` 记录参数、
+网格哈希及局部表面覆盖证明；不使用碰撞箱体，也不以录制姿态调参。
+`prepare_18dof.py` 仍推导原来的 25 对 SRDF，恢复的 11 对继续检查。
+`audit_18dof.py` 复核原生 FK、329 个姿态、原始/调整球对照和外观 mesh。
+`audit_sphere_compaction.py` 对照肩部校准前后 39 球的全部录制曲线检查点；
+69 球仅作为回归参考保存在 `calibration/waist_dense69.json`，不编入模型。
+`shoe_home` 首帧这一对间隙从 −41.846 mm 变为 +19.236 mm，但整机碰撞校准尚未完成。
 
 ### 双臂 14 自由度 McVAMP 接入
 
@@ -171,3 +195,5 @@ source install/setup.bash
 ```bash
 ros2 launch psi_r1 display.launch.py
 ```
+
+肩部局部校准保留 39 球总数：`shoe_home` 首帧 `body_link4/right_arm_link2` 间隙从 −0.480 mm 变为 +4.714 mm，首帧全部球几何通过，但参考 mesh 接触仍独立阻断规划。

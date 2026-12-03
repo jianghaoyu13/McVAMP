@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "variant_id": "psi_r1/trajectory_18dof",
+  "description": "Recorded-head PSI R1: 18 active joints, local visual-surface waist sphere refinement, recorded motion limits",
+  "module": "psi_r1_trajectory18",
+  "struct": "PsiR1Trajectory18",
+  "dimension": 18,
+  "sample_dimension": 18,
+  "sphere_count": 39,
+  "joint_names": [
+    "ankle_pitch_joint",
+    "knee_pitch_joint",
+    "torso_pitch_joint",
+    "torso_yaw_joint",
+    "left_arm_joint1",
+    "left_arm_joint2",
+    "left_arm_joint3",
+    "left_arm_joint4",
+    "left_arm_joint5",
+    "left_arm_joint6",
+    "left_arm_joint7",
+    "right_arm_joint1",
+    "right_arm_joint2",
+    "right_arm_joint3",
+    "right_arm_joint4",
+    "right_arm_joint5",
+    "right_arm_joint6",
+    "right_arm_joint7"
+  ],
+  "active_joints": [
+    "ankle_pitch_joint",
+    "knee_pitch_joint",
+    "torso_pitch_joint",
+    "torso_yaw_joint",
+    "left_arm_joint1",
+    "left_arm_joint2",
+    "left_arm_joint3",
+    "left_arm_joint4",
+    "left_arm_joint5",
+    "left_arm_joint6",
+    "left_arm_joint7",
+    "right_arm_joint1",
+    "right_arm_joint2",
+    "right_arm_joint3",
+    "right_arm_joint4",
+    "right_arm_joint5",
+    "right_arm_joint6",
+    "right_arm_joint7"
+  ],
+  "fixed_joints": {
+    "head_yaw_joint": -0.048717743095,
+    "head_pitch_joint": 0.172785920083,
+    "joint_hand1_link_1_1": 0.0,
+    "joint_hand1_link_1_2": 0.0,
+    "joint_hand1_link_2_1": 0.0,
+    "joint_hand1_link_3_1": 0.0,
+    "joint_hand1_link_4_1": 0.0,
+    "joint_hand1_link_5_1": 0.0,
+    "joint_hand2_link_1_1": 0.0,
+    "joint_hand2_link_1_2": 0.0,
+    "joint_hand2_link_2_1": 0.0,
+    "joint_hand2_link_3_1": 0.0,
+    "joint_hand2_link_4_1": 0.0,
+    "joint_hand2_link_5_1": 0.0
+  },
+  "recipe_sha256": "6c6e44d22c189609f4e4215588362fb6fe19ac7657e5e16264d6f74999615c63",
+  "inputs": [
+    {
+      "role": "urdf",
+      "path": "robot_artifacts/psi_r1/trajectory_18dof/Psi_R1.trajectory18.spherized.urdf",
+      "sha256": "c9ecca4eabf4cfa9299e135425fb72a686542ea1262dba4a8d121dfe44513bfc"
+    },
+    {
+      "role": "template",
+      "path": "cricket/resources/templates/fk_template.hh",
+      "sha256": "b0bc3ce3d4cf81f011b7d7e464ae3cf558f8bb3424242615cc8f5566276cf671"
+    },
+    {
+      "role": "srdf",
+      "path": "robot_description/psi_r1/urdf/Psi_R1.waist18.srdf",
+      "sha256": "75e0ab4d796d7192a38e12fa417d7510237f5fec45eecb73d7b5c8bf0fe370f9"
+    },
+    {
+      "role": "subtemplate:ccfk",
+      "path": "cricket/resources/templates/ccfk_template.hh",
+      "sha256": "d63ccd82106850c0caff45cba3fd14f88ac544a3fa2e99aad5869fd51e19a9fb"
+    }
+  ],
+  "header": {
+    "path": "include/vamp/robots/psi_r1_trajectory18.hh",
+    "sha256": "d3ae386a8ec2e7b350faf322bf5f895998dbb5c9000efd5ba1f20d4d98a5a867"
+  },
+  "codegen_sha256": "2b4014db203d6b6f34219d1a4788d1cc376cad6ff44fdac89c0d366200ba4987",
+  "generator": {
+    "project": "cricket",
+    "revision": "b87a5b3f13b96628b7cf393d575ada2b0ccd9aa8"
+  }
+}

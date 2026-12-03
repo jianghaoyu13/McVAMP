@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "variant_id": "psi_r1/waist_18dof",
-  "description": "PSI R1: 4 torso joints and 14 arm joints active",
+  "description": "PSI R1: 18 active waist/arm joints, local visual-surface waist sphere refinement, unchanged collision policy",
   "module": "psi_r1_waist18",
   "struct": "PsiR1waist18",
   "dimension": 18,
   "sample_dimension": 18,
-  "sphere_count": 77,
+  "sphere_count": 39,
   "joint_names": [
     "ankle_pitch_joint",
     "knee_pitch_joint",
@@ -63,12 +63,12 @@
     "joint_hand2_link_4_1": 0.0,
     "joint_hand2_link_5_1": 0.0
   },
-  "recipe_sha256": "c960631e529d38981faa21055b6b28b14310ec68974dea63f8f11b64de651522",
+  "recipe_sha256": "41f6facc6c0c5dfc878573ed67494dffe52dc244633f2c41f7e16d969523a45e",
   "inputs": [
     {
       "role": "urdf",
-      "path": "robot_artifacts/psi_r1/waist_18dof/Psi_R1.waist18.spherized.urdf",
-      "sha256": "6130b917d0752fabb5967ac5c3a85b52103e0399fcca004d457907c41a4f6fff"
+      "path": "robot_description/psi_r1/urdf/Psi_R1.waist18.spherized.urdf",
+      "sha256": "974c2243532ba7e014b020443297f6b937f4a075b072a6661aede8a69610676b"
     },
     {
       "role": "template",
@@ -77,8 +77,8 @@
     },
     {
       "role": "srdf",
-      "path": "robot_artifacts/psi_r1/waist_18dof/Psi_R1.waist18.srdf",
-      "sha256": "41e42b10e7b1b5bfe817005b04c772999f9983a5744142e0c79dbc962be25c99"
+      "path": "robot_description/psi_r1/urdf/Psi_R1.waist18.srdf",
+      "sha256": "75e0ab4d796d7192a38e12fa417d7510237f5fec45eecb73d7b5c8bf0fe370f9"
     },
     {
       "role": "subtemplate:ccfk",
@@ -88,9 +88,9 @@
   ],
   "header": {
     "path": "include/vamp/robots/psi_r1_waist18.hh",
-    "sha256": "8ed6d13832bbf758fd1c60e3d54db7df85a947adff186e58b68920c01a76e258"
+    "sha256": "66c013590ec800d2ed2c6470e1f97f7f19edf40922884db0cf61742877d03c75"
   },
-  "codegen_sha256": "f805cd924d211b65577fdfa7ae203850a143dbe5c017a1367ae5918f36bd24d5",
+  "codegen_sha256": "98d14d18ac130d19d620d94e2b2f53be6dbedbebf5b1554d044a9955ad437f5a",
   "generator": {
     "project": "cricket",
     "revision": "b87a5b3f13b96628b7cf393d575ada2b0ccd9aa8"

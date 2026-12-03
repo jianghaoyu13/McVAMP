@@ -2,7 +2,6 @@
 
 import numpy as np
 from scipy.spatial.transform import Rotation
-import viser
 from viser.extras import ViserUrdf
 import yourdfpy
 

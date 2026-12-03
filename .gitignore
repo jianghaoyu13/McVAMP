@@ -3,5 +3,6 @@ _dbg/
 build/
 __pycache__/
 *.pyc
+.DS_Store
 spheres.txt
 trajectory.txt

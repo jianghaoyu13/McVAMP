@@ -1,0 +1,235 @@
+{
+  "method": "Full recorded-curve compact/dense sphere regression; identical checkpoints and SRDF",
+  "model_hash": "b67b2f2b436f60ae1c7a0fbf4869239906ba423a145ce72cec26d88f6d7e930c",
+  "profile_sha256": "9722565559f2f87e97d285e7f641e38214a09461c68bb3ed42c5c0fd2bead1ca",
+  "comparison_reference_sha256": "fc4d428dd88565fd5f6d33376ae15a41b6ebffdee29377875e43abcdcfb64730",
+  "comparison_reference": "robot_description/psi_r1/calibration/compact39_before_shoulder.json",
+  "benchmark": "experiments/debug/replanning/visual_obj_reference/report.json",
+  "previous_sphere_count": 39,
+  "current_sphere_count": 39,
+  "checked_states": 90765,
+  "new_overlap_pair_states": 0,
+  "new_overlap_examples": [],
+  "reference_waist_mesh_overlap_states": 0,
+  "missed_reference_waist_mesh_overlap_states": 0,
+  "max_batch_fk_error": 0.0,
+  "cases": [
+    {
+      "file": "carton_lower_lift.yaml",
+      "checked_states": 2014,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "carton_lower_pick.yaml",
+      "checked_states": 2635,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "carton_lower_place.yaml",
+      "checked_states": 2014,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "carton_lower_retract.yaml",
+      "checked_states": 2635,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "carton_lower_to_upper.yaml",
+      "checked_states": 4350,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "carton_upper_lift.yaml",
+      "checked_states": 2014,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "carton_upper_pick.yaml",
+      "checked_states": 2581,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "carton_upper_place.yaml",
+      "checked_states": 2014,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "carton_upper_retract.yaml",
+      "checked_states": 2581,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "carton_upper_to_lower.yaml",
+      "checked_states": 4350,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "link_carton_lower_home.yaml",
+      "checked_states": 6570,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "link_lower1_carton_lower.yaml",
+      "checked_states": 2443,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "link_lower1_push_lower.yaml",
+      "checked_states": 2003,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "link_lower1_push_upper.yaml",
+      "checked_states": 1935,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "link_lower2_carton_lower.yaml",
+      "checked_states": 2443,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "link_lower2_push_lower.yaml",
+      "checked_states": 2001,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "link_lower2_push_upper.yaml",
+      "checked_states": 1935,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "link_push_lower_carton_lower.yaml",
+      "checked_states": 1339,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "link_push_lower_upper.yaml",
+      "checked_states": 1961,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "link_push_upper_lower.yaml",
+      "checked_states": 2159,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "link_shoe_start_push_lower.yaml",
+      "checked_states": 3270,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "push_lower.yaml",
+      "checked_states": 5660,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "push_upper.yaml",
+      "checked_states": 5245,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_home.yaml",
+      "checked_states": 1967,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_lift.yaml",
+      "checked_states": 601,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_lift_lower.yaml",
+      "checked_states": 1601,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_lower_1.yaml",
+      "checked_states": 2314,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_lower_1_back.yaml",
+      "checked_states": 2073,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_lower_2.yaml",
+      "checked_states": 2314,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_lower_2_back.yaml",
+      "checked_states": 2073,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_lower_3.yaml",
+      "checked_states": 1601,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_lower_3_back.yaml",
+      "checked_states": 2073,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_upper_1.yaml",
+      "checked_states": 2473,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_upper_2.yaml",
+      "checked_states": 1844,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_upper_3.yaml",
+      "checked_states": 1802,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    },
+    {
+      "file": "shoe_upper_4.yaml",
+      "checked_states": 1877,
+      "new_overlap_pair_states": 0,
+      "missed_reference_waist_mesh_overlap_states": 0
+    }
+  ],
+  "passed": true
+}

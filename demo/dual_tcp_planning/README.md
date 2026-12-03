@@ -42,11 +42,12 @@ previous trajectory, and selects the matching compiled collision/kinematics mode
 **Reset robot and targets** restores the currently selected preset.
 Pose selection is disabled during a solve. The original preset remains the default.
 
-**Waist + arms (18 DOF)** additionally enables the four torso joints. It uses a
-variant-specific 77-sphere collision model, the local 25-pair SRDF, and coupled
-torso-and-arms IK. Its reachable example includes torso motion. See
-`robot_artifacts/psi_r1/waist_18dof/README.md` for the collision-model review and
-the conservative approximation's remaining workspace limitations.
+**Waist + arms (18 DOF)** additionally enables the four torso joints. It uses
+39 spheres after local visual-surface refinement and the unchanged 25-pair
+active-waist SRDF, with coupled torso-and-arms IK. Three original spheres are locally
+calibrated; the remaining 32 are unchanged. The zero start and reachable example
+pass native checks; physical collision calibration remains pending.
+See `robot_artifacts/psi_r1/waist_18dof/README.md`.
 
 1. Drag each target's arrows or planes to translate it, or its rings to rotate it.
    Drag empty space to orbit the camera; scroll to zoom.
@@ -100,7 +101,8 @@ python demo/dual_tcp_planning/run.py --config /absolute/path/settings.json
 
 The default setup has 14 active arm joints, fixed torso/head/fingers, an empty
 environment, the existing 35 collision spheres, and 36 SRDF ignore pairs. The
-18-DOF mode instead uses 77 spheres and 25 ignore pairs; head and fingers stay fixed.
+18-DOF mode uses the shared 39-sphere local refinement with 25 ignore pairs; head and fingers stay fixed.
+No alternate start or new ignore pair is substituted.
 TCPs are `left_arm_ee_link` and `right_arm_ee_link`, not fingertips or palm centers.
 IK uses the generated robot's C++ `TaskSpaceConstraint` and `project()` for both
 TCPs together, including shared torso joints when present. There is no SciPy

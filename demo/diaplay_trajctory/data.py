@@ -9,6 +9,7 @@ import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+DEMO_TITLE = "PSI R1 · 轨迹回放与重规划对比"
 URDF_PATH = ROOT / "robot_description/psi_r1/urdf/Psi_R1.local.urdf"
 DEFAULT_TRAJECTORY_DIR = Path(__file__).resolve().parent / "trajectory"
 MOTION_EPS = 1e-5

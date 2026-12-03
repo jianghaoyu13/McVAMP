@@ -1,6 +1,9 @@
 {
   "schema_version": 1,
-  "base_robots": ["panda", "bimanual_panda"],
+  "base_robots": [
+    "panda",
+    "bimanual_panda"
+  ],
   "variants": [
     {
       "id": "psi_r1/original_14dof",
@@ -12,7 +15,11 @@
     },
     {
       "id": "psi_r1/waist_18dof",
-      "description": "PSI R1: 4 torso joints and 14 arm joints active"
+      "description": "PSI R1: 18 active waist/arm joints, local visual-surface waist sphere refinement, unchanged collision policy"
+    },
+    {
+      "id": "psi_r1/trajectory_18dof",
+      "description": "Recorded-head PSI R1: 18 active joints, local visual-surface waist sphere refinement, recorded motion limits"
     }
   ]
 }
