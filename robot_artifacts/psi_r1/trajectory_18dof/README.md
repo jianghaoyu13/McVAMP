@@ -7,3 +7,5 @@
 SRDF 与普通腰臂变体共享 `robot_description/psi_r1/urdf/Psi_R1.waist18.srdf`：25 对忽略、恢复的 11 对继续检测。局部外观表面覆盖已经检查，完整实体和实机碰撞校准仍未完成；剩余起点拒绝需明确报告，不生成虚假的节拍结论。
 
 生成与审计步骤见相邻 `waist_18dof/README.md`；实验入口见 `demo/diaplay_trajctory/replanning/README.md`。诊断页支持原始/调整球切换。模型改变后必须重新审计，旧报告的首次重叠时间不会作为当前模型结果复用。
+
+`templates/weighted_fk.hh` 包含上游运动学模板并派生加权代价，不复制其实现：腰部四轴角差乘 2，双臂乘 1，按欧氏范数累计路径长度。AORRTC 与简化共同调用该 `Robot::cost`，几何和限位不变。更改该模板后重新 generate/build/install；运行时用已知路径探针检查实际安装的边代价。

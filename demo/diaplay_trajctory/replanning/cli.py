@@ -9,15 +9,20 @@ import time
 from pathlib import Path
 
 import yaml
+import numpy as np
 
 from replanning.engine import compare
 from replanning.limits import load_limits
 from replanning.mesh import Cancelled, MeshClient, check_cancel
 from replanning.model import NativeModel, sha_from_source
 from replanning.reports import output_directory, save_case, write_json, write_summary
+from replanning.objective import Objective
 
 
 def run_batch(catalog, args):
+    cap = getattr(args, "max_goal_deviation_deg", 60.)
+    objective = Objective(getattr(args, "objective", "short"), getattr(args, "goal_weight", .5),
+                          np.deg2rad(cap) if cap != 0 else None)
     directory = output_directory(args.output)
     print(f"REPORT_DIR={directory}", flush=True)
     cancel = threading.Event()
@@ -27,6 +32,7 @@ def run_batch(catalog, args):
     metadata = {"status": "running", "output": str(directory), "load_errors": catalog.errors,
                 "limits": {}, "created_unix_s": time.time(), "collision_mode": collision_mode,
                 "mesh_check_status": "skipped" if collision_mode == "sphere-only" else "performed"}
+    metadata["objective"] = objective.as_dict()
     names = args.trajectory or list(catalog.trajectories)
     reference = None
     if args.reference:
@@ -54,7 +60,8 @@ def run_batch(catalog, args):
                     report, curves, case = compare(catalog, name, model, mesh,
                         modes=("pose", "fixed") if args.goal_mode == "both" else (args.goal_mode,),
                         planners=tuple(args.planners), repeats=args.repeats, budget=args.budget,
-                        reference=reference, cancel=cancel, progress=lambda msg: progress(f"{name}：{msg}"), audit_only=args.audit)  # noqa: B023
+                        reference=reference, cancel=cancel, progress=lambda msg: progress(f"{name}：{msg}"),
+                        audit_only=args.audit, objective=objective)  # noqa: B023
                     report["input_file_sha256"] = hashlib.sha256(source_bytes).hexdigest()
                     report["mesh_checker"] = metadata["mesh_checker"]
                     save_case(directory, report, curves, case)

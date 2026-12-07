@@ -63,7 +63,7 @@
     "joint_hand2_link_4_1": 0.0,
     "joint_hand2_link_5_1": 0.0
   },
-  "recipe_sha256": "6c6e44d22c189609f4e4215588362fb6fe19ac7657e5e16264d6f74999615c63",
+  "recipe_sha256": "4b88942bf1f1cf51599d13d30f61102ca075a9f45c5a93544c1c781e488731f2",
   "inputs": [
     {
       "role": "urdf",
@@ -72,8 +72,8 @@
     },
     {
       "role": "template",
-      "path": "cricket/resources/templates/fk_template.hh",
-      "sha256": "b0bc3ce3d4cf81f011b7d7e464ae3cf558f8bb3424242615cc8f5566276cf671"
+      "path": "robot_artifacts/psi_r1/trajectory_18dof/templates/weighted_fk.hh",
+      "sha256": "a7b911654ed3ca14a0896765cd4e59606ccfe97ac42e3c7bd7d575372a7ba577"
     },
     {
       "role": "srdf",
@@ -84,13 +84,18 @@
       "role": "subtemplate:ccfk",
       "path": "cricket/resources/templates/ccfk_template.hh",
       "sha256": "d63ccd82106850c0caff45cba3fd14f88ac544a3fa2e99aad5869fd51e19a9fb"
+    },
+    {
+      "role": "subtemplate:kinematics",
+      "path": "cricket/resources/templates/fk_template.hh",
+      "sha256": "b0bc3ce3d4cf81f011b7d7e464ae3cf558f8bb3424242615cc8f5566276cf671"
     }
   ],
   "header": {
     "path": "include/vamp/robots/psi_r1_trajectory18.hh",
-    "sha256": "d3ae386a8ec2e7b350faf322bf5f895998dbb5c9000efd5ba1f20d4d98a5a867"
+    "sha256": "5d4e5673af38c55b315fe95502a7ec4df9e75328503f650b0aec28dfc0413643"
   },
-  "codegen_sha256": "2b4014db203d6b6f34219d1a4788d1cc376cad6ff44fdac89c0d366200ba4987",
+  "codegen_sha256": "a68770510d84d5899dc0e74b9c3081dcc037f83abe67dcddd4dd610ab7f238b8",
   "generator": {
     "project": "cricket",
     "revision": "b87a5b3f13b96628b7cf393d575ada2b0ccd9aa8"

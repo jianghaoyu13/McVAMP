@@ -45,11 +45,15 @@
   },
   "constraints": true,
   "resolution": 64,
-  "template": "../../../cricket/resources/templates/fk_template.hh",
+  "template": "templates/weighted_fk.hh",
   "subtemplates": [
     {
       "name": "ccfk",
       "template": "../../../cricket/resources/templates/ccfk_template.hh"
+    },
+    {
+      "name": "kinematics",
+      "template": "../../../cricket/resources/templates/fk_template.hh"
     }
   ],
   "output": "include/vamp/robots/psi_r1_trajectory18.hh"

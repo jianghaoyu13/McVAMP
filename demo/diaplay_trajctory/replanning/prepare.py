@@ -34,7 +34,8 @@ def prepare():
     recipe = json.loads((ROOT / "robot_artifacts/psi_r1/waist_18dof/recipe.json").read_text())
     recipe.update(name="PsiR1Trajectory18", module_name="psi_r1_trajectory18", urdf=target.name,
                   srdf=os.path.relpath(SRDF, ARTIFACT), active_joints=list(ACTIVE_NAMES),
-                  output="include/vamp/robots/psi_r1_trajectory18.hh")
+                  output="include/vamp/robots/psi_r1_trajectory18.hh", template="templates/weighted_fk.hh")
+    recipe["subtemplates"].append({"name": "kinematics", "template": "../../../cricket/resources/templates/fk_template.hh"})
     recipe["default_configuration"].update(HEAD_VALUES)
     (ARTIFACT / "recipe.json").write_text(json.dumps(recipe, indent=2) + "\n")
     report.update(limits_sha256=limits.source_hash, output_sha256=sha(target), fixed_head=HEAD_VALUES)

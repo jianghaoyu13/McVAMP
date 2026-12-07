@@ -126,6 +126,14 @@ class NativeModel:
             raise RuntimeError("缺少录制轨迹专用模块；请执行 replanning/prepare.py、manage.py generate/build 并安装新 wheel")
         self.vamp = vamp
         self.module = vamp.psi_r1_trajectory18
+        from replanning.objective import path_length
+        probe = np.zeros((2, 18), dtype=np.float32)
+        probe[1, [0, 4]] = [.1, .2]
+        native_path = self.module.Path()
+        for q in probe:
+            native_path.append(q)
+        if not np.isclose(native_path.cost(), path_length(probe), rtol=1e-6):
+            raise RuntimeError("原生路径代价不是当前腰部 2 倍加权距离；请重新生成、编译并安装轨迹模块")
         self.recipe = json.loads((ARTIFACT / "recipe.json").read_text())
         baseline = json.loads((ARTIFACT / "geometry_baseline.json").read_text())
         if baseline["limits_sha256"] != load_limits().source_hash:

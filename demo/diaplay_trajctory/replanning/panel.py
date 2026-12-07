@@ -43,6 +43,11 @@ class ComparisonPanel:
             self.planner = gui.add_dropdown("规划器", options=("RRT-Connect＋AORRTC", "RRT-Connect", "AORRTC"))
             self.repeats = gui.add_number("可复现试验次数", initial_value=3, min=1, max=20, step=1)
             self.budget = gui.add_number("规划预算", initial_value=5000, min=1, max=100000, step=1)
+            self.objective = gui.add_dropdown("结果优先级", options=("短路径优先", "时间优先"))
+            self.goal_weight = gui.add_number("终点姿态保持权重", initial_value=.5, min=0., max=10., step=.1)
+            self.limit_goal = gui.add_checkbox("限制终点单关节偏差", initial_value=True)
+            self.max_goal = gui.add_number("终点偏差上限 (°)", initial_value=60., min=1., max=360., step=5.)
+            gui.add_markdown("短路径代价＝加权关节路径长度＋姿态保持权重×终点偏差。腰部转角按双臂的 2 倍计入距离。偏差相对原始末帧，限制在 IK 投影后再次检查；无解不自动放宽。")
             self.use_context = gui.add_button("采用当前业务片段首帧", hint="当前回放片段须与所选轨迹相同")
             self.default_context = gui.add_button("恢复文件默认起始补齐")
             with gui.add_folder("完整起始状态与活动关节", expand_by_default=False):
@@ -66,6 +71,8 @@ class ComparisonPanel:
             self.speed = gui.add_slider("对比播放倍率", min=.1, max=3., step=.1, initial_value=1.)
             self.state = gui.add_markdown("")
             self.details = gui.add_markdown("")
+            with gui.add_folder("所选新轨迹的关节运动量", expand_by_default=False):
+                self.motion = gui.add_markdown("成功规划后显示累计转角、运动范围和终点偏差。")
             self.estimate = gui.add_button("估算当前组合的录制上身时间")
             self.estimate_info = gui.add_markdown("仅累计完整复核且起始状态、活动关节与模型限值均匹配的固定关节终点结果；快速规划结果不混入该估算。")
         def bind(handle, callback, click=False):
@@ -78,8 +85,9 @@ class ComparisonPanel:
                             self.status.content = f"**{type(error).__name__}：{error}**"
             (handle.on_click if click else handle.on_update)(event)
         bind(self.source, self.source_changed)
-        for h in (self.mode, self.planner, self.repeats, self.budget):
+        for h in (self.mode, self.planner, self.repeats, self.budget, self.objective, self.goal_weight, self.max_goal):
             bind(h, self.invalidate)
+        bind(self.limit_goal, self.goal_limit_changed)
         bind(self.use_context, self.capture_context, True)
         bind(self.default_context, self.clear_context, True)
         bind(self.run_fast, lambda: self.start(False, "sphere-only"), True)
@@ -102,6 +110,10 @@ class ComparisonPanel:
     def invalidate(self):
         if self.job:
             self.stop()
+
+    def goal_limit_changed(self):
+        self.max_goal.disabled = not self.limit_goal.value
+        self.invalidate()
 
     def source_changed(self):
         self.invalidate()
@@ -153,6 +165,9 @@ class ComparisonPanel:
                    {"两种模式": "both", "Pose 固定": "pose", "Pose＋关节角固定": "fixed"}[self.mode.value],
                    "--repeats", str(int(self.repeats.value)), "--budget", str(int(self.budget.value)), "--planners"]
         command += {"RRT-Connect＋AORRTC": ["rrtc", "aorrtc"], "RRT-Connect": ["rrtc"], "AORRTC": ["aorrtc"]}[self.planner.value]
+        command += ["--objective", "short" if self.objective.value == "短路径优先" else "time",
+                    "--goal-weight", str(self.goal_weight.value), "--max-goal-deviation-deg",
+                    str(self.max_goal.value if self.limit_goal.value else 0.)]
         if not batch:
             command += ["--trajectory", self.source.value]
             if self.reference is not None:
@@ -210,7 +225,7 @@ class ComparisonPanel:
             self.status.content += "\n\n**仅球模型验证，未进行 visual OBJ 精细复核。**"
         self.report_matches_current = data.get('model_hash') == NativeModel().hash
         if not self.report_matches_current:
-            self.status.content += '\n\n**历史模型报告：以下碰撞统计不代表当前 visual OBJ 参考，请重新运行。**'
+            self.status.content += '\n\n**历史配置报告：当前模型或路径代价已变化，请重新运行后再比较。**'
         self.import_path.value = str(directory)
         self.result.options = tuple(r["file"] for r in self.reports) or ("（尚无结果）",)
         self.result.disabled = not self.reports
@@ -245,8 +260,16 @@ class ComparisonPanel:
                  ("mesh 碰撞对：未检查；" if sphere_only else f"mesh 碰撞对 {len(mesh_pairs)}；") + f"球模型拒绝 {audit.get('sphere_rejected_samples', 0)} 个检查点。",
                  "球检查覆盖全部曲线区间，间隔 ≤5 ms 且关节行程 ≤0.01 rad，并检查原生球模型运动边；限位与动态约束仍生效。" if sphere_only else
                  "碰撞复核包含全部曲线区间，间隔 ≤5 ms 且关节行程 ≤0.01 rad；mesh 为离散复核，并非精确连续碰撞证书。"]
+        objective = report.get("objective")
+        if objective:
+            cap = objective['max_goal_deviation_rad']
+            lines.append(f"**结果优先级：{'短路径优先' if objective['priority'] == 'short' else '时间优先'}**；姿态保持权重 {objective['goal_weight']:g}；终点单关节偏差上限：" + (
+                f"{np.rad2deg(cap):g}°。" if cap is not None else "关闭。"))
+        original_motion = report.get("original_motion")
+        if original_motion:
+            lines.append(f"原曲线关节路径长度：{original_motion['joint_path_length_rad']:.3f} rad；加权长度：{original_motion['weighted_path_length_rad']:.3f}；最大单关节运动范围：{np.rad2deg(original_motion['max_joint_range_rad']):.1f}°。")
         if not getattr(self, 'report_matches_current', True):
-            lines.insert(1, '**历史几何基准结果；当前已使用 visual OBJ，请重新计算几何有效性。**')
+            lines.insert(1, '**历史模型或代价配置结果；请按当前配置重新计算。**')
         if not retimed.get("valid_baseline", False):
             lines.append("**原曲线空间无效；重新计时值仅作诊断，不提供有效基准加速比。**")
         if not sphere_only:
@@ -276,6 +299,12 @@ class ComparisonPanel:
                 best = f"{e['best_duration_s']:.3f} s" if e['best_duration_s'] is not None else "无有效结果"
                 median = f"{e['median_duration_s']:.3f} s" if e['median_duration_s'] is not None else "无有效结果"
                 lines.append(f"{e['mode']} / {e['planner']}：成功率 {e['success_rate']:.0%}；最优 {best}；中位 {median}。")
+            search = e.get("goal_search", {})
+            if search.get('attempted'):
+                lines.append(f"IK 初值 {search['attempted']} 个；有效解 {search['valid_solutions']} 个，保留 {search['retained']} 个；投影后超过偏差上限 {search['deviation_rejected']} 个。" + search.get('reason', ''))
+            motion = e.get("best_metrics", {}).get("motion")
+            if motion:
+                lines.append(f"**导出所选轨迹：{e['selected_duration_s']:.3f} s**；关节路径长度 {motion['joint_path_length_rad']:.3f} rad；加权长度 {motion['weighted_path_length_rad']:.3f}；终点加权偏差 {motion['weighted_goal_deviation_rad']:.3f}；代价 {motion['objective_cost']:.3f}。最优/中位用时统计独立于导出选择。")
             native_time = sum(c.get("planning_time_s", 0.) for t in e["trials"] for c in t["candidates"])
             lines.append(f"IK 计算 {e['ik_time_s']:.3f} s；规划与简化累计 {native_time:.3f} s；本文件全部审计与计算 {report['total_compute_time_s']:.3f} s。")
             for t in e["trials"]:
@@ -333,6 +362,14 @@ class ComparisonPanel:
             self.left = TimedCurve(self.left.poly, info["duration_s"], info["scale"])
         self.right = None
         artifact = report.get("artifacts", {}).get(self.candidate.value)
+        motion = next((e.get('best_metrics', {}).get('motion') for e in report.get('experiments', [])
+                       if e.get('curve_key') == self.candidate.value), None)
+        if motion:
+            rows = [f"| `{n}` | {np.rad2deg(v):.2f} | {np.rad2deg(motion['joint_range_rad'][n]):.2f} | {np.rad2deg(motion['goal_delta_rad'][n]):+.2f} |"
+                    for n, v in motion['joint_travel_rad'].items()]
+            self.motion.content = "| 关节 | 累计转角 (°) | 运动范围 (°) | 终点偏差 (°) |\n|---|---:|---:|---:|\n" + "\n".join(rows)
+        else:
+            self.motion.content = "当前没有新轨迹运动量指标；历史报告需重新运行。"
         if artifact:
             self.right = load_curve(self.directory / artifact["curve"])
         self.clock.duration = max(self.left.duration, self.right.duration if self.right else 0.)

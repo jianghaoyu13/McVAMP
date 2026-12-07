@@ -18,6 +18,10 @@ def main():
     parser.add_argument("--planners", nargs="+", choices=("rrtc", "aorrtc"), default=["rrtc", "aorrtc"])
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--budget", type=int, default=5000)
+    parser.add_argument("--objective", choices=("short", "time"), default="short")
+    parser.add_argument("--goal-weight", type=float, default=.5, help="Endpoint posture penalty in short-path score")
+    parser.add_argument("--max-goal-deviation-deg", type=float, default=60.,
+                        help="Hard endpoint deviation per joint in degrees; 0 disables the cap")
     parser.add_argument("--mesh-python", help="Python executable with Coal (default build/cricket-env/bin/python)")
     parser.add_argument("--collision-mode", choices=("full", "sphere-only"), default="full",
                         help="full: spheres + visual OBJ review; sphere-only: skip all fine mesh checks")
@@ -32,6 +36,8 @@ def main():
         parser.exit(1, f"{error}\n")
     if args.repeats < 1 or args.budget < 1:
         parser.error("--repeats and --budget must be positive")
+    if args.max_goal_deviation_deg < 0:
+        parser.error("--max-goal-deviation-deg must be nonnegative")
     if args.trajectory and any(n not in catalog.trajectories for n in args.trajectory):
         parser.error("--trajectory must name a loaded trajectory file")
     if args.comparison_self_test:

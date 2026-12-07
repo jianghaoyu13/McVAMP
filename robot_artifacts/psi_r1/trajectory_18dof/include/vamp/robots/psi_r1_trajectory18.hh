@@ -1,5 +1,10 @@
 #pragma once
 
+// Reuse the complete upstream kinematics template without copying it. Only the
+// generated struct identifier is renamed; collision geometry and FK stay exact.
+#define PsiR1Trajectory18 PsiR1Trajectory18Kinematics
+#pragma once
+
 #include <vamp/vector.hh>
 #include <vamp/vector/math.hh>
 #include <vamp/collision/environment.hh>
@@ -53395,3 +53400,23 @@ if (sphere_sphere_self_collision<decltype(x[0])>(y[224],
 }
 
 // NOLINTEND(*-magic-numbers)
+
+#undef PsiR1Trajectory18
+
+namespace vamp::robots
+{
+struct PsiR1Trajectory18 final : PsiR1Trajectory18Kinematics
+{
+    alignas(Configuration::S::Alignment) static constexpr std::array<float, dimension> metric_scales{
+        2.F, 2.F, 2.F, 2.F, 1.F, 1.F, 1.F, 1.F, 1.F,
+        1.F, 1.F, 1.F, 1.F, 1.F, 1.F, 1.F, 1.F, 1.F
+    };
+    // Edge costs are shared by AORRTC and all native simplification routines.
+    // A radian of waist motion counts twice as much as a radian of arm motion.
+    static inline auto cost(const Configuration &a, const Configuration &b) noexcept -> float
+    {
+        auto delta = (a - b) * Configuration(metric_scales);
+        return delta.l2_norm();
+    }
+};
+}

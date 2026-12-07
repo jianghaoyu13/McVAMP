@@ -52,6 +52,7 @@ def save_case(directory, report, curves, case):
                            "mesh_check_status": report.get("mesh_check_status", "performed"),
                            "limits_sha256": report["limits_sha256"], "input_sha256": report["input_sha256"],
                            "context_hash": report["context_hash"], "full_joint_names": list(case.full_names),
+                           "objective": report.get("objective"),
                            "full_start": case.full_start.tolist(), "scope": report["scope"]}}
         (directory / (name + ".yaml")).write_text(yaml.safe_dump(source, allow_unicode=True, sort_keys=False))
     report["artifacts"] = {key: {"curve": f"{stem}_{key}.npz", "yaml": f"{stem}_{key}.yaml"} for key in curves}
@@ -70,6 +71,8 @@ def write_summary(directory, reports, metadata):
               "compute_time_s", "planning_time_s", "tcp_position_error_m", "tcp_orientation_error_rad", "joint_goal_error_rad",
               "velocity_utilization", "acceleration_utilization", "jerk_utilization",
               "position_violations", "mesh_pair_count", "sphere_rejected_samples"]
+    fields += ["priority", "selected_duration_s", "joint_path_length_rad", "weighted_path_length_rad",
+               "weighted_goal_deviation_rad", "max_goal_deviation_rad", "max_joint_range_rad", "objective_cost"]
     with (directory / "report.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fields)
         writer.writeheader()
@@ -84,6 +87,7 @@ def write_summary(directory, reports, metadata):
                       "position_violations": ";".join(audit.get("position_violations", [])),
                       "mesh_pair_count": len(audit["mesh_pairs"]) if audit.get("mesh_pairs") is not None else None,
                       "sphere_rejected_samples": audit.get("sphere_rejected_samples")}
+            common["priority"] = report.get('objective', {}).get('priority')
             for experiment in report.get("experiments") or [{}]:
                 metrics = experiment.get("best_metrics", {})
                 dynamic = metrics.get("audit", {}).get("dynamic_utilization", {})
@@ -93,6 +97,8 @@ def write_summary(directory, reports, metadata):
                     "tcp_position_error_m": max((e["position_m"] for e in errors), default=None),
                     "tcp_orientation_error_rad": max((e["orientation_rad"] for e in errors), default=None),
                     "joint_goal_error_rad": metrics.get("joint_goal_error_rad"),
+                    **{k: metrics.get('motion', {}).get(k) for k in ("joint_path_length_rad", "weighted_path_length_rad",
+                        "weighted_goal_deviation_rad", "max_goal_deviation_rad", "max_joint_range_rad", "objective_cost")},
                     **{f"{k}_utilization": dynamic.get(k) for k in ("velocity", "acceleration", "jerk")}})
 
 
@@ -108,7 +114,7 @@ def estimate_combination(catalog, timeline, reports, model_hash, limits_hash):
                     or report.get("model_hash") != model_hash or report.get("limits_sha256") != limits_hash
                     or tuple(report.get("active_joints", [])) != case.active):
                 continue
-            durations.extend(e["best_duration_s"] for e in report.get("experiments", [])
+            durations.extend(e.get("selected_duration_s", e["best_duration_s"]) for e in report.get("experiments", [])
                              if e["mode"] == "fixed" and e.get("best_duration_s") is not None)
         rows.append({"file": clip.name, "recorded_s": clip.duration,
                      "estimated_s": min(durations) if durations else clip.duration, "replaced": bool(durations)})

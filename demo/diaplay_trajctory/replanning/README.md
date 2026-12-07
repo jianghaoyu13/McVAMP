@@ -44,6 +44,20 @@ python demo/diaplay_trajctory/run.py --mesh-python build/replanning-mesh-env/bin
 
 默认每种模式、每个规划器进行 3 次试验；IK 种子为 42，Halton 偏移为 0、4096、8192。默认预算 5000。RRT-Connect 和 AORRTC 分别汇总成功率、最优与中位运动时间，计算耗时另列。
 
+## 短路径与终点姿态
+
+默认“短路径优先”，代价为 `J = Lw + λ Dgoal`：`Lw` 是最终连续曲线的加权关节弧长，`Dgoal` 是新终点相对录制末帧的加权关节距离，默认 `λ=0.5`。腰部四轴转角乘 2 后与双臂一起计算欧氏距离；使用实际有界关节差，不把 ±2π 当作等价角。固定关节终点模式的 `Dgoal` 为零。
+
+“终点姿态保持权重”控制软代价；“限制终点单关节偏差”是独立硬约束，默认每轴不超过 60°。Pose IK 使用 160 个确定性初值，先从录制末帧及附近扰动搜索，再在允许范围内采样。每个投影结果重新检查 Pose、偏差、限位与碰撞；全部搜索结束后按起终直线长度加终点代价排序，最多保留 8 个候选。不因局部无解自动扩大偏差范围。关闭偏差限制才允许全范围候选。
+
+轨迹专用模块通过轻量 `templates/weighted_fk.hh` 复用原始运动学模板，并提供原生 `Robot::cost`。AORRTC 的路径优化和原生简化均使用上述加权边代价；RRT-Connect 负责寻找可行路径，随后按相同代价简化。终点姿态项对一个固定终点是常数，用于终点候选及最终结果筛选。其他三个机器人变体不改动。启动时用原生 `Path.cost()` 探针拒绝没有更新代价的旧 wheel。
+
+几何路径简化后，仍按五次连续样条平滑、计时并复核。最终曲线重新积分弧长；各关节累计转角按区间导数零点计算，运动范围按解析极值计算。报告保留积分误差估计、普通/加权长度、逐关节累计转角、运动范围、相对原末帧的偏差及总运动时间。“所选新轨迹的关节运动量”可查看角度表。
+
+短路径优先按 `(J, 用时)` 选择导出的轨迹；时间优先按 `(用时, J)` 选择。报告中的最优/中位用时独立统计成功试验的最快用时，`selected_duration_s` 才是实际导出曲线的用时；组合估算也使用导出曲线的用时。较短路径不保证更快，Pose 结果仍不能直接替换下一业务片段。
+
+本次 `shoe_home` 验证中，60° 和 120° 的 160 初值搜索均未找到有效终点，这不证明范围内不存在解。明确设为 180°、权重 0.5 后，两个规划器均得到 0.675 s 的球模型有效结果：关节路径长度 1.559 rad，最大单关节运动范围 44.3°，相对原末帧最大偏差 147.9°。权重改为 5 时选择 1.586 s、终点最大偏差 88.7° 的结果。原录制路径仍被球模型拒绝，因此不据此提供有效基准加速比；精细 mesh 复核也没有被这组球模型实验替代。
+
 ## 限值与连续计时
 
 限值源是 `../config/psi_r1.yaml`。控制器数组顺序为头 yaw/pitch、躯干 yaw/pitch、膝、踝、左臂 1–7、右臂 1–7，**不使用轨迹列顺序**。位置范围取该文件与 URDF 的交集，速度取 stream、机器人配置与 URDF 的最小值，加速度和 jerk 来自 stream。不会导入 IK 屏蔽、前馈倍率或业务策略。
@@ -80,6 +94,13 @@ python demo/diaplay_trajctory/run.py --benchmark
 # 仅球模型快速规划；无需 Coal，仍执行球检查与动态约束检查
 python demo/diaplay_trajctory/run.py --benchmark --collision-mode sphere-only \
   --trajectory shoe_home.yaml --goal-mode fixed --planners rrtc --repeats 1
+# 短路径优先，默认终点每轴限制 60°，姿态代价权重 0.5
+python demo/diaplay_trajctory/run.py --benchmark --collision-mode sphere-only \
+  --trajectory shoe_home.yaml --goal-mode pose --objective short \
+  --goal-weight .5 --max-goal-deviation-deg 60
+# 改为时间优先；偏差设为 0 时明确关闭硬限制
+python demo/diaplay_trajctory/run.py --benchmark --collision-mode sphere-only \
+  --trajectory shoe_home.yaml --goal-mode pose --objective time --max-goal-deviation-deg 0
 python demo/diaplay_trajctory/run.py --benchmark \
   --trajectory shoe_home.yaml --trajectory shoe_upper_1.yaml \
   --goal-mode fixed --planners rrtc aorrtc --repeats 3 --budget 5000

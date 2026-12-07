@@ -17,10 +17,98 @@ from replanning.limits import ACTIVE_NAMES, CONTROLLER_ORDER, load_limits
 from replanning.mesh import Cancelled, MeshClient, check_cancel
 from replanning.model import make_case, NativeModel
 from replanning.reports import save_case, load_curve, estimate_combination, write_summary
+from replanning.objective import Objective, curve_metrics, path_length
 
 
 def self_test(catalog):
     class Checks(unittest.TestCase):
+        def test_continuous_motion_metrics_detect_turns_between_endpoints(self):
+            from replanning.curves import TimedCurve
+            c = np.zeros((3, 1, 18))
+            c[0, 0, 4], c[1, 0, 4] = -4., 4.
+            curve = TimedCurve(PPoly(c, [0., 1.]), 1.)
+            m = curve_metrics(curve, np.zeros(18), Objective())
+            self.assertAlmostEqual(m['joint_path_length_rad'], 2., places=7)
+            self.assertAlmostEqual(m['weighted_path_length_rad'], 2., places=7)
+            self.assertAlmostEqual(m['joint_travel_rad'][ACTIVE_NAMES[4]], 2.)
+            self.assertAlmostEqual(m['joint_range_rad'][ACTIVE_NAMES[4]], 1.)
+            c[:, :, 0], c[:, :, 4] = c[:, :, 4].copy(), 0.
+            weighted = curve_metrics(TimedCurve(PPoly(c, [0., 1.]), 1.), np.zeros(18), Objective())
+            self.assertAlmostEqual(weighted['weighted_path_length_rad'], 4., places=7)
+
+        def test_objective_ranking_and_hard_cap_are_independent(self):
+            short = {'duration_s': 3., 'motion': {'objective_cost': 1.}}
+            fast = {'duration_s': 1., 'motion': {'objective_cost': 4.}}
+            self.assertIs(min([fast, short], key=Objective().rank), short)
+            self.assertIs(min([fast, short], key=Objective('time').rank), fast)
+            q = np.zeros(18)
+            q[4] = 1.1
+            self.assertFalse(Objective().allows_goal(q, np.zeros(18)))
+            self.assertTrue(Objective(max_goal_deviation_rad=None).allows_goal(q, np.zeros(18)))
+            for weight in (-1., float('nan')):
+                with self.assertRaises(ValueError):
+                    Objective(goal_weight=weight)
+
+        def test_ik_projection_cannot_escape_endpoint_cap(self):
+            case, model, _ = self.fake()
+            model.module.halton = lambda: SimpleNamespace(skip=lambda _: None)
+            model.module.pin_sampler = lambda *a: None
+            model.module.TaskSpaceConstraint = lambda *a: None
+            model.vamp = SimpleNamespace(ConstraintSettings=SimpleNamespace, ProjMethod=SimpleNamespace(InnerLM=0))
+            far = case.goal.copy()
+            far[-1] += .5
+            model.module.project = lambda *a: far
+            diagnostics = {}
+            with patch('replanning.engine.endpoint_status', return_value={'position_violations': [], 'mesh_pairs': [], 'sphere_valid': False}):
+                goals = goal_candidates(case, 'pose', model, None, load_limits().select(ACTIVE_NAMES),
+                                        objective=Objective(max_goal_deviation_rad=.1), diagnostics=diagnostics)
+            self.assertFalse(goals)
+            self.assertEqual(diagnostics['deviation_rejected'], 159)
+            self.assertIn('未自动放宽', diagnostics['reason'])
+
+        def test_native_weighted_cost_matches_python_for_every_joint(self):
+            model = NativeModel()
+            for i in range(18):
+                points = np.zeros((2, 18), dtype=np.float32)
+                points[1, i] = .2
+                path = model.module.Path()
+                for q in points:
+                    path.append(q)
+                self.assertAlmostEqual(path.cost(), path_length(points), places=6)
+                self.assertAlmostEqual(path.cost(), .4 if i < 4 else .2, places=6)
+
+        def test_comparison_exports_selected_cost_instead_of_fastest_duration(self):
+            case, model, mesh = self.fake()
+            class PathFixture:
+                def __init__(self, values):
+                    self.values = np.asarray(values)
+                def numpy(self):
+                    return self.values
+            model.hash = "synthetic-ranking-test"
+            model.module.halton = lambda: SimpleNamespace(skip=lambda _: None)
+            model.module.pin_sampler = lambda *a: None
+            model.module.simplify = lambda path, *a: SimpleNamespace(path=path)
+            def configure(*a):
+                def plan(start, goal, *a):
+                    return SimpleNamespace(solved=True, path=PathFixture([start, goal]))
+                return model.module, plan, SimpleNamespace(), None
+            model.vamp = SimpleNamespace(configure_robot_and_planner_with_kwargs=configure)
+            alternative = case.goal.copy()
+            alternative[-1] += .01
+            def validate(case, path, *a):
+                short = np.max(abs(path[-1] - case.goal)) < 1e-5
+                duration, score = (3., 1.) if short else (1., 5.)
+                return SimpleNamespace(duration=duration), {'duration_s': duration, 'motion': {'objective_cost': score}}
+            for priority, expected in (('short', 3.), ('time', 1.)):
+                with patch('replanning.engine.goal_candidates', return_value=[case.goal, alternative]), patch(
+                        'replanning.engine.validate_candidate', side_effect=validate):
+                    report, curves, _ = compare(catalog, case.clip.name, model, mesh, modes=('pose',),
+                        planners=('rrtc',), repeats=1, objective=Objective(priority))
+                result = report['experiments'][0]
+                self.assertEqual(result['best_duration_s'], 1.)
+                self.assertEqual(result['selected_duration_s'], expected)
+                self.assertEqual(curves['pose_rrtc'].duration, expected)
+
         def test_limits_order_and_intersection(self):
             limits = load_limits()
             self.assertEqual(limits.names, CONTROLLER_ORDER)
@@ -190,7 +278,8 @@ def self_test(catalog):
             case, model, mesh = self.fake()
             curve, _ = validate_candidate(case, [case.start, case.goal], "fixed", model, mesh, load_limits().select(ACTIVE_NAMES))
             report = {"file": case.clip.name, "model_hash": "synthetic-test", "limits_sha256": "test", "input_sha256": "test",
-                      "context_hash": case.context_hash, "scope": "Synthetic unit test only", "status": "success"}
+                      "context_hash": case.context_hash, "scope": "Synthetic unit test only", "status": "success",
+                      "objective": Objective(max_goal_deviation_rad=np.deg2rad(180.)).as_dict()}
             with tempfile.TemporaryDirectory() as directory:
                 path = Path(directory)
                 save_case(path, report, {"fixed_rrtc": curve}, case)
@@ -213,6 +302,8 @@ def self_test(catalog):
             self.assertFalse(any(r["replaced"] for r in estimate["segments"]))
             report["experiments"][0]["mode"] = "fixed"
             self.assertTrue(estimate_combination(catalog, timeline, [report], "m", "l")["complete_replacement"])
+            report["experiments"][0]["selected_duration_s"] = .5
+            self.assertEqual(estimate_combination(catalog, timeline, [report], "m", "l")["estimated_s"], 1.)
             self.assertFalse(estimate_combination(catalog, timeline, [report], "other", "l")["complete_replacement"])
             report["collision_mode"] = "sphere-only"
             self.assertFalse(any(r["replaced"] for r in estimate_combination(catalog, timeline, [report], "m", "l")["segments"]))
@@ -473,7 +564,9 @@ def self_test(catalog):
                 self.assertEqual(len(experiment["trials"]), 3)
                 durations = [c["duration_s"] for t in experiment["trials"] for c in t["candidates"] if c["status"] == "success"]
                 self.assertEqual(experiment["best_duration_s"], min(durations))
-                self.assertEqual(curves[experiment["curve_key"]].duration, min(durations))
+                selected = min((c for t in experiment['trials'] for c in t['candidates'] if c['status'] == 'success'), key=Objective().rank)
+                self.assertEqual(curves[experiment["curve_key"]].duration, selected['duration_s'])
+                self.assertEqual(experiment['selected_duration_s'], selected['duration_s'])
     result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Checks))
     if not result.wasSuccessful():
         raise SystemExit(1)
