@@ -1,0 +1,8 @@
+{
+  "palm_tcps": {
+    "left": {"parent_frame": "hand1_link_base", "xyz_m": [0.0096, 0.0, 0.075], "rpy_deg": [180.0, -90.0, 0.0]},
+    "right": {"parent_frame": "hand2_link_base", "xyz_m": [0.0096, 0.0, 0.075], "rpy_deg": [180.0, -90.0, 0.0]}
+  },
+  "carton": {"depth_m": 0.30, "height_m": 0.28, "wall_m": 0.008, "grip_margin_m": 0.06},
+  "viewer": {"camera_position": [1.85, -1.5, 1.85], "camera_target": [0.4, 0.0, 1.2]}
+}

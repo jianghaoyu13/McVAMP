@@ -1,0 +1,270 @@
+{
+  "source": "demo/diaplay_trajctory/trajectory",
+  "files": [
+    {
+      "name": "carton_lower_lift.yaml",
+      "sha256": "fe445ccbce914406da2246cc07b14c234c904d62de5615867eadc1b600da2669",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "carton_lower_pick.yaml",
+      "sha256": "6c2693e147fffcd8b08b9337fd1dc651a7bda21cc0ae67d3cd78d5445990a0f6",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "carton_lower_place.yaml",
+      "sha256": "066c2cbf9b94959c0928a43e8a233c17dff7af5f37fe89709034dc9148c29fca",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "carton_lower_retract.yaml",
+      "sha256": "638811d88dbe93ed638d6ed3d5dcaed33688f40cb458f5b890e10892b0f32609",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "carton_lower_to_upper.yaml",
+      "sha256": "8c891fbe653812e18edc6d1f0ff4deb6ff4d25cfb813484ce397669920e44947",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "carton_upper_lift.yaml",
+      "sha256": "8f02ef4881633fa511de8f0c2c744014849f790008a98702fd0515ccce99b546",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "carton_upper_pick.yaml",
+      "sha256": "7b354b142a1f563f5f6caef60cf0d576a4e7e0ca6f4dec0af418c70019d12eb3",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "carton_upper_place.yaml",
+      "sha256": "f68b7159915743858173543f3e601f569c7f555e270c7eaca5321d81be0393fa",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "carton_upper_retract.yaml",
+      "sha256": "7510acc76f18934727a9fccdaaac6f44987de639d858dbdfcfdb5a4e419fa75b",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "carton_upper_to_lower.yaml",
+      "sha256": "9b83271789a36b9c474f96df519a79303f857435120405591f4267b6877fe0a0",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "link_carton_lower_home.yaml",
+      "sha256": "584de0150049ce9b374060e9e6dfaaeda7dce8dbd506618c9ffa428c87a1b405",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "link_lower1_carton_lower.yaml",
+      "sha256": "16513b9949047d18e0a9a521c576fe4ec01caaa5921439b96a1ef39d7e861591",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "link_lower1_push_lower.yaml",
+      "sha256": "a138efdd6ee86f1c4c190febc52ac0eb1240abff580270d3a94634ca9af51e5c",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "link_lower1_push_upper.yaml",
+      "sha256": "5d77e79887afb159d513bea9dc87fec8482cf490726023c056da7e9b535931ab",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "link_lower2_carton_lower.yaml",
+      "sha256": "ed594075271289ae65294cf9eea88e99e60c235bf211563643ad6dd28b73c6d2",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "link_lower2_push_lower.yaml",
+      "sha256": "4a07134ea369d87c432626bb412fc3b3a4f8acb3ee5d34ccb3e8fb67d2e32617",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "link_lower2_push_upper.yaml",
+      "sha256": "076279511ec39475e046b87ad39df480f0dbc7da16309dcce08159fa4e5544c1",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "link_push_lower_carton_lower.yaml",
+      "sha256": "5ae77ff6bed742da7f3fa9da9995929e5028d40846f7293cdc17bd18214f59a1",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "link_push_lower_upper.yaml",
+      "sha256": "963858953269bf760f8b47a18cc322d1d3282a583b20b2a565b0eda5c1c33989",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "link_push_upper_lower.yaml",
+      "sha256": "6c676d7384c15c88507f42db453a5de1319880cf4ad35c6dbf9dbb2e991f7cd4",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "link_shoe_start_push_lower.yaml",
+      "sha256": "f0ee7c1d57359c8bb46514ccd47304b22480083edfed7ed76deca62754d575dc",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "push_lower.yaml",
+      "sha256": "ece3f76cc193ecf6cff1d4c6b5ed641ac86e5fb2a88c36b9c99eb3a8d01705d3",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "push_upper.yaml",
+      "sha256": "679ee7449843581cea61cac0aec5ff28459f493e48cff8d086e8a062acf658b8",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "shoe_home.yaml",
+      "sha256": "227cb3ab77abd66dd342698712bbbeec47ed41893409d8956b60163eb739c4c5",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "shoe_lift.yaml",
+      "sha256": "7d6dd8a5007ef7d1296fb0cf6ff40adaf4657dc70a880e55dca114c21e0fbf65",
+      "joints": 4,
+      "selectable": false,
+      "reason": "仅腰部，按用户要求不参与选择"
+    },
+    {
+      "name": "shoe_lift_lower.yaml",
+      "sha256": "a66fc182d106284e6b47da00fd49c85807217b757859b44cf8776d8c071e38ca",
+      "joints": 4,
+      "selectable": false,
+      "reason": "仅腰部，按用户要求不参与选择"
+    },
+    {
+      "name": "shoe_lower_1.yaml",
+      "sha256": "df964eb8f76a37ff723e66d7b721c4443dfd2a47108a72f3294d9a65082638f8",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "shoe_lower_1_back.yaml",
+      "sha256": "88b89cd87ea2939345815fcde19e22c3e695bbcf37c847c21d2cbdbd376f9f41",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "shoe_lower_2.yaml",
+      "sha256": "064c2ce73287eb73769eb49f12f7251a06ca9f3bd36643d8ff82ccf76d141c5b",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "shoe_lower_2_back.yaml",
+      "sha256": "eeebf22f1fdc43d89696527c9fa1cfbfa08078c2d51a7925cc13273ae081e2ff",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "shoe_lower_3.yaml",
+      "sha256": "4956a5df4549bd2d121ea9329e9eef57e9438bc8bc4be21b425c079c1f631c86",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "shoe_lower_3_back.yaml",
+      "sha256": "dcea52c0aeb4553f0c44cadf6dbd56c534e352c57f639b40ebb8980f41b1babf",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "shoe_upper_1.yaml",
+      "sha256": "5b3bdc03a780bb1ab7690bb85384a64f6c50c3f911e271ed8f894350de54db0e",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "shoe_upper_2.yaml",
+      "sha256": "788be0e4b533ba5517cf583546907b3b9cb562878cbf040224cc26a5754b88d1",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "shoe_upper_3.yaml",
+      "sha256": "de19a78ec1d2492c87faeaba8f255e4c1fab1ce4635f7600da2d49aefedbd0fb",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "shoe_upper_4.yaml",
+      "sha256": "bf7b90e32b70cb3cde8a27444f91cde6c7e2f9233c51b26c3ea5026a7700f95c",
+      "joints": 20,
+      "selectable": true,
+      "reason": "完整轨迹"
+    },
+    {
+      "name": "trajactory_config.yaml",
+      "sha256": "5aec1a92b20232610d77fc9bb58f1402c71d075d8bd5e674d64885238b2e7185",
+      "joints": 0,
+      "selectable": false,
+      "reason": "配置文件"
+    },
+    {
+      "name": "trajectory_names.md",
+      "sha256": "e53d6ac8dbf56432dc3be30006e26b339ba08e2b176b1140798b11ca76307014",
+      "selectable": false,
+      "reason": "轨迹说明"
+    }
+  ]
+}

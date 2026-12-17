@@ -1,0 +1,591 @@
+# 启用轨迹配置优先：节点读取本文件中显式支持的配置并覆盖对应 ROS 参数。
+# 直接启动节点时并非所有 launch_parameters 都会自动覆盖；通过 launch 启动会整组传入。
+trajectory_config_first_priority: true
+
+# 节点启动参数：launch 文件读取本节并作为 ROS 参数传入；修改后需重启节点。
+launch_parameters:
+  # 本地仿真：跳过补箱手部指令和反馈，直接用配置点位识别格口，不查询 SLAM 地图。
+  mock: false
+  # ── 01｜所有后退距离与后向偏移（单位 m） ──
+  # 普通去程第一个底盘过渡点：沿 C1 配置朝向向后偏移的距离，单位 m。
+  chassis_departure_backward_distance_m: 0.20
+  # 普通回 C1 时，从记录的回程实时位姿向后偏移的距离，单位 m；保持该位姿朝向。
+  chassis_return_backward_distance_m: 0.20
+  # 下层去程过渡点：沿同步的 C1 朝向向后偏移距离，单位 m。
+  lower_transition_backward_distance_m: 0.40
+  # 下层回程专用：沿回程开始时实时车头朝向后退的距离，单位 m，与上层回程参数独立。
+  lower_return_backward_distance_m: 0.20
+  # 下层 L1～L3 放置回程退让点沿格口朝向向左偏移，单位 m；0 关闭侧移。
+  lower_placement_return_left_lateral_m: 0.30
+  # 下层 R1～R3 放置回程退让点沿格口朝向向右偏移，单位 m；0 关闭侧移。
+  lower_placement_return_right_lateral_m: 0.30
+  # 开启时按抓取手和放置序号偏移终点；关闭时上下层鞋盒均使用原始格口点。修改后重启节点。
+  placement_hand_offset_enabled: true
+  # 鞋盒放置偏移：每个格口分别配置左右手和序号 1～4，前后和左右均按上下层独立配置。单位 m，沿格口朝向为前，向左为正。
+  # 左右偏移初值沿用各格口原标定值。序号 1、3 为第 1 列，2、4 为第 2 列。
+  # L1 左手，按 placement_index 1～4 排列。
+  placement_L1_left_1_upper_forward_m: -0.15
+  placement_L1_left_1_lower_forward_m: -0.40
+  placement_L1_left_1_upper_lateral_m: -0.05
+  placement_L1_left_1_lower_lateral_m: -0.05
+  placement_L1_left_2_upper_forward_m: -0.15
+  placement_L1_left_2_lower_forward_m: -0.40
+  placement_L1_left_2_upper_lateral_m: -0.35
+  placement_L1_left_2_lower_lateral_m: -0.35
+  placement_L1_left_3_upper_forward_m: -0.15
+  placement_L1_left_3_lower_forward_m: -0.40
+  placement_L1_left_3_upper_lateral_m: -0.05
+  placement_L1_left_3_lower_lateral_m: -0.05
+  placement_L1_left_4_upper_forward_m: -0.15
+  placement_L1_left_4_lower_forward_m: -0.40
+  placement_L1_left_4_upper_lateral_m: -0.35
+  placement_L1_left_4_lower_lateral_m: -0.35
+  # L1 右手，按 placement_index 1～4 排列。
+  placement_L1_right_1_upper_forward_m: -0.10
+  placement_L1_right_1_lower_forward_m: -0.40
+  placement_L1_right_1_upper_lateral_m: 0.26
+  placement_L1_right_1_lower_lateral_m: 0.33
+  placement_L1_right_2_upper_forward_m: -0.10
+  placement_L1_right_2_lower_forward_m: -0.40
+  placement_L1_right_2_upper_lateral_m: 0.00
+  placement_L1_right_2_lower_lateral_m: 0.00
+  placement_L1_right_3_upper_forward_m: -0.10
+  placement_L1_right_3_lower_forward_m: -0.40
+  placement_L1_right_3_upper_lateral_m: 0.3
+  placement_L1_right_3_lower_lateral_m: 0.35
+  placement_L1_right_4_upper_forward_m: -0.12
+  placement_L1_right_4_lower_forward_m: -0.40
+  placement_L1_right_4_upper_lateral_m: 0.00
+  placement_L1_right_4_lower_lateral_m: 0.03
+  # L2 左手，按 placement_index 1～4 排列。
+  placement_L2_left_1_upper_forward_m: 0.0
+  placement_L2_left_1_lower_forward_m: -0.35
+  placement_L2_left_1_upper_lateral_m: -0.05
+  placement_L2_left_1_lower_lateral_m: -0.05
+  placement_L2_left_2_upper_forward_m: 0.0
+  placement_L2_left_2_lower_forward_m: -0.35
+  placement_L2_left_2_upper_lateral_m: -0.35
+  placement_L2_left_2_lower_lateral_m: -0.35
+  placement_L2_left_3_upper_forward_m: 0.0
+  placement_L2_left_3_lower_forward_m: -0.35
+  placement_L2_left_3_upper_lateral_m: -0.1
+  placement_L2_left_3_lower_lateral_m: -0.08
+  placement_L2_left_4_upper_forward_m: 0.0
+  placement_L2_left_4_lower_forward_m: -0.35
+  placement_L2_left_4_upper_lateral_m: -0.35
+  placement_L2_left_4_lower_lateral_m: -0.35
+  # L2 右手，按 placement_index 1～4 排列。
+  placement_L2_right_1_upper_forward_m: 0.03
+  placement_L2_right_1_lower_forward_m: -0.4
+  placement_L2_right_1_upper_lateral_m: 0.28
+  placement_L2_right_1_lower_lateral_m: 0.32
+  placement_L2_right_2_upper_forward_m: 0.03
+  placement_L2_right_2_lower_forward_m: -0.45
+  placement_L2_right_2_upper_lateral_m: 0.0
+  placement_L2_right_2_lower_lateral_m: 0.1
+  placement_L2_right_3_upper_forward_m: 0.03
+  placement_L2_right_3_lower_forward_m: -0.4
+  placement_L2_right_3_upper_lateral_m: 0.28
+  placement_L2_right_3_lower_lateral_m: 0.32
+  placement_L2_right_4_upper_forward_m: 0.03
+  placement_L2_right_4_lower_forward_m: -0.4
+  placement_L2_right_4_upper_lateral_m: 0.0
+  placement_L2_right_4_lower_lateral_m: 0.05
+  # R1 左手，按 placement_index 1～4 排列。
+  placement_R1_left_1_upper_forward_m: 0.0
+  placement_R1_left_1_lower_forward_m: -0.35
+  placement_R1_left_1_upper_lateral_m: -0.05
+  placement_R1_left_1_lower_lateral_m: -0.05
+  placement_R1_left_2_upper_forward_m: 0.0
+  placement_R1_left_2_lower_forward_m: -0.35
+  placement_R1_left_2_upper_lateral_m: -0.35
+  placement_R1_left_2_lower_lateral_m: -0.35
+  placement_R1_left_3_upper_forward_m: 0.0
+  placement_R1_left_3_lower_forward_m: -0.35
+  placement_R1_left_3_upper_lateral_m: -0.05
+  placement_R1_left_3_lower_lateral_m: -0.05
+  placement_R1_left_4_upper_forward_m: 0.0
+  placement_R1_left_4_lower_forward_m: -0.35
+  placement_R1_left_4_upper_lateral_m: -0.35
+  placement_R1_left_4_lower_lateral_m: -0.35
+  # R1 右手，按 placement_index 1～4 排列。
+  placement_R1_right_1_upper_forward_m: 0.02
+  placement_R1_right_1_lower_forward_m: -0.35
+  placement_R1_right_1_upper_lateral_m: 0.3
+  placement_R1_right_1_lower_lateral_m: 0.35
+  placement_R1_right_2_upper_forward_m: 0.03
+  placement_R1_right_2_lower_forward_m: -0.35
+  placement_R1_right_2_upper_lateral_m: 0.11
+  placement_R1_right_2_lower_lateral_m: 0.03
+  placement_R1_right_3_upper_forward_m: 0.03
+  placement_R1_right_3_lower_forward_m: -0.35
+  placement_R1_right_3_upper_lateral_m: 0.38
+  placement_R1_right_3_lower_lateral_m: 0.35
+  placement_R1_right_4_upper_forward_m: 0.03
+  placement_R1_right_4_lower_forward_m: -0.35
+  placement_R1_right_4_upper_lateral_m: 0.1
+  placement_R1_right_4_lower_lateral_m: 0.07
+  # R2 左手，按 placement_index 1～4 排列。
+  placement_R2_left_1_upper_forward_m: 0.0
+  placement_R2_left_1_lower_forward_m: -0.35
+  placement_R2_left_1_upper_lateral_m: -0.05
+  placement_R2_left_1_lower_lateral_m: -0.05
+  placement_R2_left_2_upper_forward_m: 0.0
+  placement_R2_left_2_lower_forward_m: -0.35
+  placement_R2_left_2_upper_lateral_m: -0.35
+  placement_R2_left_2_lower_lateral_m: -0.35
+  placement_R2_left_3_upper_forward_m: 0.0
+  placement_R2_left_3_lower_forward_m: -0.35
+  placement_R2_left_3_upper_lateral_m: -0.05
+  placement_R2_left_3_lower_lateral_m: -0.05
+  placement_R2_left_4_upper_forward_m: 0.0
+  placement_R2_left_4_lower_forward_m: -0.35
+  placement_R2_left_4_upper_lateral_m: -0.35
+  placement_R2_left_4_lower_lateral_m: -0.35
+  # R2 右手，按 placement_index 1～4 排列。
+  placement_R2_right_1_upper_forward_m: 0.03
+  placement_R2_right_1_lower_forward_m: -0.35
+  placement_R2_right_1_upper_lateral_m: 0.42
+  placement_R2_right_1_lower_lateral_m: 0.45
+  placement_R2_right_2_upper_forward_m: 0.03
+  placement_R2_right_2_lower_forward_m: -0.35
+  placement_R2_right_2_upper_lateral_m: 0.11
+  placement_R2_right_2_lower_lateral_m: 0.1
+  placement_R2_right_3_upper_forward_m: 0.03
+  placement_R2_right_3_lower_forward_m: -0.35
+  placement_R2_right_3_upper_lateral_m: 0.4
+  placement_R2_right_3_lower_lateral_m: 0.45
+  placement_R2_right_4_upper_forward_m: 0.03
+  placement_R2_right_4_lower_forward_m: -0.35
+  placement_R2_right_4_upper_lateral_m: 0.1
+  placement_R2_right_4_lower_lateral_m: 0.14
+  # 下层推箱终点相对原始格口点沿其朝向后退的距离，单位 m；独立于鞋盒放置和补箱。
+  lower_push_target_backward_offset_m: 0.0
+  # 推箱终点相对格口朝向，后退为正、向左为正，单位 m。
+  lower_push_target_lateral_offset_m: 0.0
+  upper_push_target_backward_offset_m: 0.0
+  upper_push_target_lateral_offset_m: 0.0
+  # 各格口推箱终点，后退为正、向左为正，单位 m。
+  push_L1_upper_target_backward_offset_m: 0.0
+  push_L1_upper_target_lateral_offset_m: 0.0
+  push_L1_lower_target_backward_offset_m: 0.0
+  push_L1_lower_target_lateral_offset_m: 0.0
+  push_L2_upper_target_backward_offset_m: 0.0
+  push_L2_upper_target_lateral_offset_m: 0.0
+  push_L2_lower_target_backward_offset_m: 0.0
+  push_L2_lower_target_lateral_offset_m: 0.0
+  push_L3_upper_target_backward_offset_m: 0.0
+  push_L3_upper_target_lateral_offset_m: 0.0
+  push_L3_lower_target_backward_offset_m: 0.0
+  push_L3_lower_target_lateral_offset_m: 0.0
+  push_R1_upper_target_backward_offset_m: 0.0
+  push_R1_upper_target_lateral_offset_m: 0.0
+  push_R1_lower_target_backward_offset_m: 0.0
+  push_R1_lower_target_lateral_offset_m: 0.0
+  push_R2_upper_target_backward_offset_m: 0.0
+  push_R2_upper_target_lateral_offset_m: 0.0
+  push_R2_lower_target_backward_offset_m: 0.0
+  push_R2_lower_target_lateral_offset_m: 0.0
+  push_R3_upper_target_backward_offset_m: 0.0
+  push_R3_upper_target_lateral_offset_m: 0.0
+  push_R3_lower_target_backward_offset_m: 0.0
+  push_R3_lower_target_lateral_offset_m: 0.0
+  # 下层目标格口对正点：沿偏移后的下层终点朝向后退的距离，单位 m；朝向与终点一致，到达后再直行。
+  lower_target_approach_distance_m: 0.2
+  # 上层补箱 BOX 取箱点沿原始 BOX 朝向后退的距离，单位 m；默认 0.32，与下层取箱偏移独立。
+  carton_upper_box_backward_offset_m: 0.0
+  # 下层补箱 BOX 取箱点沿原始 BOX 朝向后退的距离，单位 m；默认 0.32，0 使用原始点，上层使用独立参数。
+  carton_lower_box_backward_offset_m: 0.15
+  # 上层补箱放置终点沿原始格口朝向后退的距离，单位 m；默认 0.35，BOX 取箱点不受影响。
+  carton_upper_target_backward_offset_m: 0.05
+  # 下层补箱终点相对原始格口导航点沿朝向后退的距离，单位 m；独立于鞋盒下层 offset。
+  carton_lower_target_backward_offset_m: 0.25
+  # 补箱目标格口横移，单位 m。以原始格口朝向为前，正值向左，负值向右。
+  carton_upper_target_lateral_offset_m: -0.08
+  carton_lower_target_lateral_offset_m: 0.03
+  # 补箱格口终点和 BOX 取箱点按层独立标定。
+  carton_L1_upper_target_backward_offset_m: 0.05
+  carton_L1_upper_target_lateral_offset_m: -0.08
+  carton_L1_lower_target_backward_offset_m: 0.27
+  carton_L1_lower_target_lateral_offset_m: 0.02
+  carton_L2_upper_target_backward_offset_m: 0.05
+  carton_L2_upper_target_lateral_offset_m: -0.08
+  carton_L2_lower_target_backward_offset_m: 0.27
+  carton_L2_lower_target_lateral_offset_m: 0.02
+  carton_L3_upper_target_backward_offset_m: 0.05
+  carton_L3_upper_target_lateral_offset_m: -0.08
+  carton_L3_lower_target_backward_offset_m: 0.25
+  carton_L3_lower_target_lateral_offset_m: 0.03
+  carton_R1_upper_target_backward_offset_m: 0.05
+  carton_R1_upper_target_lateral_offset_m: 0.01
+  carton_R1_lower_target_backward_offset_m: 0.2
+  carton_R1_lower_target_lateral_offset_m: 0.14
+  carton_R2_upper_target_backward_offset_m: 0.02
+  carton_R2_upper_target_lateral_offset_m: -0.03
+  carton_R2_lower_target_backward_offset_m: 0.13
+  carton_R2_lower_target_lateral_offset_m: 0.11
+  carton_R3_upper_target_backward_offset_m: 0.05
+  carton_R3_upper_target_lateral_offset_m: -0.08
+  carton_R3_lower_target_backward_offset_m: 0.25
+  carton_R3_lower_target_lateral_offset_m: 0.03
+  carton_upper_box_lateral_offset_m: 0.0
+  carton_lower_box_lateral_offset_m: 0.0
+  # 下层末点在 BOX 恢复时：保持朝向，退到上下层 BOX 取箱点中较后方点的后方此距离，再恢复上半身。
+  # 上层格口恢复也使用此距离计算退让点。
+  carton_backward_distance_m: 0.40
+  # 上层放置、补箱或推箱末姿态偏移后，恢复时到当前地图最近格口的最大识别距离，单位 m。
+  upper_carton_recovery_slot_tolerance_m: 0.90
+
+  # ── 02｜MoveIt 初始化 ──
+  # 运动后端初始化时等待 MoveIt move_group 参数服务的超时，单位 s。
+  move_group_parameter_service_timeout_sec: 600.0
+
+  # ── 03｜普通去程与 C1 回程：转向、并行触发与交接容差 ──
+  # 普通去程第一个底盘过渡点相对 C1 朝向的旋转量，单位 rad；π 约为 180°。
+  # 偏移位置按旋转前的 C1 朝向计算；此参数不控制 box 抓箱后的转身。
+  chassis_departure_rotation_rad: 3.1415926
+  # A2B 时间进度达到此百分比后触发并行底盘导航，范围 0～100；越小触发越早。
+  # 0 仍需满足 BODY_LIFT 时间门槛；该值不是底盘到位容差。
+  base_navigation_start_percent: 20.0
+  # 普通去程（A2B 后）底盘与目标格口的 XY 到位交接容差，单位 m；沿用旧 c2d 命名。
+  # 需进入最后一个航点阶段且同时满足角度容差；不取消导航，不加载 C2D 轨迹。
+  c2d_base_arrival_tolerance_m: 0.60
+  # 普通去程（A2B 后）的最短航向角误差容差，单位 °；范围 (0, 180]，与距离条件同时判断。
+  c2d_base_arrival_theta_tolerance_deg: 30.0
+  # 普通去程最终格口：true 等导航成功且位姿到位再返回；false 允许末航点进入容差即交接。
+  c2d_require_navigation_success: false
+  # 普通回 C1 的 XY 到位交接容差，单位 m；也用于 C1 范围及恢复条件判断。
+  # 进入容差不会取消导航，也不等于底盘已停稳；去程使用 c2d_base_arrival_tolerance_m。
+  base_arrival_tolerance_m: 0.65
+  # 普通回 C1 及 C1 范围判断的最短航向角误差容差，单位 °；范围 (0, 180]。
+  # 179 接近放开方向限制；去程使用 c2d_base_arrival_theta_tolerance_deg。
+  base_arrival_theta_tolerance_deg: 179.0
+
+  # ── 04｜下层放置：去回程转向及容差 ──
+  # 下层去程过渡点：相对 C1 朝向旋转角度，单位 °；正值左转，180 表示掉头。
+  lower_transition_rotation_deg: 100.0
+  # 下层过渡点及格口对正点 XY 到位容差，单位 m；同时要求单点导航成功后才进入下一阶段。
+  lower_transition_tolerance_m: 0.10
+  # 下层过渡点朝向到位容差，单位 °，与距离条件同时满足。
+  lower_transition_theta_tolerance_deg: 30.0
+  # 下层去程末点最大单关节误差，单位 rad；进入容差后允许底盘前往格口对正点，仍监控轨迹结果。
+  lower_forward_joint_tolerance_rad: 0.15
+  # 下层回程退让：L1～L3 向左转的角度，单位 °，范围 [0, 180]。
+  lower_return_left_rotation_deg: 100.0
+  # 下层回程退让：R1～R3 向右转的角度，单位 °，范围 [0, 180]。
+  lower_return_right_rotation_deg: 100.0
+  # 下层倒放末点最大单关节误差，单位 rad；进入容差后允许底盘前往 C1，仍监控轨迹结果。
+  lower_return_joint_tolerance_rad: 0.15
+
+  # ── 05｜补箱：搬运转向及手部控制 ──
+  # BOX 正常补箱离场：相对抬箱时朝向后退的距离，单位 m。
+  carton_box_departure_backward_distance_m: 0.80
+  # BOX 离场退让点相对抬箱时底盘朝向的横移量，单位 m；正值向左，负值向右。
+  carton_box_departure_lateral_offset_m: 0.20
+  # 沿格口朝向，从补箱后退点再向后偏移的距离，单位 m；0 跳过该接近点。
+  carton_target_approach_distance_m: 0.20
+  # 到达后退点后原地旋转的角度，单位 °；正值左转、负值右转，180 表示掉头。
+  carton_box_turnaround_deg: -90.0
+  # 仅供仿真：true 跳过补箱双手 prepare/grasp/release 的反馈与命令；真机保持 false。
+  carton_skip_hand_control: false
+
+  # ── 06｜Marker 精对准 ──
+  # 普通去程及 C1 回程是否执行最终 Marker 精对准；补箱/推箱不自动附加对齐。
+  # 开启后等待导航成功和上身完成再对齐；/etc/robot/marker 目录不存在时成功跳过。
+  marker_alignment_enabled: false
+  # Marker 精对准 Action 服务名称；必须与 lining_marker 节点提供的名称一致。
+  marker_alignment_action: /lining_r1/align_marker
+  # 主流程等待 Marker 对齐结果的超时，单位 s；与 Marker 节点自身检测/对齐超时独立。
+  marker_alignment_timeout_sec: 3.0
+
+  # ── 07｜复位与无缓存恢复：状态来源、识别和插值范围 ──
+  # 恢复记录文件；原子替换，仅作路线/过渡点提示，使用前核对配置及实测状态；空字符串禁用落盘。
+  recovery_state_file: /etc/robot/trajectory/lining_recovery.yaml
+  # 复位和无缓存回程用于识别姿态的关节状态话题，必须包含全身关节。
+  recovery_joint_state_topic: /robot_hal/joint_states/state
+  # C1 的 grasp_complete 独立识别容差，按全身最大关节误差判断，单位 rad。
+  grasp_complete_tolerance_rad: 0.30
+  # 恢复识别的严格端点参考容差，单位 rad；超出后可在下面的调整范围内衔接。
+  recovery_endpoint_tolerance_rad: 0.2
+  # 模型放置后下层格口识别范围；仅接受唯一候选，不改变过渡点到位容差。
+  lower_recovery_slot_tolerance_m: 0.60
+  lower_recovery_slot_theta_tolerance_deg: 30.0
+  # 已知端点附近身体及手臂的常规调整范围，单位 rad；超过后转入已知位置的扩大恢复评估。
+  recovery_max_adjustment_rad: 0.6
+  # 头部常规调整范围，单位 rad；超过后在已知底盘区域按扩大恢复上限评估。
+  recovery_head_max_adjustment_rad: 0.5
+  # 超过常规调整范围时，在已知底盘区域尝试规划至唯一恢复端点；最大单关节偏差必须严格小于此值，单位 rad。
+  recovery_interpolation_limit_rad: 1.5707963267948966
+  # 不同下层路线或上下层候选误差差距小于此值时拒绝歧义识别，单位 rad。
+  recovery_ambiguity_margin_rad: 0.03
+
+  # ── 08｜启动标定适配：A2B 尾段、BODY_LIFT 起点及 B2A 身体末点 ──
+  # 启动标定目标文件路径；A2B 末点和 BODY_LIFT 起点适配按名称读取其中的关节目标。
+  first_frames_file: /etc/robot/first_frames.yaml
+  # 启动时是否依据 first_frames_file 的标定目标适配 A2B 尾段，并缓存适配后的轨迹。
+  adapt_a2b_tails_on_startup: true
+  # A2B 原末点与标定目标的关节误差容差，单位 rad；在容差内通常不改写轨迹文件。
+  a2b_tail_tolerance_rad: 0.05
+  # A2B 尾段适配保留的原轨迹前缀百分比，按轨迹点索引计算；80 表示保留前约 80%。
+  a2b_tail_preserve_percent: 80.0
+  # A2B 末点相对原末点允许的最大关节调整量，单位 rad；超出时拒绝适配。
+  a2b_tail_max_adjustment_rad: 0.5
+  # A2B 新生成尾段允许的最长时长，单位 s；用于满足速度/加速度约束，不是动作超时。
+  a2b_tail_max_duration_sec: 30.0
+  # 启动时是否将 BODY_LIFT / BODY_LIFT_LOWER 起点适配到 grasp_start_interpolation_end 的 command_rad。
+  # 开启对应启动适配流程时，还会同步 B2A 末点的身体关节；不使用标定条目的 bias。
+  adapt_body_lift_start_on_startup: true
+  # BODY_LIFT 起点适配优先使用的前缀比例，按轨迹点索引计算，范围 1～80%。
+  # 局部衔接无法保持身体关节单调运动时，可重建整段抬腰轨迹。
+  body_lift_start_blend_percent: 80.0
+  # BODY_LIFT 起点适配允许的最大关节调整量，单位 rad；也用于 B2A 身体末点同步。
+  body_lift_start_max_adjustment_rad: 0.5
+  # BODY_LIFT 适配段允许的最长时长，单位 s；也用于 B2A 身体末点同步，不是执行超时。
+  body_lift_start_max_duration_sec: 30.0
+  # 下列 body v/a 仍供 BODY_LIFT 文件起点适配使用；在线拼接改用控制器逐关节限值。
+  # 在线拼接所有关节（含头部）的动态限值均来自 stream；位置限位仍使用模型值。
+  body_lift_a2b_continuous_body_max_velocity: 3.0
+  # BODY_LIFT 文件起点适配的身体加速度上限，单位 rad/s²；与上面的身体速度上限配套。
+  body_lift_a2b_continuous_body_max_acceleration: 6.0
+
+  # ── 09｜BODY_LIFT + A2B 连续合成：并行时序与连接约束 ──
+  # 去程执行前读取全身状态，将 BODY_LIFT、衔接和启动适配后的缓存 A2B 合成一个执行目标。
+  # true 优先于下方两个旧重叠百分比；false 恢复旧串行/重叠逻辑。
+  body_lift_a2b_continuous_enabled: false
+  # 固定节拍：总时长等于已加载 BODY_LIFT + 缓存 A2B，不自动乘全程 scale。
+  # false 使用同一并行算法，固定预算无解才允许有上限的局部延时；不会全程降速。
+  body_lift_a2b_fixed_duration: false
+  # 抬腰进度到此百分比后允许双臂开始接入；0 表示立即并行，须验证鞋盒/箱沿净空。
+  body_lift_a2b_parallel_arm_start_percent: 70.0
+  # 实时腰腿起点差异在抬腰前半段内平滑吸收，不增加总时间；超过则拒绝。
+  body_lift_a2b_max_start_offset_rad: 0.5
+  # 抬腰末点与 A2B 身体首点的最大允许差异；在抬腰末段内平滑修正。
+  body_lift_a2b_max_body_join_offset_rad: 0.5
+  # 在线拼接与 A2B 尾段适配共用本文件 stream_limits.joints 中的离线逐关节 v/a/jerk。
+  # 腰腿接缝窗口尺度；每个时间预算最多16组候选，不做IK或全局优化。
+  body_lift_a2b_continuous_window_sec: 0.25
+  # 腰腿相对修正后参考曲线、双臂相对实时起点到缓存前段的空间走廊偏差，rad。
+  # 双臂允许改变进度；此值不是笛卡尔碰撞净空。
+  body_lift_a2b_continuous_max_deviation_rad: 0.05
+  # 仅 fixed_duration=false 且原预算无解时生效：最多延长局部连接0.6秒。
+  # 缓存后段仅时间戳整体后移，q/v/a和相邻时间间隔不变。
+  body_lift_a2b_max_local_extension_sec: 0.6
+  # 接缝前后0.1秒的臂组速度，相对连接平均位移速度的最低比例。
+  # 按关节速度限值归一化；不是所有关节都必须非零，也不是执行速度倍率。
+  body_lift_a2b_min_junction_speed_ratio: 0.25
+  # 仅在线计算期间的全身状态漂移门限，rad；不再限制起点插值范围。
+  body_lift_a2b_continuous_start_tolerance_rad: 0.03
+
+  # ── 10｜BODY_LIFT + A2B 旧重叠模式：continuous_enabled=false 时生效 ──
+  # 以下旧参数仅 continuous_enabled=false 时生效。
+  # BODY_LIFT 进度达到此百分比后开始头部/双臂向 A2B 首点的衔接，范围 0～100。
+  # 本参数和 body_lift_a2b_trajectory_start_percent 都为 100 时保持分段串行执行。
+  body_lift_a2b_start_percent: 70.0
+  # BODY_LIFT 进度达到此百分比后允许开始保存的 A2B 头臂轨迹，范围 0～100。
+  # 同时必须完成 A2B 首点衔接；小于 100 允许头臂轨迹与抬腰重叠。
+  body_lift_a2b_trajectory_start_percent: 75.0
+
+  # ── 11｜A2B 接缝局部平滑 ──
+  # 是否对 BODY_LIFT/A2B 合成轨迹的抬腰后接缝进行局部平滑；仅在合成路径中生效。
+  a2b_junction_blend_enabled: true
+  # 接缝左右两侧初始平滑窗口的时间尺度，单位 s；受阶段边界截断，失败时缩小窗口重试。
+  a2b_junction_blend_window_sec: 0.25
+  # 接缝平滑允许偏离原轨迹的最大关节角偏差，单位 rad；不满足约束时保留原轨迹。
+  a2b_junction_blend_max_deviation_rad: 0.05
+  # 接缝窗口时长压缩比例，范围 0.5～1；0.8 表示尝试压缩到原窗口时长的 80%。
+  # 不是整条 A2B 的速度比例；限位检查不通过时减小压缩量或不应用平滑。
+  a2b_junction_blend_time_scale: 0.8
+
+  # ── 12｜旧工具兼容参数 ──
+  # 兼容旧工具的 A2B 起点衔接速度比例；当前 C++ 主流程仅声明/校验，不用于执行控制。
+  a2b_ready_velocity_scale: 0.96
+  # 兼容旧工具的 A2B 起点衔接加速度比例；当前 C++ 主流程仅声明/校验，不用于执行控制。
+  a2b_ready_acceleration_scale: 0.96
+
+# ── 13｜保存轨迹速度倍率：抬腰、去回程、推箱、补箱 ──
+# 保存轨迹的执行速度比例，范围 (0, 1]；1 使用原始时间，0.6 将时长放大为约 1/0.6 倍。
+trajectory_speed_scales:
+  # 抬腰保存轨迹的速度比例。
+  BODY_LIFT: 1.0
+  # 仅下层鞋盒放置去程抬腰；独立轨迹，1.0 保留录制时序。
+  BODY_LIFT_LOWER: 1.0
+  # 所有 A2B_<编号> 去程保存轨迹共用的速度比例。
+  A2B: 1.0
+  # B2A 回程保存轨迹的速度比例。
+  B2A: 1.0
+  # 上下层推箱共用的保存轨迹速度比例：LB/RB 用 upper，LA/RA 用 lower。
+  PUSH_RETURN: 1.0
+  # 上下层补箱 01～08 保存轨迹共用的速度比例；不控制底盘或双手插值速度。
+  CARTON: 0.6
+
+# ── 14｜离线逐关节动态限值 ──
+# A2B 尾段和 BODY_LIFT+A2B 共用的离线动态限值；不受速度配置优先开关影响。
+stream_limits:
+  # Lining 离线动态限值，初始值来自 motion_control/config/robots/psi_r1.yaml。
+  # 仅供轨迹规划；底层控制器限值需另行保持一致。修改后重启 alternating。
+  # 按名称映射，不依赖数组顺序；所需关节必须齐全，所有数值必须为有限正数。
+  joints:
+    # ── 头部 ──
+    # head_yaw_joint 的规划动态限值。
+    head_yaw_joint:
+      # max_velocity，单位 rad/s。
+      max_velocity: 3.0
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 6.0
+      # max_jerk，单位 rad/s³。
+      max_jerk: 60.0
+    # head_pitch_joint 的规划动态限值。
+    head_pitch_joint:
+      # max_velocity，单位 rad/s。
+      max_velocity: 3.0
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 6.0
+      # max_jerk，单位 rad/s³。
+      max_jerk: 60.0
+    # ── 腰腿 ──
+    # torso_yaw_joint 的规划动态限值。
+    torso_yaw_joint:
+      # max_velocity，单位 rad/s。
+      max_velocity: 3.0
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 6.0
+      # max_jerk，单位 rad/s³。
+      max_jerk: 80.0
+    # torso_pitch_joint 的规划动态限值。
+    torso_pitch_joint:
+      # max_velocity，单位 rad/s。
+      max_velocity: 3.0
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 6.0
+      # max_jerk，单位 rad/s³。
+      max_jerk: 80.0
+    # knee_pitch_joint 的规划动态限值。
+    knee_pitch_joint:
+      # max_velocity，单位 rad/s。
+      max_velocity: 3.0
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 6.0
+      # max_jerk，单位 rad/s³。
+      max_jerk: 80.0
+    # ankle_pitch_joint 的规划动态限值。
+    ankle_pitch_joint:
+      # max_velocity，单位 rad/s。
+      max_velocity: 3.0
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 6.0
+      # max_jerk，单位 rad/s³。
+      max_jerk: 80.0
+    # ── 左臂 ──
+    # left_arm_joint1 的规划动态限值。
+    left_arm_joint1:
+      # max_velocity，单位 rad/s。
+      max_velocity: 5.05
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 15.15
+      # max_jerk，单位 rad/s³。
+      max_jerk: 151.5
+    # left_arm_joint2 的规划动态限值。
+    left_arm_joint2:
+      # max_velocity，单位 rad/s。
+      max_velocity: 5.05
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 15.15
+      # max_jerk，单位 rad/s³。
+      max_jerk: 151.5
+    # left_arm_joint3 的规划动态限值。
+    left_arm_joint3:
+      # max_velocity，单位 rad/s。
+      max_velocity: 5.71
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 18.63
+      # max_jerk，单位 rad/s³。
+      max_jerk: 186.3
+    # left_arm_joint4 的规划动态限值。
+    left_arm_joint4:
+      # max_velocity，单位 rad/s。
+      max_velocity: 5.24
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 18.72
+      # max_jerk，单位 rad/s³。
+      max_jerk: 187.2
+    # left_arm_joint5 的规划动态限值。
+    left_arm_joint5:
+      # max_velocity，单位 rad/s。
+      max_velocity: 4.1
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 24.3
+      # max_jerk，单位 rad/s³。
+      max_jerk: 243.0
+    # left_arm_joint6 的规划动态限值。
+    left_arm_joint6:
+      # max_velocity，单位 rad/s。
+      max_velocity: 4.1
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 24.3
+      # max_jerk，单位 rad/s³。
+      max_jerk: 243.0
+    # left_arm_joint7 的规划动态限值。
+    left_arm_joint7:
+      # max_velocity，单位 rad/s。
+      max_velocity: 4.1
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 24.3
+      # max_jerk，单位 rad/s³。
+      max_jerk: 243.0
+    # ── 右臂 ──
+    # right_arm_joint1 的规划动态限值。
+    right_arm_joint1:
+      # max_velocity，单位 rad/s。
+      max_velocity: 5.05
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 15.15
+      # max_jerk，单位 rad/s³。
+      max_jerk: 151.5
+    # right_arm_joint2 的规划动态限值。
+    right_arm_joint2:
+      # max_velocity，单位 rad/s。
+      max_velocity: 5.05
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 15.15
+      # max_jerk，单位 rad/s³。
+      max_jerk: 151.5
+    # right_arm_joint3 的规划动态限值。
+    right_arm_joint3:
+      # max_velocity，单位 rad/s。
+      max_velocity: 5.71
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 18.63
+      # max_jerk，单位 rad/s³。
+      max_jerk: 186.3
+    # right_arm_joint4 的规划动态限值。
+    right_arm_joint4:
+      # max_velocity，单位 rad/s。
+      max_velocity: 5.24
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 18.72
+      # max_jerk，单位 rad/s³。
+      max_jerk: 187.2
+    # right_arm_joint5 的规划动态限值。
+    right_arm_joint5:
+      # max_velocity，单位 rad/s。
+      max_velocity: 4.1
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 24.3
+      # max_jerk，单位 rad/s³。
+      max_jerk: 243.0
+    # right_arm_joint6 的规划动态限值。
+    right_arm_joint6:
+      # max_velocity，单位 rad/s。
+      max_velocity: 4.1
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 24.3
+      # max_jerk，单位 rad/s³。
+      max_jerk: 243.0
+    # right_arm_joint7 的规划动态限值。
+    right_arm_joint7:
+      # max_velocity，单位 rad/s。
+      max_velocity: 4.1
+      # max_acceleration，单位 rad/s²。
+      max_acceleration: 24.3
+      # max_jerk，单位 rad/s³。
+      max_jerk: 243.0

@@ -1,0 +1,34 @@
+{
+  "palm_tcps": {
+    "left": {
+      "parent_frame": "hand1_link_base",
+      "xyz_m": [0.0096, 0.0, 0.075],
+      "rpy_deg": [180.0, -90.0, 0.0]
+    },
+    "right": {
+      "parent_frame": "hand2_link_base",
+      "xyz_m": [0.0096, 0.0, 0.075],
+      "rpy_deg": [180.0, -90.0, 0.0]
+    }
+  },
+  "initial_joints": {
+    "ankle_pitch_joint": -0.2241062373,
+    "knee_pitch_joint": 0.0,
+    "torso_pitch_joint": 0.1234274283,
+    "torso_yaw_joint": 0.0000150290,
+    "left_arm_joint1": 0.7352138162,
+    "left_arm_joint2": -1.3938479424,
+    "left_arm_joint3": -0.1110359207,
+    "left_arm_joint4": -0.7390283942,
+    "left_arm_joint5": 0.1288457513,
+    "left_arm_joint6": -0.5571127534,
+    "left_arm_joint7": 0.5463855267,
+    "right_arm_joint1": -0.7352075577,
+    "right_arm_joint2": 1.3938015699,
+    "right_arm_joint3": 0.1109838858,
+    "right_arm_joint4": 0.7390872240,
+    "right_arm_joint5": -0.1287727803,
+    "right_arm_joint6": 0.5571527481,
+    "right_arm_joint7": -0.5464203954
+  }
+}
