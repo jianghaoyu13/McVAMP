@@ -1,0 +1,199 @@
+{
+  "schema_version": "motion_control_core.scene.v1",
+  "id": "az_rev3_spheres",
+  "units": "m",
+  "frame": "world",
+  "world_objects": [],
+  "allowed_collisions": [
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "base_link"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "body_link1"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "body_link1"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "body_link2"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "body_link2"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "body_link3"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "body_link3"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "body_link4"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "body_link4"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "head_link2"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "body_link4"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "left_arm_link1"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "left_arm_link1"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "left_arm_link2"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "left_arm_link2"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "left_arm_link3"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "left_arm_link3"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "left_arm_link4"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "left_arm_link4"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "left_arm_link5"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "left_arm_link5"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "left_arm_link6"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "left_arm_link6"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "left_arm_link7"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "body_link4"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "right_arm_link1"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "right_arm_link1"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "right_arm_link2"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "right_arm_link2"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "right_arm_link3"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "right_arm_link3"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "right_arm_link4"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "right_arm_link4"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "right_arm_link5"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "right_arm_link5"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "right_arm_link6"
+      }
+    },
+    {
+      "first": {
+        "kind": "robot_link",
+        "name": "right_arm_link6"
+      },
+      "second": {
+        "kind": "robot_link",
+        "name": "right_arm_link7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "urdf_sha256": "607d064779728e5582a4c5f3e6d088ed59f8e4a270d9b7ffd10f851ffa2fad96",
+  "output_sha256": "30664bfd36babda841036ad6d724ddd9f4883462c09bce796b7a3c3b61634d6e",
+  "config_sha256": "afe0f535c6d3a15e27ac3d2a1677a75eec1848a5476085c092d32ce4fcf42b65",
+  "fit_sha256": "3521c17243dade3eaca350963825cb26e8a675ad9ee9035c359ff069b10ab1a5",
+  "base_min_z_m": -0.2455425,
+  "spheres": 59,
+  "excluded_link_pairs": 19,
+  "unique_coverage_witnesses": 59,
+  "triangles": 1115958,
+  "triangles_by_link": {
+    "base_link": 48604,
+    "body_link1": 1081,
+    "body_link2": 16701,
+    "body_link3": 5495,
+    "body_link4": 25032,
+    "head_link1": 687,
+    "head_link2": 10004,
+    "left_arm_base_link": 6956,
+    "left_arm_link1": 4008,
+    "left_arm_link2": 14260,
+    "left_arm_link3": 11198,
+    "left_arm_link4": 10836,
+    "left_arm_link5": 25429,
+    "left_arm_link6": 4098,
+    "left_arm_link7": 16285,
+    "right_arm_base_link": 6956,
+    "right_arm_link1": 4008,
+    "right_arm_link2": 14260,
+    "right_arm_link3": 11198,
+    "right_arm_link4": 10846,
+    "right_arm_link5": 25762,
+    "right_arm_link6": 4284,
+    "right_arm_link7": 16335,
+    "force_sensor_link_1": 54648,
+    "force_sensor_link_2": 54648,
+    "flange_link_1": 39874,
+    "flange_link_2": 40220,
+    "hand1_link_base": 108403,
+    "hand1_link_1_1": 18787,
+    "hand1_link_1_2": 7914,
+    "hand1_link_1_3": 8996,
+    "hand1_link_2_1": 7610,
+    "hand1_link_2_2": 9687,
+    "hand1_link_3_1": 7156,
+    "hand1_link_3_2": 9685,
+    "hand1_link_4_1": 7610,
+    "hand1_link_4_2": 9696,
+    "hand1_link_5_1": 7814,
+    "hand1_link_5_2": 9692,
+    "hand2_link_base": 109755,
+    "hand2_link_1_1": 18852,
+    "hand2_link_1_2": 7884,
+    "hand2_link_1_3": 8993,
+    "hand2_link_2_1": 7608,
+    "hand2_link_2_2": 9695,
+    "hand2_link_3_1": 7142,
+    "hand2_link_3_2": 9706,
+    "hand2_link_4_1": 7608,
+    "hand2_link_4_2": 9701,
+    "hand2_link_5_1": 7809,
+    "hand2_link_5_2": 9709,
+    "head_rgbd_camera_link1": 76540,
+    "head_rgb_camera_link1": 15466,
+    "head_fisheye_camera_link1": 21060,
+    "head_fisheye_camera_link2": 21060,
+    "head_fisheye_camera_link3": 21060,
+    "body_rgbd_camera_link1": 48923,
+    "body_imu_link": 624
+  },
+  "max_subdivision_depth": 12,
+  "certified_margin_m": 1e-05,
+  "visuals_sha256": "9c35621b94eea4a4aaaf7ac28ed49862ddb61334979dc79169e2245034bbc4f0",
+  "clearance_m": 0.005,
+  "presets": {
+    "initial": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    },
+    "tpose": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    },
+    "standing": {
+      "distance_m": 0.005237477,
+      "pair": [
+        "body_link4",
+        "right_arm_link4"
+      ]
+    },
+    "packing": {
+      "distance_m": 0.005040046,
+      "pair": [
+        "base_link",
+        "body_link2"
+      ]
+    },
+    "ft_calibration_z_up": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    },
+    "ft_calibration_z_up_v2": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    },
+    "ft_calibration_z_down": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    },
+    "ft_calibration_z_down_v2": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    },
+    "ft_calibration_y_up": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    },
+    "ft_calibration_y_up_v2": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    },
+    "ft_calibration_y_down": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    },
+    "ft_calibration_y_down_v2": {
+      "distance_m": 0.00603,
+      "pair": [
+        "right_arm_link4",
+        "right_arm_link6"
+      ]
+    },
+    "ft_calibration_x_down": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    },
+    "ft_calibration_x_down_v2": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    },
+    "ft_calibration_x_up": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    },
+    "ft_calibration_x_up_v2": {
+      "distance_m": 0.00603,
+      "pair": [
+        "left_arm_link4",
+        "left_arm_link6"
+      ]
+    }
+  },
+  "active_joint_names": [
+    "torso_yaw_joint",
+    "torso_pitch_joint",
+    "left_arm_joint1",
+    "left_arm_joint2",
+    "left_arm_joint3",
+    "left_arm_joint4",
+    "left_arm_joint5",
+    "left_arm_joint6",
+    "left_arm_joint7",
+    "right_arm_joint1",
+    "right_arm_joint2",
+    "right_arm_joint3",
+    "right_arm_joint4",
+    "right_arm_joint5",
+    "right_arm_joint6",
+    "right_arm_joint7"
+  ],
+  "sphere_pairs_checked": 1400,
+  "random_seed": 42,
+  "samples": 4096,
+  "below_clearance": 2151,
+  "arm_sweep_min_m": {
+    "body_link4/left_arm_link2": 0.005026272,
+    "left_arm_link1/left_arm_link3": 0.0489,
+    "left_arm_link2/left_arm_link4": 0.005052092,
+    "left_arm_link3/left_arm_link5": 0.00507354,
+    "left_arm_link4/left_arm_link6": 0.00603,
+    "left_arm_link5/left_arm_link7": 0.026472092,
+    "body_link4/right_arm_link2": 0.005043555,
+    "right_arm_link1/right_arm_link3": 0.0489,
+    "right_arm_link2/right_arm_link4": 0.005052092,
+    "right_arm_link3/right_arm_link5": 0.00507354,
+    "right_arm_link4/right_arm_link6": 0.00603,
+    "right_arm_link5/right_arm_link7": 0.026472092
+  }
+}
