@@ -15,7 +15,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/base_link_visuals.obj" />
+        <mesh filename="../meshes/base_link_visuals.obj" />
       </geometry>
       <material name="white" />
     </visual>
@@ -95,7 +95,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/body_link1_visuals.obj" />
+        <mesh filename="../meshes/body_link1_visuals.obj" />
       </geometry>
       <material name="white" />
     </visual>
@@ -127,7 +127,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/body_link2_visuals.obj" />
+        <mesh filename="../meshes/body_link2_visuals.obj" />
       </geometry>
       <material name="white" />
     </visual>
@@ -201,7 +201,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/body_link3_visuals.obj" />
+        <mesh filename="../meshes/body_link3_visuals.obj" />
       </geometry>
       <material name="white" />
     </visual>
@@ -233,7 +233,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/body_link4_visuals.obj" />
+        <mesh filename="../meshes/body_link4_visuals.obj" />
       </geometry>
       <material name="white" />
     </visual>
@@ -331,7 +331,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/head_link1_visuals.obj" />
+        <mesh filename="../meshes/head_link1_visuals.obj" />
       </geometry>
       <material name="black" />
     </visual>
@@ -345,7 +345,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/head_link2_visuals.obj" />
+        <mesh filename="../meshes/head_link2_visuals.obj" />
       </geometry>
       <material name="black" />
     </visual>
@@ -773,7 +773,7 @@
     <visual>
       <origin xyz="-0.034040000000000001 -0.021468000000000001 0.037345999999999997" rpy="-0.083819000000000046 0.33899000000000001 1.5399" />
       <geometry>
-        <mesh filename="../meshes/body/head_fisheye_camera_link1_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/head_fisheye_camera_link1_visuals.obj" scale="1. 1. 1." />
       </geometry>
     </visual>
   </link>
@@ -798,7 +798,7 @@
     <visual>
       <origin xyz="-0.034042999999999997 0.02147 0.037346999999999998" rpy="-0.083822000000000035 -0.33898999999999996 1.6017000000000001" />
       <geometry>
-        <mesh filename="../meshes/body/head_fisheye_camera_link1_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/head_fisheye_camera_link1_visuals.obj" scale="1. 1. 1." />
       </geometry>
     </visual>
   </link>
@@ -811,7 +811,7 @@
     <visual>
       <origin xyz="0. 0. 0." rpy="0. 0. 0." />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand1_link_base_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand1_link_base_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="white" />
     </visual>
@@ -825,7 +825,7 @@
     <visual>
       <origin xyz="0. 0. 0." rpy="0. 0. -0.0000001" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand1_link_1_1_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand1_link_1_1_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -839,7 +839,7 @@
     <visual>
       <origin xyz="-0. 0. 0." rpy="3.1415927 -0. -3.1415925" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand1_link_1_2_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand1_link_1_2_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -853,7 +853,7 @@
     <visual>
       <origin xyz="-0. -0. 0." rpy="3.1415927 0. 3.1415927" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand1_link_1_3_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand1_link_1_3_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -867,7 +867,7 @@
     <visual>
       <origin xyz="0. 0. 0." rpy="3.1415927 0. 3.1415927" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand1_link_2_1_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand1_link_2_1_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -881,7 +881,7 @@
     <visual>
       <origin xyz="0. -0. 0." rpy="-3.1415927 0. 3.1415927" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand1_link_2_2_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand1_link_2_2_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -895,7 +895,7 @@
     <visual>
       <origin xyz="0. 0. 0." rpy="3.1415927 0. 3.1415927" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand1_link_3_1_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand1_link_3_1_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -909,7 +909,7 @@
     <visual>
       <origin xyz="-0. -0. -0." rpy="-3.1415927 0. -3.1415927" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand1_link_3_2_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand1_link_3_2_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -923,7 +923,7 @@
     <visual>
       <origin xyz="0. 0. 0." rpy="3.1415927 0. 3.1415927" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand1_link_4_1_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand1_link_4_1_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -937,7 +937,7 @@
     <visual>
       <origin xyz="0. -0. -0." rpy="3.1415927 0. 3.1415927" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand1_link_4_2_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand1_link_4_2_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -951,7 +951,7 @@
     <visual>
       <origin xyz="0. 0. 0." rpy="3.1415925 0. 3.1415925" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand1_link_5_1_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand1_link_5_1_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -965,7 +965,7 @@
     <visual>
       <origin xyz="0. -0. 0." rpy="3.1415927 0. 3.1415927" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand1_link_5_2_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand1_link_5_2_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -979,7 +979,7 @@
     <visual>
       <origin xyz="0. 0. 0." rpy="0. 0. 0." />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand2_link_base_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand2_link_base_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="white" />
     </visual>
@@ -993,7 +993,7 @@
     <visual>
       <origin xyz="0. 0. 0." rpy="3.1415927 0. -3.1415925" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand2_link_1_1_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand2_link_1_1_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -1007,7 +1007,7 @@
     <visual>
       <origin xyz="-0. 0. 0." rpy="-0. 0. -0.0000001" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand2_link_1_2_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand2_link_1_2_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -1021,7 +1021,7 @@
     <visual>
       <origin xyz="0.036284 0.0268 0. " rpy="2.7547064 1.5707927 3.1230462" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand2_link_1_3_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand2_link_1_3_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -1035,7 +1035,7 @@
     <visual>
       <origin xyz="0. 0. 0." rpy="3.1415925 -0. -3.1415925" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand2_link_2_1_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand2_link_2_1_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -1049,7 +1049,7 @@
     <visual>
       <origin xyz="-0.043692 -0.011217 -0. " rpy="1.5707649 -1.5694997 -1.5872649" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand2_link_2_2_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand2_link_2_2_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -1063,7 +1063,7 @@
     <visual>
       <origin xyz="0. 0. 0." rpy="3.1415927 -0. -3.1415927" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand2_link_3_1_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand2_link_3_1_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -1077,7 +1077,7 @@
     <visual>
       <origin xyz="-0.043641 -0.01141 -0. " rpy="1.570527 -1.5704999 -1.582627 " />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand2_link_3_2_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand2_link_3_2_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -1091,7 +1091,7 @@
     <visual>
       <origin xyz="0. 0. 0." rpy="3.1415927 -0. -3.1415927" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand2_link_4_1_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand2_link_4_1_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -1105,7 +1105,7 @@
     <visual>
       <origin xyz="-0. -0. -0." rpy="-3.1415927 0. 3.1415927" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand2_link_4_2_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand2_link_4_2_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -1119,7 +1119,7 @@
     <visual>
       <origin xyz="0. 0. 0." rpy="3.1415927 -0. -3.1415927" />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand2_link_5_1_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand2_link_5_1_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -1133,7 +1133,7 @@
     <visual>
       <origin xyz="-0.043691 -0.011217 0. " rpy="-1.570798 -1.5695001 1.554298 " />
       <geometry>
-        <mesh filename="../meshes/end_effector/ruiyan/hand2_link_5_2_visuals.obj" scale="1. 1. 1." />
+        <mesh filename="../meshes/hand2_link_5_2_visuals.obj" scale="1. 1. 1." />
       </geometry>
       <material name="black" />
     </visual>
@@ -1147,7 +1147,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/head_rgbd_camera_link1_visuals.obj" />
+        <mesh filename="../meshes/head_rgbd_camera_link1_visuals.obj" />
       </geometry>
       <material name="black" />
     </visual>
@@ -1162,7 +1162,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/head_rgb_camera_link1_visuals.obj" />
+        <mesh filename="../meshes/head_rgb_camera_link1_visuals.obj" />
       </geometry>
       <material name="black" />
     </visual>
@@ -1177,7 +1177,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/head_fisheye_camera_link1_visuals.obj" />
+        <mesh filename="../meshes/head_fisheye_camera_link1_visuals.obj" />
       </geometry>
       <material name="black" />
     </visual>
@@ -1191,7 +1191,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/head_fisheye_camera_link2_visuals.obj" />
+        <mesh filename="../meshes/head_fisheye_camera_link2_visuals.obj" />
       </geometry>
       <material name="black" />
     </visual>
@@ -1205,7 +1205,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/head_fisheye_camera_link3_visuals.obj" />
+        <mesh filename="../meshes/head_fisheye_camera_link3_visuals.obj" />
       </geometry>
       <material name="black" />
     </visual>
@@ -1219,7 +1219,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/body_rgbd_camera_link1_visuals.obj" />
+        <mesh filename="../meshes/body_rgbd_camera_link1_visuals.obj" />
       </geometry>
       <material name="black" />
     </visual>
@@ -1234,7 +1234,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="../meshes/body/imu_link_visuals.obj" />
+        <mesh filename="../meshes/imu_link_visuals.obj" />
       </geometry>
       <material name="white" />
     </visual>
