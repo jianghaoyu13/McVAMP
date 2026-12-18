@@ -1,0 +1,836 @@
+<mujoco model="scene">
+  <!--
+    offset_x=[1.1, 1.3, 1.5]
+    offset_y=[0.2, 0.2, 0.2]
+    offset_z=[0.15, 0.85, 1.55]
+    pitch=[12.0, 12.0, 12.0]
+    basket_type=basket_grey
+    collision_check=True
+  -->
+  <!-- 示例场景：方格地板 + 多光源照明 -->
+  <compiler angle="radian"/>
+
+  <option timestep="0.0005" integrator="implicitfast"/>
+
+  <statistic extent="3" center="0 0 0.3"/>
+
+  <visual>
+    <global azimuth="135" elevation="-30"/>
+    <headlight ambient="0.12 0.12 0.12" diffuse="0.55 0.55 0.55" specular="0.15 0.15 0.15"/>
+    <rgba fog="0.5 0.5 0.5 1" haze="0.15 0.25 0.35 1"/>
+  </visual>
+
+  <default>
+    <default class="basket_1/main">
+      <default class="basket_1//">
+        <default class="basket_1/visual_mesh">
+          <geom type="mesh" contype="0" conaffinity="0"/>
+        </default>
+        <default class="basket_1/collision_mesh">
+          <geom type="sdf" conaffinity="15" group="4"/>
+        </default>
+      </default>
+      <default class="basket_1/shoecase1/main">
+        <default class="basket_1/shoecase1//">
+          <default class="basket_1/shoecase1/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_1/shoecase1/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_1/shoecase2/main">
+        <default class="basket_1/shoecase2//">
+          <default class="basket_1/shoecase2/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_1/shoecase2/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_1/shoecase3/main">
+        <default class="basket_1/shoecase3//">
+          <default class="basket_1/shoecase3/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_1/shoecase3/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_1/shoecase4/main">
+        <default class="basket_1/shoecase4//">
+          <default class="basket_1/shoecase4/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_1/shoecase4/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_1/shoecase5/main">
+        <default class="basket_1/shoecase5//">
+          <default class="basket_1/shoecase5/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_1/shoecase5/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_1/shoecase6/main">
+        <default class="basket_1/shoecase6//">
+          <default class="basket_1/shoecase6/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_1/shoecase6/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_1/shoecase7/main">
+        <default class="basket_1/shoecase7//">
+          <default class="basket_1/shoecase7/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_1/shoecase7/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_1/shoecase8/main">
+        <default class="basket_1/shoecase8//">
+          <default class="basket_1/shoecase8/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_1/shoecase8/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_1/shoecase9/main">
+        <default class="basket_1/shoecase9//">
+          <default class="basket_1/shoecase9/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_1/shoecase9/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_1/shoecase10/main">
+        <default class="basket_1/shoecase10//">
+          <default class="basket_1/shoecase10/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_1/shoecase10/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+    </default>
+    <default class="basket_2/main">
+      <default class="basket_2//">
+        <default class="basket_2/visual_mesh">
+          <geom type="mesh" contype="0" conaffinity="0"/>
+        </default>
+        <default class="basket_2/collision_mesh">
+          <geom type="sdf" conaffinity="15" group="4"/>
+        </default>
+      </default>
+      <default class="basket_2/shoecase1/main">
+        <default class="basket_2/shoecase1//">
+          <default class="basket_2/shoecase1/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_2/shoecase1/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_2/shoecase2/main">
+        <default class="basket_2/shoecase2//">
+          <default class="basket_2/shoecase2/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_2/shoecase2/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_2/shoecase3/main">
+        <default class="basket_2/shoecase3//">
+          <default class="basket_2/shoecase3/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_2/shoecase3/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_2/shoecase4/main">
+        <default class="basket_2/shoecase4//">
+          <default class="basket_2/shoecase4/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_2/shoecase4/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_2/shoecase5/main">
+        <default class="basket_2/shoecase5//">
+          <default class="basket_2/shoecase5/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_2/shoecase5/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_2/shoecase6/main">
+        <default class="basket_2/shoecase6//">
+          <default class="basket_2/shoecase6/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_2/shoecase6/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_2/shoecase7/main">
+        <default class="basket_2/shoecase7//">
+          <default class="basket_2/shoecase7/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_2/shoecase7/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_2/shoecase8/main">
+        <default class="basket_2/shoecase8//">
+          <default class="basket_2/shoecase8/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_2/shoecase8/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_2/shoecase9/main">
+        <default class="basket_2/shoecase9//">
+          <default class="basket_2/shoecase9/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_2/shoecase9/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_2/shoecase10/main">
+        <default class="basket_2/shoecase10//">
+          <default class="basket_2/shoecase10/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_2/shoecase10/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+    </default>
+    <default class="basket_3/main">
+      <default class="basket_3//">
+        <default class="basket_3/visual_mesh">
+          <geom type="mesh" contype="0" conaffinity="0"/>
+        </default>
+        <default class="basket_3/collision_mesh">
+          <geom type="sdf" conaffinity="15" group="4"/>
+        </default>
+      </default>
+      <default class="basket_3/shoecase1/main">
+        <default class="basket_3/shoecase1//">
+          <default class="basket_3/shoecase1/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_3/shoecase1/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_3/shoecase2/main">
+        <default class="basket_3/shoecase2//">
+          <default class="basket_3/shoecase2/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_3/shoecase2/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_3/shoecase3/main">
+        <default class="basket_3/shoecase3//">
+          <default class="basket_3/shoecase3/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_3/shoecase3/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_3/shoecase4/main">
+        <default class="basket_3/shoecase4//">
+          <default class="basket_3/shoecase4/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_3/shoecase4/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_3/shoecase5/main">
+        <default class="basket_3/shoecase5//">
+          <default class="basket_3/shoecase5/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_3/shoecase5/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_3/shoecase6/main">
+        <default class="basket_3/shoecase6//">
+          <default class="basket_3/shoecase6/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_3/shoecase6/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_3/shoecase7/main">
+        <default class="basket_3/shoecase7//">
+          <default class="basket_3/shoecase7/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_3/shoecase7/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_3/shoecase8/main">
+        <default class="basket_3/shoecase8//">
+          <default class="basket_3/shoecase8/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_3/shoecase8/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_3/shoecase9/main">
+        <default class="basket_3/shoecase9//">
+          <default class="basket_3/shoecase9/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_3/shoecase9/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+      <default class="basket_3/shoecase10/main">
+        <default class="basket_3/shoecase10//">
+          <default class="basket_3/shoecase10/visual_mesh">
+            <geom type="mesh" contype="0" conaffinity="0"/>
+          </default>
+          <default class="basket_3/shoecase10/collision_mesh">
+            <geom type="sdf" conaffinity="15" group="4"/>
+          </default>
+        </default>
+      </default>
+    </default>
+    <default class="shelving_1/main">
+      <default class="shelving_1//">
+        <default class="shelving_1/visual_mesh">
+          <geom type="mesh" contype="0" conaffinity="0"/>
+        </default>
+        <default class="shelving_1/collision_mesh">
+          <geom type="sdf" conaffinity="15" group="4"/>
+        </default>
+      </default>
+    </default>
+    <default class="shelving_2/main">
+      <default class="shelving_2//">
+        <default class="shelving_2/visual_mesh">
+          <geom type="mesh" contype="0" conaffinity="0"/>
+        </default>
+        <default class="shelving_2/collision_mesh">
+          <geom type="sdf" conaffinity="15" group="4"/>
+        </default>
+      </default>
+    </default>
+    <default class="shelving_3/main">
+      <default class="shelving_3//">
+        <default class="shelving_3/visual_mesh">
+          <geom type="mesh" contype="0" conaffinity="0"/>
+        </default>
+        <default class="shelving_3/collision_mesh">
+          <geom type="sdf" conaffinity="15" group="4"/>
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="2d" colorspace="auto" name="checker_tex" builtin="checker" mark="edge" rgb1="0.25 0.25 0.25" rgb2="0.55 0.55 0.55" markrgb="0.85 0.85 0.85" width="512" height="512"/>
+    <texture type="skybox" colorspace="auto" name="skybox_tex" builtin="gradient" rgb1="0.35 0.55 0.75" rgb2="0.05 0.08 0.12" width="512" height="3072"/>
+    <material name="checker_mat" texture="checker_tex" texuniform="true" specular="0.35" shininess="0.3" reflectance="0.25"/>
+    <material name="basket_1/basket_mat" reflectance="0.15" rgba="0.1 0.1 0.1 1"/>
+    <material name="basket_1/shoecase1/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_1/shoecase2/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_1/shoecase3/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_1/shoecase4/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_1/shoecase5/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_1/shoecase6/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_1/shoecase7/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_1/shoecase8/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_1/shoecase9/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_1/shoecase10/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_2/basket_mat" reflectance="0.15" rgba="0.1 0.1 0.1 1"/>
+    <material name="basket_2/shoecase1/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_2/shoecase2/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_2/shoecase3/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_2/shoecase4/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_2/shoecase5/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_2/shoecase6/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_2/shoecase7/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_2/shoecase8/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_2/shoecase9/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_2/shoecase10/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_3/basket_mat" reflectance="0.15" rgba="0.1 0.1 0.1 1"/>
+    <material name="basket_3/shoecase1/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_3/shoecase2/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_3/shoecase3/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_3/shoecase4/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_3/shoecase5/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_3/shoecase6/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_3/shoecase7/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_3/shoecase8/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_3/shoecase9/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="basket_3/shoecase10/shoecase_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="shelving_1/shelving1_2_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="shelving_2/shelving1_2_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <material name="shelving_3/shelving1_2_mat" reflectance="0.15" rgba="0.266354 0.165132 0.028426 1"/>
+    <mesh name="basket_grey/basket_mesh" content_type="model/stl" file="../object/basket_grey/basket_grey.stl"/>
+    <mesh name="shoecase_big/body_mesh" content_type="model/stl" file="../object/shoecase_big/shoecase_body.stl"/>
+    <mesh name="shoecase_big/lid_mesh" content_type="model/stl" file="../object/shoecase_big/shoecase_lid.stl"/>
+    <mesh name="shoecase_small/body_mesh" content_type="model/stl" file="../object/shoecase_small/shoecase_body.stl"/>
+    <mesh name="shoecase_small/lid_mesh" content_type="model/stl" file="../object/shoecase_small/shoecase_lid.stl"/>
+    <mesh name="shelving1_2/shelving1_2_mesh" content_type="model/obj" file="../object/shelving1_2/shelving1_2.obj"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="10 10 0.05" type="plane" solref="0.001" solimp="0.99 0.99" material="checker_mat"/>
+    <light name="sun" pos="0 0 5" ambient="0.05 0.05 0.05" diffuse="0.85 0.85 0.8" specular="0.35 0.35 0.35" type="directional"/>
+    <light name="fill_left" castshadow="false" pos="-3 2 2.5" dir="0.666667 -0.333333 -0.666667" diffuse="0.25 0.25 0.3" specular="0.1 0.1 0.1" type="directional"/>
+    <light name="fill_back" castshadow="false" pos="0 -3 2" dir="0 0.780869 -0.624695" diffuse="0.18 0.18 0.22" specular="0.05 0.05 0.05" type="directional"/>
+    <frame pos="1.1 0.2 0.15" quat="0.994522 0 -0.104528 0">
+      <body name="basket_1/basket" quat="0.707107 0 0 0.707107">
+        <geom name="basket_1/basket" class="basket_1/visual_mesh" pos="0 0 -9.15934e-16" quat="1 0 0 0" material="basket_1/basket_mat" mesh="basket_grey/basket_mesh"/>
+        <geom name="basket_1/basket_collision" class="basket_1/collision_mesh" pos="0 0 -9.15934e-16" quat="1 0 0 0" mesh="basket_grey/basket_mesh"/>
+      </body>
+      <frame pos="-0.25 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_1/shoecase1/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_1/shoecase1/box_body">
+            <geom name="basket_1/shoecase1/body" class="basket_1/shoecase1/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_1/shoecase1/body_collision" class="basket_1/shoecase1/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_1/shoecase1/box_lid">
+              <geom name="basket_1/shoecase1/lid" class="basket_1/shoecase1/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_1/shoecase1/lid_collision" class="basket_1/shoecase1/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.25 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_1/shoecase2/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_1/shoecase2/box_body">
+            <geom name="basket_1/shoecase2/body" class="basket_1/shoecase2/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_1/shoecase2/body_collision" class="basket_1/shoecase2/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_1/shoecase2/box_lid">
+              <geom name="basket_1/shoecase2/lid" class="basket_1/shoecase2/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_1/shoecase2/lid_collision" class="basket_1/shoecase2/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.13 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_1/shoecase3/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_1/shoecase3/box_body">
+            <geom name="basket_1/shoecase3/body" class="basket_1/shoecase3/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_1/shoecase3/body_collision" class="basket_1/shoecase3/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_1/shoecase3/box_lid">
+              <geom name="basket_1/shoecase3/lid" class="basket_1/shoecase3/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_1/shoecase3/lid_collision" class="basket_1/shoecase3/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.13 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_1/shoecase4/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_1/shoecase4/box_body">
+            <geom name="basket_1/shoecase4/body" class="basket_1/shoecase4/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_1/shoecase4/body_collision" class="basket_1/shoecase4/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_1/shoecase4/box_lid">
+              <geom name="basket_1/shoecase4/lid" class="basket_1/shoecase4/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_1/shoecase4/lid_collision" class="basket_1/shoecase4/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.01 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_1/shoecase5/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_1/shoecase5/box_body">
+            <geom name="basket_1/shoecase5/body" class="basket_1/shoecase5/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_1/shoecase5/body_collision" class="basket_1/shoecase5/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_1/shoecase5/box_lid">
+              <geom name="basket_1/shoecase5/lid" class="basket_1/shoecase5/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_1/shoecase5/lid_collision" class="basket_1/shoecase5/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.01 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_1/shoecase6/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_1/shoecase6/box_body">
+            <geom name="basket_1/shoecase6/body" class="basket_1/shoecase6/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_1/shoecase6/body_collision" class="basket_1/shoecase6/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_1/shoecase6/box_lid">
+              <geom name="basket_1/shoecase6/lid" class="basket_1/shoecase6/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_1/shoecase6/lid_collision" class="basket_1/shoecase6/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="0.11 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_1/shoecase7/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_1/shoecase7/box_body">
+            <geom name="basket_1/shoecase7/body" class="basket_1/shoecase7/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_1/shoecase7/body_collision" class="basket_1/shoecase7/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_1/shoecase7/box_lid">
+              <geom name="basket_1/shoecase7/lid" class="basket_1/shoecase7/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_1/shoecase7/lid_collision" class="basket_1/shoecase7/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="0.11 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_1/shoecase8/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_1/shoecase8/box_body">
+            <geom name="basket_1/shoecase8/body" class="basket_1/shoecase8/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_1/shoecase8/body_collision" class="basket_1/shoecase8/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_1/shoecase8/box_lid">
+              <geom name="basket_1/shoecase8/lid" class="basket_1/shoecase8/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_1/shoecase8/lid_collision" class="basket_1/shoecase8/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="0.23 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_1/shoecase9/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_1/shoecase9/box_body">
+            <geom name="basket_1/shoecase9/body" class="basket_1/shoecase9/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_1/shoecase9/body_collision" class="basket_1/shoecase9/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_1/shoecase9/box_lid">
+              <geom name="basket_1/shoecase9/lid" class="basket_1/shoecase9/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_1/shoecase9/lid_collision" class="basket_1/shoecase9/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="0.23 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_1/shoecase10/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_1/shoecase10/box_body">
+            <geom name="basket_1/shoecase10/body" class="basket_1/shoecase10/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_1/shoecase10/body_collision" class="basket_1/shoecase10/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_1/shoecase10/box_lid">
+              <geom name="basket_1/shoecase10/lid" class="basket_1/shoecase10/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_1/shoecase10/lid_collision" class="basket_1/shoecase10/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+    </frame>
+    <frame pos="1.3 0.2 0.85" quat="0.994522 0 -0.104528 0">
+      <body name="basket_2/basket" quat="0.707107 0 0 0.707107">
+        <geom name="basket_2/basket" class="basket_2/visual_mesh" pos="0 0 -9.15934e-16" quat="1 0 0 0" material="basket_2/basket_mat" mesh="basket_grey/basket_mesh"/>
+        <geom name="basket_2/basket_collision" class="basket_2/collision_mesh" pos="0 0 -9.15934e-16" quat="1 0 0 0" mesh="basket_grey/basket_mesh"/>
+      </body>
+      <frame pos="-0.25 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_2/shoecase1/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_2/shoecase1/box_body">
+            <geom name="basket_2/shoecase1/body" class="basket_2/shoecase1/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_2/shoecase1/body_collision" class="basket_2/shoecase1/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_2/shoecase1/box_lid">
+              <geom name="basket_2/shoecase1/lid" class="basket_2/shoecase1/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_2/shoecase1/lid_collision" class="basket_2/shoecase1/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.25 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_2/shoecase2/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_2/shoecase2/box_body">
+            <geom name="basket_2/shoecase2/body" class="basket_2/shoecase2/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_2/shoecase2/body_collision" class="basket_2/shoecase2/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_2/shoecase2/box_lid">
+              <geom name="basket_2/shoecase2/lid" class="basket_2/shoecase2/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_2/shoecase2/lid_collision" class="basket_2/shoecase2/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.13 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_2/shoecase3/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_2/shoecase3/box_body">
+            <geom name="basket_2/shoecase3/body" class="basket_2/shoecase3/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_2/shoecase3/body_collision" class="basket_2/shoecase3/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_2/shoecase3/box_lid">
+              <geom name="basket_2/shoecase3/lid" class="basket_2/shoecase3/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_2/shoecase3/lid_collision" class="basket_2/shoecase3/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.13 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_2/shoecase4/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_2/shoecase4/box_body">
+            <geom name="basket_2/shoecase4/body" class="basket_2/shoecase4/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_2/shoecase4/body_collision" class="basket_2/shoecase4/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_2/shoecase4/box_lid">
+              <geom name="basket_2/shoecase4/lid" class="basket_2/shoecase4/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_2/shoecase4/lid_collision" class="basket_2/shoecase4/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.01 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_2/shoecase5/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_2/shoecase5/box_body">
+            <geom name="basket_2/shoecase5/body" class="basket_2/shoecase5/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_2/shoecase5/body_collision" class="basket_2/shoecase5/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_2/shoecase5/box_lid">
+              <geom name="basket_2/shoecase5/lid" class="basket_2/shoecase5/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_2/shoecase5/lid_collision" class="basket_2/shoecase5/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.01 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_2/shoecase6/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_2/shoecase6/box_body">
+            <geom name="basket_2/shoecase6/body" class="basket_2/shoecase6/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_2/shoecase6/body_collision" class="basket_2/shoecase6/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_2/shoecase6/box_lid">
+              <geom name="basket_2/shoecase6/lid" class="basket_2/shoecase6/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_2/shoecase6/lid_collision" class="basket_2/shoecase6/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="0.11 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_2/shoecase7/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_2/shoecase7/box_body">
+            <geom name="basket_2/shoecase7/body" class="basket_2/shoecase7/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_2/shoecase7/body_collision" class="basket_2/shoecase7/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_2/shoecase7/box_lid">
+              <geom name="basket_2/shoecase7/lid" class="basket_2/shoecase7/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_2/shoecase7/lid_collision" class="basket_2/shoecase7/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="0.11 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_2/shoecase8/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_2/shoecase8/box_body">
+            <geom name="basket_2/shoecase8/body" class="basket_2/shoecase8/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_2/shoecase8/body_collision" class="basket_2/shoecase8/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_2/shoecase8/box_lid">
+              <geom name="basket_2/shoecase8/lid" class="basket_2/shoecase8/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_2/shoecase8/lid_collision" class="basket_2/shoecase8/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="0.23 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_2/shoecase9/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_2/shoecase9/box_body">
+            <geom name="basket_2/shoecase9/body" class="basket_2/shoecase9/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_2/shoecase9/body_collision" class="basket_2/shoecase9/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_2/shoecase9/box_lid">
+              <geom name="basket_2/shoecase9/lid" class="basket_2/shoecase9/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_2/shoecase9/lid_collision" class="basket_2/shoecase9/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="0.23 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_2/shoecase10/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_2/shoecase10/box_body">
+            <geom name="basket_2/shoecase10/body" class="basket_2/shoecase10/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_2/shoecase10/body_collision" class="basket_2/shoecase10/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_2/shoecase10/box_lid">
+              <geom name="basket_2/shoecase10/lid" class="basket_2/shoecase10/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_2/shoecase10/lid_collision" class="basket_2/shoecase10/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+    </frame>
+    <frame pos="1.5 0.2 1.55" quat="0.994522 0 -0.104528 0">
+      <body name="basket_3/basket" quat="0.707107 0 0 0.707107">
+        <geom name="basket_3/basket" class="basket_3/visual_mesh" pos="0 0 -9.15934e-16" quat="1 0 0 0" material="basket_3/basket_mat" mesh="basket_grey/basket_mesh"/>
+        <geom name="basket_3/basket_collision" class="basket_3/collision_mesh" pos="0 0 -9.15934e-16" quat="1 0 0 0" mesh="basket_grey/basket_mesh"/>
+      </body>
+      <frame pos="-0.25 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_3/shoecase1/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_3/shoecase1/box_body">
+            <geom name="basket_3/shoecase1/body" class="basket_3/shoecase1/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_3/shoecase1/body_collision" class="basket_3/shoecase1/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_3/shoecase1/box_lid">
+              <geom name="basket_3/shoecase1/lid" class="basket_3/shoecase1/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_3/shoecase1/lid_collision" class="basket_3/shoecase1/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.25 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_3/shoecase2/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_3/shoecase2/box_body">
+            <geom name="basket_3/shoecase2/body" class="basket_3/shoecase2/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_3/shoecase2/body_collision" class="basket_3/shoecase2/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_3/shoecase2/box_lid">
+              <geom name="basket_3/shoecase2/lid" class="basket_3/shoecase2/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_3/shoecase2/lid_collision" class="basket_3/shoecase2/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.13 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_3/shoecase3/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_3/shoecase3/box_body">
+            <geom name="basket_3/shoecase3/body" class="basket_3/shoecase3/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_3/shoecase3/body_collision" class="basket_3/shoecase3/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_3/shoecase3/box_lid">
+              <geom name="basket_3/shoecase3/lid" class="basket_3/shoecase3/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_3/shoecase3/lid_collision" class="basket_3/shoecase3/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.13 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_3/shoecase4/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_3/shoecase4/box_body">
+            <geom name="basket_3/shoecase4/body" class="basket_3/shoecase4/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_3/shoecase4/body_collision" class="basket_3/shoecase4/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_3/shoecase4/box_lid">
+              <geom name="basket_3/shoecase4/lid" class="basket_3/shoecase4/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_3/shoecase4/lid_collision" class="basket_3/shoecase4/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.01 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_3/shoecase5/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_3/shoecase5/box_body">
+            <geom name="basket_3/shoecase5/body" class="basket_3/shoecase5/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_3/shoecase5/body_collision" class="basket_3/shoecase5/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_3/shoecase5/box_lid">
+              <geom name="basket_3/shoecase5/lid" class="basket_3/shoecase5/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_3/shoecase5/lid_collision" class="basket_3/shoecase5/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="-0.01 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_3/shoecase6/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_3/shoecase6/box_body">
+            <geom name="basket_3/shoecase6/body" class="basket_3/shoecase6/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_3/shoecase6/body_collision" class="basket_3/shoecase6/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_3/shoecase6/box_lid">
+              <geom name="basket_3/shoecase6/lid" class="basket_3/shoecase6/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_3/shoecase6/lid_collision" class="basket_3/shoecase6/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="0.11 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_3/shoecase7/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_3/shoecase7/box_body">
+            <geom name="basket_3/shoecase7/body" class="basket_3/shoecase7/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_3/shoecase7/body_collision" class="basket_3/shoecase7/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_3/shoecase7/box_lid">
+              <geom name="basket_3/shoecase7/lid" class="basket_3/shoecase7/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_3/shoecase7/lid_collision" class="basket_3/shoecase7/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="0.11 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_3/shoecase8/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_3/shoecase8/box_body">
+            <geom name="basket_3/shoecase8/body" class="basket_3/shoecase8/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_3/shoecase8/body_collision" class="basket_3/shoecase8/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_3/shoecase8/box_lid">
+              <geom name="basket_3/shoecase8/lid" class="basket_3/shoecase8/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_3/shoecase8/lid_collision" class="basket_3/shoecase8/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="0.23 0.1 0.148" quat="0 0 0 1">
+        <body name="basket_3/shoecase9/shoecase_big" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_3/shoecase9/box_body">
+            <geom name="basket_3/shoecase9/body" class="basket_3/shoecase9/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_big/body_mesh"/>
+            <geom name="basket_3/shoecase9/body_collision" class="basket_3/shoecase9/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/body_mesh"/>
+            <body name="basket_3/shoecase9/box_lid">
+              <geom name="basket_3/shoecase9/lid" class="basket_3/shoecase9/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_big/lid_mesh"/>
+              <geom name="basket_3/shoecase9/lid_collision" class="basket_3/shoecase9/collision_mesh" quat="1 0 0 0" mesh="shoecase_big/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+      <frame pos="0.23 -0.11 0.148" quat="0 0 0 1">
+        <body name="basket_3/shoecase10/shoecase_small" quat="0.5 0.5 -0.5 -0.5">
+          <body name="basket_3/shoecase10/box_body">
+            <geom name="basket_3/shoecase10/body" class="basket_3/shoecase10/visual_mesh" quat="1 0 0 0" rgba="0.7 0.7 0.7 1" mesh="shoecase_small/body_mesh"/>
+            <geom name="basket_3/shoecase10/body_collision" class="basket_3/shoecase10/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/body_mesh"/>
+            <body name="basket_3/shoecase10/box_lid">
+              <geom name="basket_3/shoecase10/lid" class="basket_3/shoecase10/visual_mesh" quat="1 0 0 0" rgba="0.4 0.6 0.8 1" mesh="shoecase_small/lid_mesh"/>
+              <geom name="basket_3/shoecase10/lid_collision" class="basket_3/shoecase10/collision_mesh" quat="1 0 0 0" mesh="shoecase_small/lid_mesh"/>
+            </body>
+          </body>
+        </body>
+      </frame>
+    </frame>
+    <frame pos="1.15 0.3 0.16" quat="0.994522 0 -0.104528 0">
+      <body name="shelving_1/shelving1_2" quat="0 0 0.707107 0.707107">
+        <geom name="shelving_1/shelving1_2" class="shelving_1/visual_mesh" pos="-2.35922e-16 1.12757e-17 0" quat="1 0 0 0" material="shelving_1/shelving1_2_mat" mesh="shelving1_2/shelving1_2_mesh"/>
+        <geom name="shelving_1/shelving1_2_collision" class="shelving_1/collision_mesh" pos="-2.35922e-16 1.12757e-17 0" quat="1 0 0 0" mesh="shelving1_2/shelving1_2_mesh"/>
+      </body>
+    </frame>
+    <frame pos="1.35 0.3 0.86" quat="0.994522 0 -0.104528 0">
+      <body name="shelving_2/shelving1_2" quat="0 0 0.707107 0.707107">
+        <geom name="shelving_2/shelving1_2" class="shelving_2/visual_mesh" pos="-2.35922e-16 1.12757e-17 0" quat="1 0 0 0" material="shelving_2/shelving1_2_mat" mesh="shelving1_2/shelving1_2_mesh"/>
+        <geom name="shelving_2/shelving1_2_collision" class="shelving_2/collision_mesh" pos="-2.35922e-16 1.12757e-17 0" quat="1 0 0 0" mesh="shelving1_2/shelving1_2_mesh"/>
+      </body>
+    </frame>
+    <frame pos="1.55 0.3 1.56" quat="0.994522 0 -0.104528 0">
+      <body name="shelving_3/shelving1_2" quat="0 0 0.707107 0.707107">
+        <geom name="shelving_3/shelving1_2" class="shelving_3/visual_mesh" pos="-2.35922e-16 1.12757e-17 0" quat="1 0 0 0" material="shelving_3/shelving1_2_mat" mesh="shelving1_2/shelving1_2_mesh"/>
+        <geom name="shelving_3/shelving1_2_collision" class="shelving_3/collision_mesh" pos="-2.35922e-16 1.12757e-17 0" quat="1 0 0 0" mesh="shelving1_2/shelving1_2_mesh"/>
+      </body>
+    </frame>
+  </worldbody>
+</mujoco>
